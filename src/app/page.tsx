@@ -253,7 +253,7 @@ export default function Page() {
             jobTitle: "Full-Stack & Agentic AI Engineer",
             address: {
               "@type": "PostalAddress",
-              addressLocality: "Noida",
+              addressLocality: "Delhi NCR",
               addressCountry: "IN",
             },
             alumniOf: {

@@ -55,8 +55,8 @@ export default function HackathonsSection() {
             </h2>
             <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
               {HACKATHON_WINS} hackathon wins so far, including Smart India
-              Hackathon 2025. Most of my favourite projects started as a weekend
-              build with a small team.
+              Hackathon 2025. A selection is below. Most of my favourite
+              projects started as a weekend build with a small team.
             </p>
           </div>
         </div>

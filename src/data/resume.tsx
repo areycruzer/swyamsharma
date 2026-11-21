@@ -17,7 +17,7 @@ const hackathons: Hackathon[] = [
     win: "3rd place overall",
     prize: "$1,500",
     description:
-      "Built substrate-friction with Jayati Ahuja: a gate that only lets AI coding agents skip tests when the code graph has earned it (measured recall of at least 0.95).",
+      "Built substrate-friction with Jayati Ahuja: it measures how often a code graph reaches the test that guards a real bug fix before a tool skips tests. Across 172 SWE-bench fixes the type-resolved graph reached it 72 times (recall 0.419), well below the 0.95 needed for a safe skip.",
     links: [
       {
         title: "Source",
@@ -138,18 +138,17 @@ const hackathons: Hackathon[] = [
   },
 ];
 
-export const HACKATHON_WINS = hackathons.filter(
-  (h) => h.kind === "hackathon" && Boolean(h.win)
-).length;
+// Total wins. The hackathons list on the page shows a selection, so this is not derived from it.
+export const HACKATHON_WINS = 16;
 
-const heroDescription = `Final-year B.Tech CSE student building full-stack and agentic AI products. ${HACKATHON_WINS}x hackathon winner, including Smart India Hackathon 2025. Based in Noida, India.`;
+const heroDescription = `Final-year B.Tech CSE student building full-stack and agentic AI products. ${HACKATHON_WINS} hackathon wins, including Smart India Hackathon 2025. Based in Delhi NCR, India.`;
 
 export const DATA: Resume = {
   name: "Swyam Sharma",
   initials: "SS",
   url: "https://swyamsharma.vercel.app",
-  location: "Noida, India",
-  locationLink: "https://www.google.com/maps/place/Noida",
+  location: "Delhi NCR, India",
+  locationLink: "https://www.google.com/maps/place/Delhi+NCR",
   avatarUrl: "/me.jpg",
   email: "swyam7@gmail.com",
   openToWork:
@@ -288,6 +287,7 @@ Online I go by Cruzer. When I'm not racing a hackathon deadline, I'm usually sen
         { name: "TypeScript", icon: Typescript },
         { name: "JavaScript" },
         { name: "Python", icon: Python },
+        { name: "Swift" },
         { name: "SQL" },
         { name: "C/C++" },
       ],
@@ -303,11 +303,20 @@ Online I go by Cruzer. When I'm not racing a hackathon deadline, I'm usually sen
       ],
     },
     {
+      label: "Mobile",
+      items: [
+        { name: "SwiftUI" },
+        { name: "React Native (Expo)" },
+      ],
+    },
+    {
       label: "Backend & Data",
       items: [
         { name: "Node.js", icon: Nodejs },
         { name: "Express" },
         { name: "REST APIs" },
+        { name: "Django REST Framework" },
+        { name: "PostgreSQL" },
         { name: "MongoDB" },
         { name: "MySQL" },
         { name: "Firebase" },
@@ -338,6 +347,8 @@ Online I go by Cruzer. When I'm not racing a hackathon deadline, I'm usually sen
       label: "Tooling",
       items: [
         { name: "Git" },
+        { name: "Docker" },
+        { name: "pytest" },
         { name: "GitHub Actions" },
         { name: "CI/CD" },
         { name: "Vercel" },
@@ -470,10 +481,10 @@ Online I go by Cruzer. When I'm not racing a hackathon deadline, I'm usually sen
     },
     {
       title: "SkinAI",
-      href: "https://github.com/areycruzer/clinikally-skinai",
+      href: "https://youtu.be/EaOpcie9nKY",
       dates: "2026",
       description:
-        "An agentic skincare assistant. An adaptive decision-tree agent plans each reply, pulls context from multi-source RAG on Weaviate, streams answers over WebSockets and can assess a skin photo with Gemini 2.5 Flash. Self-hosted with Docker and Caddy.",
+        "A skincare assistant on Weaviate's open source Elysia agent framework, made as a take-home assignment for a skincare company. I added product search, retrieval over the blog posts and skin photo analysis with Gemini 2.5 Flash, and self-hosted it with Docker and Caddy. The code is private. The video shows it running.",
       technologies: [
         "Python",
         "FastAPI",
@@ -484,10 +495,6 @@ Online I go by Cruzer. When I'm not racing a hackathon deadline, I'm usually sen
         "Docker",
       ],
       links: [
-        {
-          type: "Source",
-          href: "https://github.com/areycruzer/clinikally-skinai",
-        },
         {
           type: "Video",
           href: "https://youtu.be/EaOpcie9nKY",
@@ -519,7 +526,7 @@ Online I go by Cruzer. When I'm not racing a hackathon deadline, I'm usually sen
         },
         {
           text: "Agent Orchestrator: sidebar feedback report flow; fail fast when tmux is missing",
-          href: "https://github.com/Untrivial-ai/agent-orchestrator/pull/2348",
+          href: "https://github.com/OrchestratorInc/agent-orchestrator/pull/2348",
         },
         {
           text: "ReverbCode: surfaced the real session branch in the UI; sanitised CI logs before PTY paste",
@@ -536,7 +543,7 @@ Online I go by Cruzer. When I'm not racing a hackathon deadline, I'm usually sen
       icon: "ShieldCheck",
       items: [
         {
-          text: "$2,000+ in bug bounties across axon-ivy, hunter.io and Reown",
+          text: "$3,000+ in bug bounties, including axon-ivy, hunter.io and Reown",
         },
       ],
     },
