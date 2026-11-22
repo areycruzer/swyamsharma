@@ -197,9 +197,15 @@ Online I go by Cruzer. When I'm not racing a hackathon deadline, I'm usually sen
   work: [
     {
       org: "RevSage.ai",
-      title: "Software Engineer",
+      title: "Software Engineer Intern",
+      type: "Internship",
       start: "Jul 2026",
-      bullets: [],
+      end: "Sep 2026",
+      bullets: [
+        "Built RevSage Live, an Electron desktop sales co-pilot that transcribes Google Meet calls in near real time (Deepgram nova-3) and shows grounded product nudges in an always-on-top HUD.",
+        "Added Meet tab capture through a Chrome extension and support for three LLM providers (Z.AI/GLM, OpenAI-compatible, Gemini), and shipped macOS, Windows and Linux installers.",
+        "Built the RevSage landing page with React 18, Vite and Framer Motion, with Vitest tests and GitHub Pages deploys through GitHub Actions.",
+      ],
     },
     {
       org: "Enreach Solutions",
