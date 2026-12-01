@@ -607,6 +607,7 @@ const caseStudies: ProjectStudy[] = [
     tags: ["React", "Python", "OpenCV"],
     order: 14,
     links: [
+      { label: "Code Rush award", href: "https://devpost.com/software/swyf-see-what-you-fit-f7wyrj" },
       { label: "Devpost submission", href: "https://devpost.com/software/swyf-see-what-you-fit-w1vm25" },
       { label: "Full team demo", href: "https://www.youtube.com/watch?v=Jifin_dZOWk" },
     ],
@@ -625,6 +626,74 @@ const caseStudies: ProjectStudy[] = [
       video: "/videos/swyf.mp4",
       alt: "The SWYF prototype opening its color analyzer and showing suggested colors",
       caption: "An excerpt from the team’s hackathon demo.",
+    },
+  },
+  {
+    id: "orbix",
+    title: "Orbix",
+    tagline: "VAT refund and payroll prototype on Aptos",
+    description: "A team prototype for preparing VAT refund claims and organizing batch payroll transfers.",
+    image: "/videos/orbix.jpg",
+    imageAlt: "The Orbix VAT refund form",
+    imageTone: "light",
+    year: 2025,
+    status: "shipped",
+    category: "Blockchain",
+    tags: ["Aptos", "Move", "React", "Supabase"],
+    order: 15,
+    links: [
+      { label: "Team submission", href: "https://devpost.com/software/orbix" },
+      { label: "Team repository", kind: "source", href: "https://github.com/somewherelostt/Orbix" },
+      { label: "Full team demo", href: "https://www.youtube.com/watch?v=EjJfqjZ_piI" },
+    ],
+    story: [
+      {
+        heading: "Preparing a VAT refund",
+        text: "I worked on Orbix’s wallet-native refund flow. The prototype lets a user attach invoice evidence and review the claim before submitting it.",
+      },
+      {
+        heading: "Grouping payments",
+        text: "The team also built a payroll dashboard and an Aptos Move contract for grouping transfers. The demo walks through both workflows using test data.",
+      },
+    ],
+    media: {
+      src: "/videos/orbix.jpg",
+      video: "/videos/orbix.mp4",
+      alt: "The Orbix demo showing the refund form, refund history and invoice upload",
+      caption: "The team demo shows the invoice upload and refund history.",
+    },
+  },
+  {
+    id: "vita",
+    title: "VITA Protocol",
+    tagline: "Mantle concept for pledging future work hours",
+    description: "A Web3 prototype exploring how a developer could link a GitHub profile and represent pledged work hours on Mantle.",
+    image: "/videos/vita.jpg",
+    imageAlt: "The VITA Protocol prototype on Mantle",
+    imageTone: "dark",
+    year: 2026,
+    status: "shipped",
+    category: "Blockchain",
+    tags: ["Mantle", "Next.js", "TypeScript"],
+    order: 16,
+    links: [
+      { label: "Live prototype", kind: "live", href: "https://vita-ashy.vercel.app/" },
+    ],
+    story: [
+      {
+        heading: "From a GitHub profile to pledged hours",
+        text: "I built a prototype that walks through linking a developer profile, choosing how many hours to pledge, and reviewing the associated token concept.",
+      },
+      {
+        heading: "Showing the workflow",
+        text: "The landing page explains the three steps, and the docs describe how the concept uses Mantle. The walkthrough covers the prototype and its documentation.",
+      },
+    ],
+    media: {
+      src: "/videos/vita.jpg",
+      video: "/videos/vita.mp4",
+      alt: "Scrolling through VITA’s three-step overview and documentation",
+      caption: "A walkthrough of the deployed prototype and its docs.",
     },
   },
 ];
