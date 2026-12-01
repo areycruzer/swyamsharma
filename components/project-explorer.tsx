@@ -14,7 +14,6 @@ import {
   domAnimation,
   LazyMotion,
   m,
-  useReducedMotion,
   useSpring,
 } from "motion/react";
 import { Popover as PopoverPrimitive } from "radix-ui";
@@ -53,7 +52,7 @@ export interface ProjectExplorerItem {
   order?: number;
 }
 
-const HOVER_QUERY = "(hover: hover) and (pointer: fine)";
+const HOVER_QUERY = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
 function subscribeHoverCapability(callback: () => void) {
   const mql = window.matchMedia(HOVER_QUERY);
@@ -375,12 +374,11 @@ export function ProjectExplorer({
     });
   }, [onYearToggle]);
 
-  const canHover = useSyncExternalStore(
+  const canAutoplay = useSyncExternalStore(
     subscribeHoverCapability,
     getHoverSnapshot,
     getServerSnapshot,
   );
-  const prefersReducedMotion = useReducedMotion();
 
   const springX = useSpring(0, { stiffness: 260, damping: 26, mass: 0.6 });
   const springY = useSpring(0, { stiffness: 260, damping: 26, mass: 0.6 });
@@ -408,18 +406,18 @@ export function ProjectExplorer({
 
   const handlePreviewStart = useCallback(
     (project: ProjectExplorerItem, x: number, y: number) => {
-      if (!showHoverPreview || !canHover || prefersReducedMotion) return;
+      if (!showHoverPreview || !canAutoplay) return;
       const position = previewPosition(x, y);
       springX.jump(position.x);
       springY.jump(position.y);
       setActiveProject(project);
     },
-    [springX, springY, showHoverPreview, canHover, prefersReducedMotion],
+    [springX, springY, showHoverPreview, canAutoplay],
   );
 
   const handlePreviewEnd = useCallback(() => setActiveProject(null), []);
 
-  const showPreview = showHoverPreview && canHover && !prefersReducedMotion && Boolean(activeProject);
+  const showPreview = showHoverPreview && canAutoplay && Boolean(activeProject);
 
   const hasImage = Boolean(
     activeProject?.image && activeProject?.showImage !== false,
