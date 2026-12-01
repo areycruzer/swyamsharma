@@ -1,0 +1,237 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(10rem, .85fr) minmax(0, 2.15fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: clamp(2.75rem, 5vw, 4.75rem);
+  border-top: 1px solid var(--border, color-mix(in srgb, currentColor 20%, transparent));
+  scroll-margin-top: 5.5rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.55rem);
+  line-height: 1.08;
+  font-weight: 580;
+  letter-spacing: -.055em;
+}
+
+.body {
+  min-width: 0;
+}
+
+.list,
+.prs,
+.certifications {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row + .row,
+.group + .group {
+  margin-top: 1.35rem;
+  padding-top: 1.35rem;
+  border-top: 1px dotted var(--border, color-mix(in srgb, currentColor 20%, transparent));
+}
+
+.rowHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1rem;
+  row-gap: .22rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 625;
+  line-height: 1.38;
+  letter-spacing: -.024em;
+}
+
+.date,
+.ref {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: .73rem;
+  line-height: 1.5;
+  color: var(--muted-foreground, color-mix(in srgb, currentColor 75%, transparent));
+}
+
+.role,
+.outcome,
+.summary,
+.prSummary,
+.intro {
+  margin: 0;
+  font-size: .94rem;
+  line-height: 1.6;
+}
+
+.role,
+.outcome {
+  margin-top: .16rem;
+  font-weight: 510;
+}
+
+.summary,
+.prSummary,
+.intro,
+.skills dd,
+.certifications span {
+  color: var(--muted-foreground, color-mix(in srgb, currentColor 75%, transparent));
+}
+
+.summary {
+  margin-top: .42rem;
+  max-width: 71ch;
+  text-wrap: pretty;
+}
+
+.intro {
+  margin-block: 0 1.45rem;
+}
+
+.links {
+  display: flex;
+  gap: .25rem 1rem;
+  flex-wrap: wrap;
+  margin-top: .5rem;
+}
+
+.link,
+.prLink {
+  display: inline-flex;
+  gap: .25em;
+  align-items: center;
+  min-height: 1.65rem;
+  font-size: .82rem;
+  font-weight: 560;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 36%, transparent);
+  text-underline-offset: .24em;
+}
+
+.link:hover,
+.prLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.link svg,
+.prLink svg {
+  flex-shrink: 0;
+}
+
+.disclosure {
+  margin-top: 1.35rem;
+}
+
+.disclosure summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--border, color-mix(in srgb, currentColor 20%, transparent));
+  border-radius: .25rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: .84rem;
+  font-weight: 550;
+}
+
+.disclosure summary:hover {
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.disclosure > ul {
+  margin-top: 1.25rem;
+}
+
+.disclosure .row + .row {
+  margin-top: .9rem;
+  padding-top: .9rem;
+}
+
+.prs {
+  display: grid;
+  gap: .75rem;
+  margin-top: .625rem;
+}
+
+.prLink {
+  font-size: .93rem;
+}
+
+.ref {
+  margin-inline-start: .16rem;
+}
+
+.prSummary {
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+.certifications {
+  display: grid;
+  gap: .35rem;
+  margin-top: .55rem;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+
+.skills {
+  display: grid;
+  gap: .85rem;
+  margin: 0;
+}
+
+.skills > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, .8fr) minmax(0, 2.5fr);
+  gap: .75rem;
+  line-height: 1.5;
+  font-size: .94rem;
+}
+
+.skills dt {
+  font-weight: 570;
+}
+
+.skills dd {
+  margin: 0;
+}
+
+.section :is(a, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .rowHeader {
+    flex-direction: column;
+  }
+
+  .skills > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .08rem;
+  }
+}

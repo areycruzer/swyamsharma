@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useRef, type FormEvent } from "react";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { Button } from "@/components/ui/button";
 import { Loader2, Send, CheckCircle2, AlertCircle } from "lucide-react";
-import { Icons } from "@/components/icons";
+import { ArrowUpRight } from "lucide-react";
 
 const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID;
 
@@ -160,94 +159,16 @@ function ContactForm() {
   );
 }
 
-function FallbackContact() {
-  return (
-    <div className="relative z-10 flex flex-col items-center gap-3">
-      <div className="flex items-center gap-3">
-        <a
-          href="mailto:swyam7@gmail.com"
-          className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-muted transition-colors"
-        >
-          <Icons.email className="h-4 w-4" />
-          Email me
-        </a>
-        <a
-          href="/go/linkedin?src=contact"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-muted transition-colors"
-        >
-          <Icons.linkedin className="h-4 w-4" />
-          LinkedIn
-        </a>
-      </div>
-    </div>
-  );
-}
-
 export default function ContactSection() {
   return (
-    <div className="border rounded-xl p-10 relative">
-      <div className="absolute -top-4 border bg-primary z-10 rounded-xl px-4 py-1 left-1/2 -translate-x-1/2">
-        <span className="text-background text-sm font-medium">Contact</span>
+    <div className="contact-block">
+      <div>
+        <h2>Get in touch<span>.</span></h2>
+        <p>I’m open to software engineering and applied AI roles in India or remotely.</p>
+        <a className="contact-email" href="mailto:swyam7@gmail.com">swyam7@gmail.com <ArrowUpRight size={19} /></a>
+        <div className="contact-socials"><a href="/go/linkedin?src=contact" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={14} /></a><a href="/go/github?src=contact" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={14} /></a></div>
       </div>
-      <div className="absolute inset-0 top-0 left-0 right-0 h-1/2 rounded-xl overflow-hidden">
-        <FlickeringGrid
-          className="h-full w-full"
-          squareSize={2}
-          gridGap={2}
-          style={{
-            maskImage: "linear-gradient(to bottom, black, transparent)",
-            WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-          }}
-        />
-      </div>
-      <div className="relative flex flex-col items-center gap-6 text-center">
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-          Get in touch
-        </h2>
-        <p className="mx-auto max-w-lg text-muted-foreground text-balance">
-          Hiring for a SWE, Full-Stack or AI Engineer role, or want to build
-          something together? Send a message below or email me at{" "}
-          <a
-            href="mailto:swyam7@gmail.com"
-            className="text-foreground underline underline-offset-4"
-          >
-            swyam7@gmail.com
-          </a>
-          .
-        </p>
-
-        {FORMSPREE_ID ? <ContactForm /> : <FallbackContact />}
-
-        {/* Always show direct links */}
-        <div className="relative z-10 flex items-center gap-3 text-sm text-muted-foreground">
-          <a
-            href="mailto:swyam7@gmail.com"
-            className="underline underline-offset-4 hover:text-foreground transition-colors"
-            onClick={() => {
-              try {
-                import("posthog-js").then((m) =>
-                  m.default.capture("email_click", { src: "contact" })
-                );
-              } catch {
-                // PostHog not loaded
-              }
-            }}
-          >
-            Email
-          </a>
-          <span>&middot;</span>
-          <a
-            href="/go/linkedin?src=contact"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4 hover:text-foreground transition-colors"
-          >
-            LinkedIn
-          </a>
-        </div>
-      </div>
+      {FORMSPREE_ID && <ContactForm />}
     </div>
   );
 }

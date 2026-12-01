@@ -12,7 +12,7 @@ export async function GET(
 ) {
   const { slug } = await params;
   const link = LINKS[slug as LinkSlug];
-  if (!link) return new NextResponse("Not found", { status: 404 });
+  if (!Object.hasOwn(LINKS, slug)) return new NextResponse("Not found", { status: 404 });
 
   const h = req.headers;
   const ua = h.get("user-agent") ?? "";
@@ -63,7 +63,7 @@ export async function GET(
       })
     );
   }
-  const res = NextResponse.redirect(link.href, 302);
+  const res = NextResponse.redirect(new URL(link.href, req.url), 302);
   res.headers.set("Cache-Control", "no-store");
   res.headers.set("X-Robots-Tag", "noindex");
   return res;

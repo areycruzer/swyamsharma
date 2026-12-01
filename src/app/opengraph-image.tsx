@@ -1,177 +1,68 @@
-import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-import { DATA } from "@/data/resume";
+import path from "node:path";
+import { ImageResponse } from "next/og";
 
-export const alt = "Swyam Sharma";
-export const size = {
-  width: 1200,
-  height: 630,
-};
+export const alt = "Swyam Sharma, software engineering, applied AI, and security.";
+export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-async function loadLocalFile(relativePath: string): Promise<Buffer | null> {
-  try {
-    return await readFile(join(process.cwd(), relativePath));
-  } catch {
-    return null;
-  }
+const paper = "#f6f3eb";
+const ink = "#21211e";
+const orange = "#e55f31";
+
+function Terrain() {
+  const ridges = Array.from({ length: 40 }, (_, row) => {
+    const points = Array.from({ length: 87 }, (_, column) => {
+      const x = column * 6;
+      const y =
+        110 + row * 8 +
+        56 * Math.sin(x / 98 + row * .053) +
+        27 * Math.sin(x / 41 - row * .043) +
+        18 * Math.cos(x / 76 + row * .13);
+      return (column === 0 ? "M" : "L") + x + " " + y.toFixed(1);
+    });
+    return <path key={row} d={points.join(" ")} fill="none" stroke={ink} strokeWidth={2} />;
+  });
+  return (
+    <svg width="480" height="370" viewBox="0 0 480 370" style={{ position: "absolute", right: 0, bottom: 105 }}>
+      <circle cx="345" cy="80" r="63" fill={orange} />
+      {ridges}
+    </svg>
+  );
 }
 
-export default async function Image() {
-  try {
-    // Load fonts and avatar from the local filesystem (no dependency on prod URL)
-    const [cabinetGroteskBuf, clashDisplayBuf, avatarBuf] = await Promise.all([
-      loadLocalFile("public/fonts/CabinetGrotesk-Medium.ttf"),
-      loadLocalFile("public/fonts/ClashDisplay-Semibold.ttf"),
-      loadLocalFile("public/me.jpg"),
-    ]);
+export default async function OpenGraphImage() {
+  const fonts = path.join(process.cwd(), "public", "fonts");
+  const [body, display] = await Promise.all([
+    readFile(path.join(fonts, "CabinetGrotesk-Medium.ttf")),
+    readFile(path.join(fonts, "ClashDisplay-Semibold.ttf")),
+  ]);
 
-    const avatarSrc = avatarBuf
-      ? `data:image/jpeg;base64,${avatarBuf.toString("base64")}`
-      : undefined;
-
-    const fonts: { name: string; data: Buffer; weight: 400 | 600 | 700; style: "normal" }[] = [];
-    if (cabinetGroteskBuf) {
-      fonts.push({
-        name: "Cabinet Grotesk",
-        data: cabinetGroteskBuf,
-        weight: 400,
-        style: "normal",
-      });
-    }
-    if (clashDisplayBuf) {
-      fonts.push({
-        name: "Clash Display",
-        data: clashDisplayBuf,
-        weight: 600,
-        style: "normal",
-      });
-    }
-
-    return new ImageResponse(
-      (
-        <div
-          style={{
-            height: "100%",
-            width: "100%",
-            display: "flex",
-            flexDirection: "column",
-            backgroundColor: "#ffffff",
-            padding: "40px",
-          }}
-        >
-          <div
-            style={{
-              height: "100%",
-              width: "100%",
-              display: "flex",
-              flexDirection: "column",
-              backgroundColor: "#fafafa",
-              padding: "40px",
-              border: "1px solid #e5e5e5",
-              borderRadius: "12px",
-              position: "relative",
-            }}
-          >
-            {avatarSrc && (
-              <div
-                style={{
-                  position: "absolute",
-                  top: "40px",
-                  left: "40px",
-                  display: "flex",
-                }}
-              >
-                <img
-                  src={avatarSrc}
-                  alt={DATA.name}
-                  width={140}
-                  height={140}
-                  style={{
-                    borderRadius: "24px",
-                    border: "4px solid #e5e5e5",
-                    objectFit: "cover",
-                  }}
-                />
-              </div>
-            )}
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "flex-end",
-                height: "100%",
-                width: "100%",
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: "Clash Display",
-                  fontSize: "48px",
-                  fontWeight: 600,
-                  lineHeight: 1.1,
-                  color: "#000000",
-                  marginBottom: "12px",
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                Swyam Sharma
-              </div>
-              <div
-                style={{
-                  fontSize: "20px",
-                  fontWeight: 400,
-                  lineHeight: 1.5,
-                  color: "#404040",
-                  marginBottom: "16px",
-                }}
-              >
-                Full-Stack & Agentic AI Engineer
-              </div>
-              <div style={{ display: "flex", gap: "8px" }}>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    backgroundColor: "#f59e0b",
-                    color: "white",
-                    borderRadius: "8px",
-                    padding: "6px 12px",
-                    fontSize: "14px",
-                    fontWeight: 600,
-                  }}
-                >
-                  SIH 2025 Winner
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    backgroundColor: "#e5e5e5",
-                    color: "#404040",
-                    borderRadius: "8px",
-                    padding: "6px 12px",
-                    fontSize: "14px",
-                  }}
-                >
-                  swyamsharma.vercel.app
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      ),
-      {
-        ...size,
-        fonts: fonts.length > 0 ? fonts : undefined,
-      }
-    );
-  } catch (error) {
-    console.error("Error generating OpenGraph image:", error);
-    return new Response(
-      `Failed to generate image: ${error instanceof Error ? error.message : "Unknown error"}`,
-      { status: 500 }
-    );
-  }
+  return new ImageResponse(
+    <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", flexDirection: "column", overflow: "hidden", background: paper, color: ink, fontFamily: "Cabinet", padding: "52px 62px" }}>
+      <Terrain />
+      <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24 }}>
+        <div style={{ width: 14, height: 14, background: orange, borderRadius: 7 }} />
+        Engineering portfolio
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", marginTop: 36, fontFamily: "Clash", fontWeight: 600, fontSize: 117, letterSpacing: "-6px", lineHeight: .98 }}>
+        <span>Swyam</span>
+        <span>Sharma</span>
+      </div>
+      <div style={{ display: "flex", marginTop: 26, fontSize: 31 }}>
+        Software engineering, applied AI, and security.
+      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", borderTop: "2px solid #c7c3b8", paddingTop: 18, fontSize: 23, marginTop: "auto" }}>
+        <span>swyamsharma.vercel.app</span>
+        <span>Delhi NCR, India</span>
+      </div>
+    </div>,
+    {
+      ...size,
+      fonts: [
+        { name: "Cabinet", data: body, style: "normal", weight: 400 },
+        { name: "Clash", data: display, style: "normal", weight: 600 },
+      ],
+    },
+  );
 }

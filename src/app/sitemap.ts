@@ -1,19 +1,13 @@
 import type { MetadataRoute } from "next";
-import { DATA } from "@/data/resume";
+import { projects, projectPath } from "@/portfolio/projects/data";
+
+const origin = "https://swyamsharma.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: DATA.url,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${DATA.url}/privacy`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.1,
-    },
+    { url: origin },
+    { url: origin + "/projects" },
+    ...projects.map((project) => ({ url: origin + projectPath(project) })),
+    { url: origin + "/privacy" },
   ];
 }
