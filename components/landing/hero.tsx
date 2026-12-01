@@ -178,9 +178,9 @@ export function Hero() {
             ) : (
               <>
                 {beforeHighlight}
-                <span className="underline decoration-border/50 underline-offset-4">
+                <a href={heroConfig.descriptionHref} className="underline decoration-border underline-offset-4 hover:text-foreground focus-visible:text-foreground">
                   {heroConfig.descriptionHighlight}
-                </span>
+                </a>
                 {afterHighlight}
               </>
             )}

@@ -13,11 +13,8 @@ import { bannerClientConfig } from "@/config/site-client";
 import { trackEvent } from "@/lib/analytics";
 import { Moon, Search, Sun } from "@/components/shared/site-icons";
 import { useTheme } from "next-themes";
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { navigationConfig } from "@/config/navigation";
-import { FaGithub } from "react-icons/fa6";
-import { SiteSticker } from "@/components/shared/site-sticker";
 import styles from "./site-header.module.css";
 
 const SiteCommandPalette = dynamic(
@@ -27,96 +24,6 @@ const SiteCommandPalette = dynamic(
     ),
   { ssr: false },
 );
-
-function GitHubStarIcon() {
-  return (
-    <span aria-hidden="true" className="relative block size-[16.2px] shrink-0 perspective-near">
-      <span className="relative block size-full transform-3d motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:pointer-fine:group-hover:rotate-x-12 motion-safe:pointer-fine:group-hover:rotate-y-180 motion-safe:group-focus-visible:rotate-x-12 motion-safe:group-focus-visible:rotate-y-180">
-        <span className="absolute inset-0 backface-hidden">
-          <FaGithub className="block size-full" focusable="false" />
-        </span>
-        <span className="absolute inset-0 rotate-y-180 backface-hidden">
-          <SiteSticker
-            name="starfish"
-            size={16.2}
-            loading="eager"
-            style={{ display: "block" }}
-          />
-        </span>
-      </span>
-    </span>
-  );
-}
-
-function GitHubNavLink() {
-  const [starCount, setStarCount] = useState<string | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    try {
-      const path = new URL(bannerClientConfig.openSourceUrl).pathname
-        .split("/")
-        .filter(Boolean);
-      const [owner, repo] = path;
-
-      if (!owner || !repo) return;
-
-      const fetchStarCount = async () => {
-        try {
-          const response = await fetch(
-            `https://api.github.com/repos/${owner}/${repo}`,
-            { signal: controller.signal },
-          );
-          if (!response.ok) return;
-
-          const data = (await response.json()) as { stargazers_count?: number };
-          if (typeof data.stargazers_count !== "number") return;
-
-          setStarCount(
-            new Intl.NumberFormat("en", {
-              notation: "compact",
-              maximumFractionDigits: 1,
-            }).format(data.stargazers_count),
-          );
-        } catch {
-          // silently fail to keep UI stable
-        }
-      };
-
-      fetchStarCount();
-    } catch {
-      // silently fail if URL parsing fails
-    }
-
-    return () => controller.abort();
-  }, []);
-
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Link
-          href={bannerClientConfig.openSourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={navigationConfig.githubLabel}
-          onClick={() => {
-            trackEvent("github_repo_clicked", {
-              repo_url: bannerClientConfig.openSourceUrl,
-              star_count: starCount,
-            });
-          }}
-          className={`group ${styles.githubLink} outline-none`}
-        >
-          <span className={styles.githubFace}>
-            <GitHubStarIcon />
-            {starCount !== null && <span className="font-mono text-[10px]">{starCount}</span>}
-          </span>
-        </Link>
-      </TooltipTrigger>
-      <TooltipContent><p>{bannerClientConfig.openSourceTooltip}</p></TooltipContent>
-    </Tooltip>
-  );
-}
 
 export function HeaderActions() {
   const { setTheme, resolvedTheme } = useTheme();
@@ -201,7 +108,6 @@ export function HeaderActions() {
             <p className="flex items-center gap-1">{navigationConfig.search} <Kbd>Ctrl / ⌘</Kbd> <Kbd>K</Kbd></p>
           </TooltipContent>
         </Tooltip>
-        <GitHubNavLink />
         <Tooltip>
           <TooltipTrigger asChild>
             <button

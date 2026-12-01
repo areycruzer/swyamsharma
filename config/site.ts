@@ -38,9 +38,9 @@ export const aboutItems: AboutItem[] = [
   },
   {
     id: "learn",
-    lead: "I represented India in Singapore",
+    lead: "AICTE selected me to represent India",
     illustration: "plane",
-    body: "where our six-person team built Lore and placed in the top five in the Singtel track.",
+    body: "at the Singapore–India Hackathon. Our six-person team built Lore at Singapore Management University and finished in the Top 5 of the Singtel track.",
   },
 ];
 
@@ -128,6 +128,7 @@ export const siteConfig: PortfolioConfig = {
     "skills",
     "about",
     "sponsors",
+    "security",
     "insights",
     "github",
     "testimonials",
@@ -137,6 +138,7 @@ export const siteConfig: PortfolioConfig = {
   ],
   sectionFlags: {
     socials: true,
+    security: true,
     skills: true,
     components: true,
     about: true,

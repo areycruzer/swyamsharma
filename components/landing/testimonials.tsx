@@ -25,7 +25,7 @@ const stickers = ["globe", "models", "work-open", "sparkles", "usage", "reaction
 const enabledTestimonials: Testimonial[] = hackathons.map((event, index) => ({
   id: event.title, name: event.title, role: [event.date, event.outcome].filter(Boolean).join(" · "),
   content: event.summary ?? event.outcome ?? event.title, avatar: event.title[0],
-  image: `/images/portfolio-stickers/${stickers[index]}.svg`,
+  image: `/images/portfolio-stickers/${stickers[index % stickers.length]}.svg`,
   href: event.links?.[0]?.href, order: index,
 }));
 const marqueeSplit = Math.ceil(enabledTestimonials.length / 2);
@@ -72,7 +72,7 @@ function TestimonialSlide({ testimonial }: { testimonial: Testimonial }) {
             target="_blank"
             rel="noopener noreferrer"
             className="absolute inset-0 z-20"
-            aria-label={`View project for ${testimonial.name}`}
+            aria-label={`Read about ${testimonial.name}`}
           />
         ) : null}
         <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
@@ -192,7 +192,7 @@ export function Testimonials() {
 
       <details className="group border-y">
         <summary className="flex cursor-pointer list-none items-center justify-center gap-2 py-4 font-sans text-xs text-muted-foreground transition-colors hover:text-foreground">
-          View all {hackathons.length} hackathons
+          Explore {hackathons.length} selected events
           <ArrowUpRightCircle className="size-3.5" />
         </summary>
         <ul className="divide-y border-t">

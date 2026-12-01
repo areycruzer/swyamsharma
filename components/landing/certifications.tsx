@@ -81,7 +81,6 @@ export function Certifications() {
           <p>VIPS Technical Campus, Guru Gobind Singh Indraprastha University.</p>
           <p className="mt-1 font-mono text-xs">Aug 2023–May 2027 (expected) · CGPA 8.9/10</p>
           <p className="mt-2">Coursework includes algorithms, operating systems, databases, computer networks, and object-oriented programming.</p>
-          <p className="mt-2">I’ve earned over $3,000 in bug bounties, including work on Axon Ivy, Hunter, and Reown. I’ve also won 16 hackathons.</p>
           <a href="https://www.ipu.ac.in" className="mt-2 inline-block underline">University</a>
           <dl className="mt-4 grid gap-2">
             {skills.map((group) => (

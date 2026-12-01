@@ -11,6 +11,7 @@ import { ProfileBanner } from "@/components/landing/profile-banner";
 import { HomeProjectExplorer } from "@/components/landing/home-project-explorer";
 import { HomeSectionRail } from "@/components/landing/home-section-rail";
 import { GitSkeleton } from "@/components/skeletons/github-skeleton";
+import { SecurityRecognition } from "@/components/landing/security-recognition";
 import { Skills } from "@/components/landing/skills";
 import Social from "@/components/landing/social";
 import { SponsorsSection } from "@/components/landing/sponsors";
@@ -33,6 +34,7 @@ const staticSections: Partial<
 > = {
   socials: () => <Social />,
   skills: () => <Skills />,
+  security: () => <SecurityRecognition />,
   about: () => <About />,
   testimonials: () => <Testimonials />,
   projects: () => (
@@ -50,7 +52,7 @@ const staticSections: Partial<
 };
 
 const railLabels: Partial<Record<SectionId, string>> = {
-  projects: "Work", components: "Contributions", skills: "Stack", sponsors: "Experience",
+  projects: "Work", components: "Contributions", skills: "Stack", sponsors: "Experience", security: "Security",
   testimonials: "Hackathons", bookshelf: "Project shelf", bookmarks: "Research", certifications: "Credentials",
 };
 const legacyAnchors: Partial<Record<SectionId, string>> = {

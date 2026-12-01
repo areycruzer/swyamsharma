@@ -8,6 +8,7 @@ export const heroConfig: HeroConfig = {
   highlightedPhrases: ["AI tools", "public"],
   headlineAfter: ".",
   description:
-    "I build voice agents and tools for developers. Lately I’ve been testing which bugs a call graph misses and sharing what I find.",
-  descriptionHighlight: "sharing",
+    "I build voice agents and developer tools. I’ve won 16 hackathons and earned $3,000+ in bug bounties.",
+  descriptionHighlight: "$3,000+ in bug bounties",
+  descriptionHref: "#security",
 };

@@ -89,7 +89,7 @@ export const hackathons: Hackathon[] = [
       "AICTE selected me to represent India in Singapore. Our six-person team built Lore, a tool that answers account teams’ questions with citations to their customer records.",
     links: [
       { label: "Lore on GitHub", href: "https://github.com/areycruzer/lore" },
-      { label: "Event at SMU", href: "https://iie.smu.edu.sg/singapore-india-hackathon-2026" },
+      { label: "SMU event recap", href: "https://news.smu.edu.sg/news/2026/11/15/singapore-india-hackathon-brings-together-120-student-innovators-and-opens-pathways" },
     ],
   },
   {
@@ -99,17 +99,19 @@ export const hackathons: Hackathon[] = [
     summary:
       "Jayati Ahuja and I built Substrate Friction to measure when a coding tool can safely skip tests on a real bug fix.",
     links: [
+      { label: "HackHydra recap on X", href: "https://x.com/areyswyam/status/2095385383672664274" },
       { label: "Benchmark results", href: "https://areycruzer.github.io/substrate-friction" },
     ],
   },
   {
     title: "Smart India Hackathon",
     date: "Dec 2025",
-    outcome: "Winner",
+    outcome: "National winner · Team LifelineX",
     summary:
       "I led development of Shree Anna, our team’s mobile marketplace for India’s millet supply chain. Farmers and producer groups can trace batches through to the buyer.",
     links: [
       { label: "Shree Anna on GitHub", href: "https://github.com/areycruzer/ShreeAnnaMobile" },
+      { label: "Our mentor’s account", href: "https://www.linkedin.com/posts/dr-shalini-gambhir-9b338b20_feeling-deeply-grateful-and-proud-to-have-activity-7420472947171311616-mLH1" },
       { label: "Team announcement", href: "https://www.linkedin.com/posts/areyswyam_sih2025-smartindiahackathon-innovation-activity-7404868108923875328-hwF5" },
     ],
   },
@@ -120,7 +122,13 @@ export const hackathons: Hackathon[] = [
     summary: "Our team built DreamSpace, an interior-design assistant using CrewAI and AutoGen.",
     links: [{ label: "Watch the demo", href: "https://www.youtube.com/watch?v=bx4HNeQsdbE" }],
   },
-  { title: "HashHacks 7.0", date: "2025", outcome: "1st place" },
+  {
+    title: "HashHacks 7.0",
+    date: "2025",
+    outcome: "1st place · University of Delhi",
+    summary: "Arjun Negi, Vatsal Mishra, Rohit Papnai and I built our winning entry in 24 hours at the Cluster Innovation Centre’s Convoke festival.",
+    links: [{ label: "Rohit’s team recap", href: "https://www.linkedin.com/posts/rohit-papnai-012875219_hackathonwinner-hashhacks-convoke2025-activity-7315050815335895040-jirS" }],
+  },
   { title: "Hack2Hustle", date: "2025", outcome: "2nd place" },
   { title: "Nexathon", date: "2025", outcome: "2nd place" },
   {
@@ -142,6 +150,13 @@ export const hackathons: Hackathon[] = [
     ],
   },
   { title: "Monad Blitz Delhi", date: "2025" },
+  {
+    title: "Hyperbloom September AI/ML",
+    date: "2026",
+    outcome: "3rd place · CodeCrafters prize",
+    summary: "Jayati Ahuja and I entered Kwik 112 and earned a six-month CodeCrafters membership.",
+    links: [{ label: "Winning Devpost entry", href: "https://devpost.com/software/kwik-know-who-s-in-krisis-jez50c" }],
+  },
 ];
 
 export const contributions = [
@@ -179,4 +194,22 @@ export const skills = [
   { name: "AI & agents", tools: "MCP, LangChain, CrewAI, AutoGen, Gemini API, OpenAI API, n8n" },
   { name: "Security", tools: "Digital forensics, ISO 27001, OSINT, Kali Linux" },
   { name: "Testing & delivery", tools: "Git, Docker, Playwright, pytest, GitHub Actions, CI/CD, Vercel, Render" },
+];
+
+export const securityCredits = [
+  {
+    organization: "Hunter",
+    credit: "Hall of Fame · $300 listed",
+    href: "https://hunter.io/security-bounty-program",
+  },
+  {
+    organization: "JD Services",
+    credit: "Hall of Fame",
+    href: "https://jd-services.eu/vdp/#hall-of-fame",
+  },
+  {
+    organization: "IronCore Labs",
+    credit: "Security advisory credit",
+    href: "https://ironcorelabs.com/trust-center/security-advisories/",
+  },
 ];

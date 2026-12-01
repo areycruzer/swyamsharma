@@ -165,6 +165,10 @@ const caseStudies: ProjectStudy[] = [
       {
         label: "Demo video",
         href: "https://www.youtube.com/watch?v=5RH1bvMIUKo"
+      },
+      {
+        label: "Benchmark write-up on X",
+        href: "https://x.com/areyswyam/status/2091572843175649598"
       }
     ],
     story: [
@@ -455,7 +459,140 @@ const caseStudies: ProjectStudy[] = [
       alt: "Search and chat in SkinAI",
       caption: "An excerpt from the public demonstration of the self-hosted assistant."
     }
-  }
+  },
+  {
+    id: "hajiri",
+    title: "Hajiri",
+    tagline: "Attendance on a construction site",
+    description: "A foreman can take a crew’s attendance on a phone, even when the site has no signal.",
+    image: "/videos/hajiri.jpg",
+    imageAlt: "Hajiri construction-site attendance prototype",
+    imageTone: "light",
+    year: 2025,
+    status: "shipped",
+    category: "Field software",
+    tags: ["React", "IndexedDB", "Express", "SQLite"],
+    order: 10,
+    links: [
+      { label: "Source code", kind: "source", href: "https://github.com/areycruzer/erp_v0" },
+    ],
+    story: [
+      {
+        heading: "Taking attendance at the site",
+        text: "Hajiri means attendance in Hindi. I built a mobile-first prototype around the people who keep that record. The foreman selects a site and marks the workers present. The site supervisor reviews those entries and can approve or reject them.",
+      },
+      {
+        heading: "When the connection drops",
+        text: "An entry can stay on the phone in IndexedDB until the app can reach the server again. Once submitted, the attendance record and its review are available to the office. An audit log lets an administrator follow later changes.",
+      },
+    ],
+    media: {
+      src: "/videos/hajiri.jpg",
+      video: "/videos/hajiri.mp4",
+      alt: "The Hajiri web app running with demo records",
+      caption: "The foreman’s dashboard and attendance form with sample site data.",
+    },
+  },
+  {
+    id: "godown",
+    title: "Godown",
+    tagline: "Permissions for a multi-tenant API",
+    description: "A Django service that lets each organization define roles, grant permissions and see who changed them.",
+    image: "/videos/godown.jpg",
+    imageAlt: "Godown’s roles and access console for a demonstration organization",
+    imageTone: "light",
+    year: 2026,
+    status: "shipped",
+    category: "Backend engineering",
+    tags: ["Django REST Framework", "Python", "Celery"],
+    order: 11,
+    links: [
+      { label: "Source code", kind: "source", href: "https://github.com/areycruzer/godown-rbac-system" },
+    ],
+    story: [
+      {
+        heading: "Who can create a purchase order?",
+        text: "Two organizations can use the same API and give different people permission to place an order. I built Godown so an administrator can create a procurement role, choose its permissions and assign it within one organization.",
+      },
+      {
+        heading: "Following a change",
+        text: "A feature can be enabled for one tenant before it reaches the others. The service checks both the feature flag and the person’s role. When an administrator changes access, the audit trail records the before and after values.",
+      },
+    ],
+    media: {
+      src: "/videos/godown.jpg",
+      video: "/videos/godown.mp4",
+      alt: "Roles, feature flags and audit records in the Godown console",
+      caption: "Creating a role, opening feature flags and inspecting the audit trail in a local demo tenant.",
+    },
+  },
+  {
+    id: "hackhalt",
+    title: "HackHalt",
+    tagline: "Cyber awareness for schools and communities",
+    description: "Our team built a website for workshops on recognizing scams and practicing safer habits online.",
+    image: "/videos/hackhalt.jpg",
+    imageAlt: "HackHalt’s cybersecurity awareness website",
+    imageTone: "dark",
+    year: 2025,
+    status: "shipped",
+    category: "Security education",
+    tags: ["React", "TypeScript", "Tailwind CSS"],
+    order: 12,
+    links: [
+      { label: "Source code", kind: "source", href: "https://github.com/areycruzer/hackhalt" },
+    ],
+    story: [
+      {
+        heading: "Talking about scams in everyday language",
+        text: "I worked with the HackHalt team on a public site for its cyber-awareness initiative. A school or community organizer can see what a workshop covers, from spotting phishing messages to using social media more safely.",
+      },
+      {
+        heading: "Showing what a session looks like",
+        text: "The site brings workshop descriptions, photographs from outreach sessions and the team behind them into one place. Visitors can see how the program changes for students, teachers and working professionals.",
+      },
+    ],
+    media: {
+      src: "/videos/hackhalt.jpg",
+      video: "/videos/hackhalt.mp4",
+      alt: "HackHalt’s program and outreach pages",
+      caption: "A recording of the team’s public awareness website.",
+    },
+  },
+  {
+    id: "lazorkit",
+    title: "LazorKit Starter",
+    tagline: "A passkey wallet on Solana devnet",
+    description: "A React starter for exploring a wallet that uses a device passkey to sign messages and send test transactions.",
+    image: "/videos/lazorkit.jpg",
+    imageAlt: "The LazorKit Starter site and its interactive playground",
+    imageTone: "dark",
+    year: 2025,
+    status: "shipped",
+    category: "Developer tools",
+    tags: ["React", "TypeScript", "LazorKit", "Solana"],
+    order: 13,
+    links: [
+      { label: "Devnet playground", kind: "live", href: "https://lazorkit-starter-hero.vercel.app" },
+      { label: "Source code", kind: "source", href: "https://github.com/areycruzer/lazorkit-starter-hero" },
+    ],
+    story: [
+      {
+        heading: "From passkey to first signature",
+        text: "I built a starter around the LazorKit SDK to make its wallet flow easier to try. The playground walks a developer from creating a passkey on their device to signing a message or sending a transaction with test SOL.",
+      },
+      {
+        heading: "Seeing what the wallet did",
+        text: "The playground keeps a debug console alongside the actions. After a transfer, a developer can open the signature in the explorer to check the result on Solana devnet.",
+      },
+    ],
+    media: {
+      src: "/videos/lazorkit.jpg",
+      video: "/videos/lazorkit.mp4",
+      alt: "Navigating the LazorKit Starter app",
+      caption: "The starter’s landing page, tutorials and passkey setup guide.",
+    },
+  },
 ];
 
 export const projectsConfig = caseStudies.map((project) => ({
@@ -467,7 +604,7 @@ export const projectsConfig = caseStudies.map((project) => ({
 }));
 
 const featuredStudyIds = new Set([
-  "lore", "substrate-friction", "deltakit", "hire", "shree-anna", "dreamspace",
+  "lore", "substrate-friction", "deltakit", "hire", "shree-anna", "hajiri",
 ]);
 
 export const featuredProjects: ProjectExplorerItem[] = projectsConfig

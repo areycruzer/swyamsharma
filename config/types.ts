@@ -3,6 +3,7 @@ import type { ComponentType, SVGProps } from "react";
 
 export type SectionId =
   | "socials"
+  | "security"
   | "skills"
   | "components"
   | "about"
@@ -109,6 +110,7 @@ export interface HeroConfig {
   headlineAfter: string;
   description: string;
   descriptionHighlight: string;
+  descriptionHref: string;
 }
 
 export interface AboutConfig {

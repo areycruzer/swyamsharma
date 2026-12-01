@@ -125,6 +125,13 @@ export function SiteCommandPalette({
             onSelect: () => window.location.assign("/resume"),
           },
           {
+            id: "go-security",
+            label: "Security recognition",
+            icon: <ShieldCheck className="size-4" />,
+            keywords: ["bug bounties", "hall of fame", "disclosures", "awards"],
+            onSelect: go("/#security"),
+          },
+          {
             id: "go-privacy",
             label: "Privacy",
             icon: <ShieldCheck className="size-4" />,
