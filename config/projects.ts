@@ -593,6 +593,40 @@ const caseStudies: ProjectStudy[] = [
       caption: "The starter’s landing page, tutorials and passkey setup guide.",
     },
   },
+  {
+    id: "swyf",
+    title: "SWYF",
+    tagline: "Virtual fitting room",
+    description: "An early team prototype for trying on clothes digitally and using computer vision to suggest outfit colors.",
+    image: "/videos/swyf.jpg",
+    imageAlt: "The SWYF virtual fitting room demo",
+    imageTone: "dark",
+    year: 2025,
+    status: "shipped",
+    category: "Computer vision",
+    tags: ["React", "Python", "OpenCV"],
+    order: 14,
+    links: [
+      { label: "Devpost submission", href: "https://devpost.com/software/swyf-see-what-you-fit-w1vm25" },
+      { label: "Full team demo", href: "https://www.youtube.com/watch?v=Jifin_dZOWk" },
+    ],
+    story: [
+      {
+        heading: "Trying clothes on before buying",
+        text: "Our team built SWYF, short for See What You Fit, to explore how shoppers could preview clothes online. The prototype used garment overlays to show what an item might look like.",
+      },
+      {
+        heading: "Suggesting colors from a photo",
+        text: "We also built a computer-vision tool that estimates skin tone from an uploaded photo and suggests a color palette. The team demo shows how that feature fit alongside the virtual try-on prototype.",
+      },
+    ],
+    media: {
+      src: "/videos/swyf.jpg",
+      video: "/videos/swyf.mp4",
+      alt: "The SWYF prototype opening its color analyzer and showing suggested colors",
+      caption: "An excerpt from the team’s hackathon demo.",
+    },
+  },
 ];
 
 export const projectsConfig = caseStudies.map((project) => ({
@@ -604,7 +638,7 @@ export const projectsConfig = caseStudies.map((project) => ({
 }));
 
 const featuredStudyIds = new Set([
-  "lore", "substrate-friction", "deltakit", "hire", "shree-anna", "hajiri",
+  "lore", "substrate-friction", "deltakit", "hire", "dishedit", "shree-anna", "hajiri",
 ]);
 
 export const featuredProjects: ProjectExplorerItem[] = projectsConfig

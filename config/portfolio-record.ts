@@ -104,6 +104,12 @@ export const hackathons: Hackathon[] = [
     ],
   },
   {
+    title: "HydraDB Security Hackathon",
+    date: "2026",
+    outcome: "Top 10 · Bug bounty competition",
+    summary: "The organizers placed my responsible disclosure in the top 10 of more than 20 submissions.",
+  },
+  {
     title: "Smart India Hackathon",
     date: "Dec 2025",
     outcome: "National winner · Team LifelineX",
