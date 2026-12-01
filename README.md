@@ -4,11 +4,11 @@ The portfolio brings together my software engineering projects, research, securi
 
 ## Local development
 
-Use Node.js 22 or newer and pnpm. Install the locked dependencies and start the development server.
+Use Node.js 22 or newer and npm. Install the locked dependencies and start the development server.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm dev
+npm ci
+npm run dev
 ```
 
 Open [localhost:3000](http://localhost:3000). The portfolio and project pages work without external service credentials. To enable analytics or the contact form locally, copy `.env.example` to `.env.local` and set the relevant values.
@@ -22,18 +22,18 @@ Open [localhost:3000](http://localhost:3000). The portfolio and project pages wo
 
 ## Editing the portfolio
 
-- **Projects.** The project collection in `src/portfolio/projects/data.ts` supplies the archive, detail pages, and sitemap. Keep existing project IDs stable for shared URLs. Include a personal contribution, a concrete decision, and public evidence where available.
-- **Experience and recognition.** Update `src/portfolio/record/record.ts` and its section component for internships, community work, selected hackathons, and open-source contributions. Lifetime hackathon wins and individual competition placements are separate facts.
+- **Projects.** The project collection in `config/projects.ts` supplies the archive, detail pages, and sitemap. Keep existing project IDs stable for shared URLs. Include a personal contribution, a concrete decision, and public evidence where available.
+- **Experience and recognition.** Update `config/portfolio-record.ts` and its section component for internships, community work, selected hackathons, and open-source contributions. Lifetime hackathon wins and individual competition placements are separate facts.
 - **Résumé and media.** The public PDF is `public/Swyam-Sharma-Resume.pdf`. Existing résumé and social links remain reachable through `/resume`, `/go/resume`, `/go/github`, and `/go/linkedin`. Project demos and posters are in `public/videos`. A public project website or demo is sufficient for private-source work.
-- **Sharing and indexing.** The social card is rendered from bundled fonts in `src/app/opengraph-image.tsx`. The sitemap lists the home page, project archive, project pages, and privacy page under the production domain.
+- **Sharing and indexing.** The social card is rendered from bundled fonts in `app/opengraph-image.tsx`. The sitemap lists the home page, project archive, project pages, and privacy page under the production domain.
 
 ## Review and release
 
 Run the production build and start it locally.
 
 ```sh
-pnpm build
-pnpm start
+npm run build
+npm start
 ```
 
 Check the home page, project search, a case study, résumé download, contact links, and both themes. Test on a narrow screen and with keyboard navigation. Open a pull request against `main` and review its Vercel preview before merging. The existing Vercel project deploys the production branch to [swyamsharma.vercel.app](https://swyamsharma.vercel.app/).
