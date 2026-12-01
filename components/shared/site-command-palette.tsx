@@ -120,7 +120,9 @@ export function SiteCommandPalette({
             label: "Résumé",
             icon: <MessageSquareQuote className="size-4" />,
             keywords: ["resume", "experience", "cv", "download"],
-            onSelect: go("/resume"),
+            // This URL redirects to a PDF and requires a browser document request.
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+            onSelect: () => window.location.assign("/resume"),
           },
           {
             id: "go-privacy",

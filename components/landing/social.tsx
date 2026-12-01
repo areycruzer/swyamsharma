@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { socialSectionConfig, socialsConfig } from "@/config/socials";
 import type { SocialIcon, SocialLink } from "@/config/types";
@@ -185,7 +184,7 @@ const Social = () => {
           return (
             <Tooltip key={social.id}>
               <TooltipTrigger asChild>
-                <Link
+                <a
                   href={social.href ?? "#"}
                   target={social.action === "external" ? "_blank" : undefined}
                   rel={social.action === "external" ? "noopener noreferrer" : undefined}
@@ -199,7 +198,7 @@ const Social = () => {
                   className="group micro-press block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 focus-visible:ring-offset-0"
                 >
                   {cellContent}
-                </Link>
+                </a>
               </TooltipTrigger>
               <TooltipContent>
                 <p className="flex items-center gap-1">
