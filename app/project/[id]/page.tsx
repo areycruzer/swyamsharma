@@ -73,11 +73,12 @@ export default async function ProjectPage({
     notFound();
   }
 
-  const { id, title, tagline, year, description, image, imageAlt, imageTone, links } = project;
+  const { id, title, tagline, year, description, image, imageAlt, imageTone, previewVideo, previewCaption, links } = project;
   const { media } = project;
+  const separateDemo = media.video && media.video !== previewVideo;
 
   return (
-    <ProjectContent project={{ id, title, tagline, year, description, image, imageAlt, imageTone, links }}>
+    <ProjectContent project={{ id, title, tagline, year, description, image, imageAlt, imageTone, links }} previewVideo={previewVideo} previewCaption={previewCaption} previewId={separateDemo ? "walkthrough" : "demo"}>
       {project.story.map((section) => (
         <section key={section.heading}>
           <h2 className="text-[15px] font-medium leading-6">{section.heading}</h2>
@@ -90,8 +91,8 @@ export default async function ProjectPage({
           )}
         </section>
       ))}
-      {(media.video || media.src !== image) ? (
-        <figure id="demo" className="scroll-mt-20">
+      {(separateDemo || (!media.video && media.src !== image)) ? (
+        <figure id={separateDemo ? "demo" : "supporting-image"} className="scroll-mt-20">
           {media.video ? (
             <video controls playsInline preload="none" poster={media.src} aria-label={media.alt} className="w-full rounded-sm">
               <source src={media.video} type="video/mp4" />
@@ -104,9 +105,7 @@ export default async function ProjectPage({
           )}
           <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">{media.caption}</figcaption>
         </figure>
-      ) : (
-        <p className="text-xs leading-5 text-muted-foreground">{media.caption}</p>
-      )}
+      ) : null}
       <p className="text-xs leading-5 text-muted-foreground">{project.tags.join(" · ")}</p>
     </ProjectContent>
   );

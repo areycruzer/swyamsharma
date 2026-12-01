@@ -1,5 +1,6 @@
 "use client";
 
+import { ProjectVideo } from "@/components/project-video";
 import { Button } from "@/components/ui/button";
 import { PaperFrame } from "@/components/shared/paper-frame";
 import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
@@ -30,9 +31,15 @@ const itemVariants = revealVariants({ y: 10 });
 const pillClass = "group h-9 gap-1.5 rounded-full px-4 text-[13px]";
 export function ProjectContent({
   project,
+  previewVideo,
+  previewCaption,
+  previewId,
   children,
 }: {
   project: Pick<ProjectStudy, "id" | "title" | "tagline" | "year" | "description" | "image" | "imageAlt" | "imageTone" | "links">;
+  previewVideo?: string;
+  previewCaption: string;
+  previewId: string;
   children: ReactNode;
 }) {
   const shouldReduceMotion = useReducedMotion();
@@ -73,23 +80,34 @@ export function ProjectContent({
               </p>
             </m.header>
 
-            <m.div variants={itemVariants} className="pt-5">
-              <div className="w-full min-w-[12rem] max-w-[min(100%,calc((100dvh-30rem)*1.6))]">
+            <m.div id={previewId} variants={itemVariants} className="scroll-mt-20 pt-5">
+              <figure className="w-full min-w-[12rem] max-w-[min(100%,calc((100dvh-30rem)*1.6))]">
                 <PaperFrame className="aspect-[16/10] w-full">
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fill
-                    sizes="(min-width: 640px) 488px, 100vw"
-                    className={cn(
-                      "object-cover object-top",
-                      project.imageTone === "light" &&
-                        "dark:[filter:invert(0.9)_hue-rotate(180deg)]",
-                    )}
-                    priority
-                  />
+                  {previewVideo ? (
+                    <ProjectVideo
+                      src={previewVideo}
+                      poster={project.image}
+                      title={project.title}
+                      controls
+                      className="h-full w-full object-contain"
+                    />
+                  ) : (
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt}
+                      fill
+                      sizes="(min-width: 640px) 488px, 100vw"
+                      className={cn(
+                        "object-cover object-top",
+                        project.imageTone === "light" &&
+                          "dark:[filter:invert(0.9)_hue-rotate(180deg)]",
+                      )}
+                      priority
+                    />
+                  )}
                 </PaperFrame>
-              </div>
+                <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">{previewCaption}</figcaption>
+              </figure>
             </m.div>
 
             <m.div variants={itemVariants} className="pt-5">
