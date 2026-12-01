@@ -18,7 +18,7 @@ export default function PrivacyPage() {
   const hasContactForm = Boolean(process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID);
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-6 py-14 sm:py-20">
+    <main className="mx-auto w-full max-w-3xl px-6 py-14 sm:py-20">
       <Link className="inline-flex min-h-10 items-center gap-2 text-sm font-medium underline underline-offset-4" href="/">
         <ArrowLeft size={15} aria-hidden="true" /> Back to the portfolio
       </Link>
@@ -46,6 +46,6 @@ export default function PrivacyPage() {
         </section>
         <p>For privacy questions, email <a className="font-medium text-foreground underline underline-offset-4" href="mailto:swyam7@gmail.com">swyam7@gmail.com</a>.</p>
       </div>
-    </article>
+    </main>
   );
 }
