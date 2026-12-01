@@ -1,9 +1,13 @@
 "use client";
 
+import { ProjectVideo } from "@/components/project-video";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import {
   ArrowUpRight,
   ImageIcon,
+  Play,
+  X,
 } from "lucide-react";
 import {
   AnimatePresence,
@@ -13,6 +17,7 @@ import {
   useReducedMotion,
   useSpring,
 } from "motion/react";
+import { Popover as PopoverPrimitive } from "radix-ui";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -42,6 +47,7 @@ export interface ProjectExplorerItem {
   githubUrl?: string;
   image?: string;
   imageAlt?: string;
+  video?: string;
   showImage?: boolean;
   enabled?: boolean;
   order?: number;
@@ -60,6 +66,15 @@ const getServerSnapshot = () => false;
 
 const PREVIEW_WIDTH = 300;
 const PREVIEW_HEIGHT = 240;
+function previewPosition(x: number, y: number) {
+  const maxX = window.innerWidth - PREVIEW_WIDTH - 12;
+  const left = x + PREVIEW_WIDTH + 36 <= window.innerWidth ? x + 24 : x - PREVIEW_WIDTH - 24;
+  return {
+    x: Math.max(12, Math.min(left, maxX)),
+    y: Math.max(12, Math.min(y - PREVIEW_HEIGHT / 2, window.innerHeight - PREVIEW_HEIGHT - 12)),
+  };
+}
+
 const PAPER_EDGE =
   "polygon(1% 2%, 12% 0.5%, 25% 1.5%, 38% 0%, 54% 1%, 69% 0.5%, 83% 1.5%, 98% 0%, 99% 14%, 98.5% 31%, 100% 48%, 99% 65%, 99.5% 82%, 98% 99%, 84% 98%, 70% 100%, 55% 98.5%, 40% 99.5%, 25% 98%, 11% 99.5%, 0% 98%, 1% 82%, 0% 65%, 1.5% 48%, 0.5% 31%, 1% 15%)";
 const PAPER_TEXTURE = {
@@ -183,7 +198,7 @@ function StatusBadge({ status }: { status: ProjectStatus }) {
 }
 
 interface PreviewHandlers {
-  onPreviewStart: (project: ProjectExplorerItem, anchor?: DOMRect) => void;
+  onPreviewStart: (project: ProjectExplorerItem, x: number, y: number) => void;
   onPreviewEnd: () => void;
   showHoverPreview: boolean;
   onProjectClick?: (project: ProjectExplorerItem, targetType: "case_study" | "external_url", url: string) => void;
@@ -209,7 +224,7 @@ function WorkRow({
   };
 
   return (
-    <li className="relative">
+    <li className="group/row relative">
       <Link
         href={href}
         onClick={handleClick}
@@ -217,22 +232,22 @@ function WorkRow({
           ? { target: "_blank", rel: "noopener noreferrer" }
           : {})}
         onMouseEnter={
-          showHoverPreview ? () => onPreviewStart(project) : undefined
+          showHoverPreview ? (event) => onPreviewStart(project, event.clientX, event.clientY) : undefined
         }
         onMouseLeave={showHoverPreview ? onPreviewEnd : undefined}
         onFocus={
           showHoverPreview
-            ? (event) =>
-                onPreviewStart(
-                  project,
-                  event.currentTarget.getBoundingClientRect(),
-                )
+            ? (event) => {
+                if (!event.currentTarget.matches(":focus-visible")) return;
+                const anchor = event.currentTarget.getBoundingClientRect();
+                onPreviewStart(project, anchor.right, anchor.top + anchor.height / 2);
+              }
             : undefined
         }
         onBlur={showHoverPreview ? onPreviewEnd : undefined}
         className="group micro-transition flex min-h-11 items-center gap-2 rounded-sm px-3 py-2 hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20"
       >
-        <span className="min-w-0 flex-1 truncate text-sm font-medium transition-colors group-hover:text-primary group-focus-visible:text-primary">
+        <span className={cn("min-w-0 flex-1 truncate text-sm font-medium transition-colors group-hover:text-primary group-focus-visible:text-primary", showHoverPreview && project.video && "mr-8")}>
           {subtitle ? (
             <>
                 <span className="inline font-medium text-foreground group-hover:text-primary group-focus-visible:text-primary">
@@ -256,6 +271,28 @@ function WorkRow({
           {linkIcon ?? <ArrowUpRight className="size-3.5" />}
         </span>
       </Link>
+      {showHoverPreview && project.video && (
+        <Popover modal onOpenChange={(open) => { if (open) onPreviewEnd(); }}>
+          <PopoverTrigger asChild>
+            <button
+              type="button"
+              aria-label={`Play ${name} preview`}
+              className="absolute inset-y-0 right-8 my-auto inline-flex size-9 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover/row:opacity-100 group-focus-within/row:opacity-100 data-[state=open]:opacity-100 motion-reduce:opacity-100"
+            >
+              <Play aria-hidden="true" className="size-3.5" />
+            </button>
+          </PopoverTrigger>
+          <PopoverContent align="end" collisionPadding={12} aria-label={`${name} preview`} className="w-[min(26rem,calc(100vw-1.5rem))]">
+            <ProjectVideo src={project.video} poster={project.image} title={name} controls autoPlay className="aspect-video w-full rounded-sm bg-muted object-contain" />
+            <div className="flex items-center justify-between gap-2 pl-1">
+              <p className="font-serif text-lg italic leading-5">{name}</p>
+              <PopoverPrimitive.Close aria-label="Close preview" className="inline-flex size-8 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+                <X aria-hidden="true" className="size-4" />
+              </PopoverPrimitive.Close>
+            </div>
+          </PopoverContent>
+        </Popover>
+      )}
     </li>
   );
 }
@@ -270,7 +307,7 @@ export type ProjectExplorerProps = {
   showHeading?: boolean;
   /** Choose whether every year or only the most recent year starts expanded. */
   defaultOpen?: "all" | "latest";
-  /** Enable or disable the floating cursor hover image preview card. Default: true */
+  /** Enable hover previews and the explicit walkthrough control. Default: true. */
   showHoverPreview?: boolean;
   /** Optional callback fired when a project link is clicked. */
   onProjectClick?: (project: ProjectExplorerItem, targetType: "case_study" | "external_url", url: string) => void;
@@ -350,46 +387,34 @@ export function ProjectExplorer({
 
   useEffect(() => {
     const hide = () => setActiveProject(null);
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") hide(); };
     window.addEventListener("scroll", hide, { passive: true });
-    return () => window.removeEventListener("scroll", hide);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", hide);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   const handleMouseMove = useCallback(
     (event: React.MouseEvent) => {
       if (!showHoverPreview || !activeProject) return;
-      const flip = event.clientX > window.innerWidth - PREVIEW_WIDTH - 48;
-      springX.set(event.clientX + (flip ? -(PREVIEW_WIDTH + 24) : 24));
-      springY.set(
-        Math.max(
-          16,
-          Math.min(
-            event.clientY - PREVIEW_HEIGHT / 2,
-            window.innerHeight - PREVIEW_HEIGHT - 24,
-          ),
-        ),
-      );
+      const position = previewPosition(event.clientX, event.clientY);
+      springX.set(position.x);
+      springY.set(position.y);
     },
     [springX, springY, showHoverPreview, activeProject],
   );
 
   const handlePreviewStart = useCallback(
-    (project: ProjectExplorerItem, anchor?: DOMRect) => {
-      if (!showHoverPreview) return;
+    (project: ProjectExplorerItem, x: number, y: number) => {
+      if (!showHoverPreview || !canHover || prefersReducedMotion) return;
+      const position = previewPosition(x, y);
+      springX.jump(position.x);
+      springY.jump(position.y);
       setActiveProject(project);
-      if (anchor) {
-        const flip = anchor.right > window.innerWidth - PREVIEW_WIDTH - 48;
-        springX.set(
-          flip ? anchor.left - PREVIEW_WIDTH - 16 : anchor.right + 16,
-        );
-        springY.set(
-          Math.max(
-            16,
-            Math.min(anchor.top, window.innerHeight - PREVIEW_HEIGHT - 24),
-          ),
-        );
-      }
     },
-    [springX, springY, showHoverPreview],
+    [springX, springY, showHoverPreview, canHover, prefersReducedMotion],
   );
 
   const handlePreviewEnd = useCallback(() => setActiveProject(null), []);
@@ -478,7 +503,7 @@ export function ProjectExplorer({
       <AnimatePresence>
         {showPreview && activeProject ? (
           <m.div
-            key={activeProject.id}
+            key="work-preview"
             aria-hidden="true"
             initial={{ opacity: 0, scale: 0.92, rotate: -2 }}
             animate={{ opacity: 1, scale: 1, rotate: 1.5 }}
@@ -497,7 +522,16 @@ export function ProjectExplorer({
                 style={PAPER_TEXTURE}
               />
               <div className="relative overflow-hidden bg-muted/40">
-                {hasImage ? (
+                {activeProject.video ? (
+                  <ProjectVideo
+                    key={activeProject.id}
+                    src={activeProject.video}
+                    poster={activeProject.image}
+                    title={activeProject.title}
+                    autoPlay
+                    className="aspect-video w-full object-contain"
+                  />
+                ) : hasImage ? (
                   <Image
                     src={activeProject.image!}
                     alt={activeProject.imageAlt ?? ""}

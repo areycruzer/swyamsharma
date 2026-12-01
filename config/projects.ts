@@ -8,6 +8,8 @@ export const projectsSectionConfig = {
 };
 
 export interface ProjectStudy extends Project {
+  /** A separate current walkthrough when the case also includes an earlier demo. */
+  walkthrough?: { src: string; caption: string };
   links: { label: string; href: string; kind?: "source" | "live" }[];
   story: { heading: string; text: string; chart?: { src: string; alt: string; caption: string } }[];
   media: { src: string; alt: string; video?: string; caption: string };
@@ -16,6 +18,10 @@ export interface ProjectStudy extends Project {
 const caseStudies: ProjectStudy[] = [
   {
     id: "lore",
+    walkthrough: {
+      src: "/videos/lore.mp4",
+      caption: "Ask Lore about a synthetic customer account, inspect its pipeline, and follow the citations behind a recommendation.",
+    },
     title: "Lore",
     tagline: "Cited account histories for Singtel",
     description: "A cited customer history for Singtel’s account teams, built with a six-person team in Singapore.",
@@ -65,6 +71,10 @@ const caseStudies: ProjectStudy[] = [
   },
   {
     id: "kwik-112",
+    walkthrough: {
+      src: "/videos/kwik-112.mp4",
+      caption: "The AssemblyAI prototype follows a scripted caller through intake and displays synthetic incidents on the dispatcher’s board.",
+    },
     title: "Kwik 112",
     tagline: "Multilingual emergency intake",
     description: "A multilingual emergency-intake prototype that keeps the dispatcher in control of severity and dispatch.",
@@ -224,8 +234,9 @@ const caseStudies: ProjectStudy[] = [
     ],
     media: {
       src: "/videos/shree-anna.jpg",
+      video: "/videos/shree-anna.mp4",
       alt: "Shree Anna project artwork",
-      caption: "Shree Anna, built for Smart India Hackathon 2025."
+      caption: "Filter the sample millet marketplace by category and search the catalog for Bajra in our Smart India Hackathon prototype."
     }
   },
   {
@@ -272,8 +283,9 @@ const caseStudies: ProjectStudy[] = [
     ],
     media: {
       src: "/project-art/deltakit-counts.webp",
+      video: "/videos/deltakit.mp4",
       alt: "Pilot failure counts grouped by noise setting and number of shots",
-      caption: "Observed logical failures from the pilot. The linked reproduction note includes counts for individual probes."
+      caption: "Walk through my benchmark note on Deltakit issue #420 and open the raw shot and failure counts for the pilot."
     }
   },
   {
@@ -311,8 +323,9 @@ const caseStudies: ProjectStudy[] = [
     ],
     media: {
       src: "/project-art/hire.webp",
+      video: "/videos/hire.mp4",
       alt: "Public landing page of Hire",
-      caption: "The public Hire site. This was a joint project with Jayati Ahuja."
+      caption: "Jayati Ahuja and I built Hire. With demo listings, the walkthrough shows a role match, saving a job, an assisted application form, and the tracking board."
     }
   },
   {
@@ -447,6 +460,8 @@ const caseStudies: ProjectStudy[] = [
 
 export const projectsConfig = caseStudies.map((project) => ({
   ...project,
+  previewVideo: project.walkthrough?.src ?? project.media.video,
+  previewCaption: project.walkthrough?.caption ?? project.media.caption,
   liveUrl: project.links.find((link) => link.kind === "live")?.href,
   githubUrl: project.links.find((link) => link.kind === "source")?.href,
 }));
@@ -466,6 +481,7 @@ export const featuredProjects: ProjectExplorerItem[] = projectsConfig
     order: project.order,
     image: project.image,
     imageAlt: project.imageAlt,
+    video: project.previewVideo,
   }));
 
 // The original Ride Hack prototype predates the AssemblyAI build in the archive.
@@ -477,5 +493,6 @@ featuredProjects.push({
   year: 2025,
   order: 3,
   image: "/videos/kwik.jpg",
+  video: "/videos/kwik.mp4",
   imageAlt: "Dispatch map in the original Kwik prototype",
 });

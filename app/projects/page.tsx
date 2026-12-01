@@ -20,6 +20,7 @@ export default function ProjectsPage() {
     href: `/project/${project.id}`,
     image: project.image,
     imageAlt: project.imageAlt,
+    video: project.previewVideo,
     order: project.order,
   }));
 
