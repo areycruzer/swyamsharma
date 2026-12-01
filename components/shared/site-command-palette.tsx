@@ -120,7 +120,7 @@ export function SiteCommandPalette({
             label: "Résumé",
             icon: <MessageSquareQuote className="size-4" />,
             keywords: ["resume", "experience", "cv", "download"],
-            onSelect: go("/resume"),
+            onSelect: () => window.location.assign("/resume"),
           },
           {
             id: "go-privacy",
