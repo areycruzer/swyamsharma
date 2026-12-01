@@ -1,101 +1,38 @@
-import Navbar from "@/components/navbar";
-import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { DATA } from "@/data/resume";
-import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
-import { SiteFooter } from "@/components/site-footer";
+import Link from "next/link";
+import localFont from "next/font/local";
+import { ArrowUp } from "lucide-react";
+import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@/components/analytics";
+import { Header } from "@/portfolio/shell/Header";
+import "./globals.css";
+import "./portfolio.css";
 
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-mono",
-});
-
+const sans = localFont({ src: "../portfolio/fonts/Geist.woff2", variable: "--type-sans", weight: "100 900", display: "swap" });
+const serif = localFont({ src: "../portfolio/fonts/InstrumentSerif-Italic.woff2", variable: "--type-serif", style: "italic", display: "swap" });
+const mono = localFont({ src: "../portfolio/fonts/GeistMono.woff2", variable: "--type-mono", display: "swap", preload: false });
+const title = "Swyam Sharma | Software Engineer";
+const description = "Software, AI and security projects by Swyam Sharma. Explore Lore, Kwik 112 and Substrate Friction, with demos, engineering decisions and public results.";
 export const metadata: Metadata = {
-  metadataBase: new URL(DATA.url),
-  title: {
-    default: "Swyam Sharma | Full-Stack & Agentic AI Engineer",
-    template: "%s | Swyam Sharma",
-  },
-  description: DATA.seoDescription,
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Swyam Sharma | Full-Stack & Agentic AI Engineer",
-    description: DATA.seoDescription,
-    url: DATA.url,
-    siteName: "Swyam Sharma",
-    locale: "en_IN",
-    type: "website",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Swyam Sharma | Full-Stack & Agentic AI Engineer",
-    description: DATA.seoDescription,
-  },
+  metadataBase: new URL("https://swyamsharma.vercel.app"),
+  title: { default: title, template: "%s | Swyam Sharma" }, description,
+  openGraph: { title, description, siteName: "Swyam Sharma", locale: "en_IN", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
   return (
-    <html lang="en-IN" suppressHydrationWarning>
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased relative",
-          geist.variable,
-          geistMono.variable
-        )}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <TooltipProvider delayDuration={0}>
-            <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
-              <FlickeringGrid
-                className="h-full w-full"
-                squareSize={2}
-                gridGap={2}
-                style={{
-                  maskImage: "linear-gradient(to bottom, black, transparent)",
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom, black, transparent)",
-                }}
-              />
-            </div>
-            <div className="relative z-10 max-w-2xl mx-auto py-12 sm:py-24 px-6">
-              {children}
-              <SiteFooter />
-            </div>
-            <Navbar />
-            <Analytics />
-          </TooltipProvider>
+    <html lang="en-IN" suppressHydrationWarning className={[sans.variable, serif.variable, mono.variable].join(" ")}>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <a className="skip-link" href="#page-content">Skip to content</a>
+          <Header />
+          <div id="page-content" tabIndex={-1} className="site-width page-content">{children}</div>
+          <footer className="page-footer"><div className="site-width footer-inner">
+            <Link href="/">Swyam Sharma</Link><Link href="/privacy">Privacy</Link>
+            <a href="#page-content">Back to top <ArrowUp size={13} /></a>
+          </div></footer>
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

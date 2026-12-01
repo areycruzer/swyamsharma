@@ -149,7 +149,7 @@ export const DATA: Resume = {
   url: "https://swyamsharma.vercel.app",
   location: "Delhi NCR, India",
   locationLink: "https://www.google.com/maps/place/Delhi+NCR",
-  avatarUrl: "/me.jpg",
+  avatarUrl: "/swyam-portrait.webp",
   email: "swyam7@gmail.com",
   openToWork:
     "Open to SWE, Full-Stack and AI Engineer roles (India or remote)",

@@ -1,15 +1,12 @@
 import type { MetadataRoute } from "next";
-import { DATA } from "@/data/resume";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/go/", "/resume", "/me", "/sw-rx/"],
-      },
-    ],
-    sitemap: `${DATA.url}/sitemap.xml`,
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/go/", "/resume", "/me$", "/me?", "/sw-rx/"],
+    },
+    sitemap: "https://swyamsharma.vercel.app/sitemap.xml",
   };
 }

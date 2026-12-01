@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
       })
     );
   }
-  const res = NextResponse.redirect(link.href, 302);
+  const res = NextResponse.redirect(new URL(link.href, req.url), 302);
   res.headers.set("Cache-Control", "no-store");
   res.headers.set("X-Robots-Tag", "noindex");
   return res;
