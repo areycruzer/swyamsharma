@@ -1,6 +1,7 @@
 "use client";
 
 import { Kbd } from "@/components/ui/kbd";
+import { AnimationSoundButton } from "@/components/shared/animation-sound-button";
 import {
   Tooltip,
   TooltipContent,
@@ -25,7 +26,7 @@ const SiteCommandPalette = dynamic(
   { ssr: false },
 );
 
-export function HeaderActions() {
+export function HeaderActions({ showAnimationSound }: { showAnimationSound: boolean }) {
   const { setTheme, resolvedTheme } = useTheme();
   const themeAudioRef = useRef<HTMLAudioElement>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -90,6 +91,7 @@ export function HeaderActions() {
         {...revealOnMount({ y: -10 })}
         className="pointer-events-auto flex shrink-0 items-center"
       >
+        {showAnimationSound && <AnimationSoundButton />}
         <Tooltip>
           <TooltipTrigger asChild>
             <button
@@ -99,7 +101,7 @@ export function HeaderActions() {
                 setPaletteMounted(true);
                 setPaletteOpen(true);
               }}
-              className={`${styles.utility} ${styles.searchUtility} cursor-pointer`}
+              className={`${styles.utility} cursor-pointer`}
             >
               <span className={styles.utilityFace}><Search className="size-[14.4px]" /></span>
             </button>

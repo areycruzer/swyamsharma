@@ -12,7 +12,7 @@ body {
   position: absolute;
   bottom: 7px;
   left: 50%;
-  width: min(100%, 620px);
+  width: min(100%, 590px);
   aspect-ratio: 4 / 3;
   transform: translateX(-50%);
   visibility: hidden;
@@ -26,51 +26,4 @@ body {
 #stage canvas {
   background: transparent;
   image-rendering: pixelated;
-}
-
-#sound {
-  position: absolute;
-  top: 12px;
-  right: 112px;
-  min-width: 66px;
-  height: 30px;
-  padding: 0 8px;
-  border: 1px solid light-dark(#dad8d6, #3b3736);
-  border-radius: 9px;
-  background: light-dark(#f8f7f6, #262322);
-  color: light-dark(#333, #e5e5e5);
-  font: 600 11px / 1 system-ui, sans-serif;
-  cursor: pointer;
-}
-
-#sound[aria-pressed="true"] {
-  border-color: light-dark(#b7d3ed, #31455a);
-  background: light-dark(#e2effe, #152231);
-  color: light-dark(#145798, #75bbff);
-}
-
-#sound:focus-visible {
-  outline: 2px solid light-dark(#145798, #75bbff);
-  outline-offset: 2px;
-}
-
-#sound:disabled {
-  opacity: .55;
-  cursor: default;
-}
-
-#status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-@media (min-width: 640px) {
-  #sound {
-    top: 16px;
-  }
 }
