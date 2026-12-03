@@ -2,6 +2,7 @@
 
 import { AboutIllustration } from "@/components/landing/about-illustration";
 import { HeroName } from "@/components/landing/hero-name";
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { heroConfig } from "@/config/hero";
@@ -177,15 +178,28 @@ export function Hero() {
               </>
             )}
           </p>
-          <p className="flex items-start gap-2 border-t border-dashed pt-3 text-pretty text-xs leading-relaxed text-muted-foreground sm:text-sm">
-            <span className="shrink-0"><AboutIllustration kind="plane" /></span>
-            <span>
-              <strong className="font-medium text-foreground">AICTE selected me to represent India</strong>{" "}
-              at the Singapore–India Hackathon. Our six-person team built{" "}
-              <Link href="/project/lore" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-current">Lore</Link>{" "}
-              at Singapore Management University and placed in the Singtel track’s top five.
-            </span>
-          </p>
+          <ul aria-label="Hackathon highlights" className="space-y-2 border-t border-dashed pt-3 text-pretty text-xs leading-relaxed text-muted-foreground sm:text-sm">
+            <li className="flex items-start gap-2">
+              <span className="shrink-0"><AboutIllustration kind="plane" /></span>
+              <span>
+                <strong className="font-medium text-foreground">AICTE selected me to represent India</strong>{" "}
+                at the Singapore–India Hackathon. Our six-person team built{" "}
+                <Link href="/project/lore" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-current">Lore</Link>{" "}
+                at Singapore Management University and placed in the Singtel track’s top five.
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="flex w-12 shrink-0 justify-center pt-0.5">
+                <PortfolioSticker name="activity-competing" size={26} />
+              </span>
+              <span>
+                <strong className="font-medium text-foreground">National winner, Smart India Hackathon 2025.</strong>{" "}
+                I led development of{" "}
+                <Link href="/project/shree-anna" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-current">Shree Anna</Link>,{" "}
+                Team LifelineX’s mobile marketplace for the millet supply chain.
+              </span>
+            </li>
+          </ul>
         </div>
       </div>
 
