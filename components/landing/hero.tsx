@@ -178,7 +178,7 @@ export function Hero() {
               </>
             )}
           </p>
-          <ul aria-label="Hackathon highlights" className="space-y-2 border-t border-dashed pt-3 text-pretty text-xs leading-relaxed text-muted-foreground sm:text-sm">
+          <ul aria-label="Recognition highlights" className="space-y-2 border-t border-dashed pt-3 text-pretty text-xs leading-relaxed text-muted-foreground sm:text-sm">
             <li className="flex items-start gap-2">
               <span className="shrink-0"><AboutIllustration kind="plane" /></span>
               <span>
@@ -197,6 +197,13 @@ export function Hero() {
                 I led development of{" "}
                 <Link href="/project/shree-anna" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-current">Shree Anna</Link>,{" "}
                 Team LifelineX’s mobile marketplace for the millet supply chain.
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="shrink-0"><AboutIllustration kind="browser" /></span>
+              <span>
+                <strong className="font-medium text-foreground">Earned $3,000+ in bug bounties</strong>{" "}
+                across programs including Axon Ivy, Hunter, and Reown.
               </span>
             </li>
           </ul>
