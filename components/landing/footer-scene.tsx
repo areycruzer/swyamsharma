@@ -175,6 +175,17 @@ export function FooterScene({ children }: { children: ReactNode }) {
           {children}
         </div>
       </m.div>
+      <p className="pb-8 text-center font-mono text-[11px] text-muted-foreground md:pb-20">
+        <a
+          href="https://scratch.mit.edu/projects/407197772/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Animation credit for Sasuke_MESS10"
+          className="inline-block py-1 underline underline-offset-2 hover:text-foreground"
+        >
+          Animation credit
+        </a>
+      </p>
     </footer>
   );
 }
