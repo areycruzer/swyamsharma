@@ -24,10 +24,12 @@ export const footerConfig: FooterConfig = footerClientConfig;
 
 export const trazoColophonConfig: TrazoColophonConfig = trazoColophon;
 
+const portfolioTitle = "Swyam Sharma, Software Engineer";
+
 export const siteConfig: PortfolioConfig = {
   meta: {
     url: siteUrl,
-    title: "Swyam Sharma — Software Engineer",
+    title: portfolioTitle,
     titleTemplate: "%s | Swyam Sharma",
     shortTitle: "Swyam Sharma",
     description: "Software engineering, AI systems, and security research by Swyam Sharma. Explore shipped projects, benchmarks, open-source contributions, and the teams behind them.",
@@ -49,7 +51,7 @@ export const siteConfig: PortfolioConfig = {
     appleIcon: "/apple-touch-icon.png",
     googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
     manifest: {
-      name: "Swyam Sharma — Software Engineer",
+      name: portfolioTitle,
       short_name: "Swyam",
       description: "Projects and research by Swyam Sharma.",
       start_url: "/",
