@@ -3,6 +3,7 @@ import type { HeroConfig } from "@/config/types";
 
 export const heroConfig: HeroConfig = {
   greeting: "Swyam Sharma",
+  alias: "cruzer",
   waveEmoji: PeaceHandSticker,
   headlineBefore: "I build",
   highlightedPhrases: ["AI tools", "public"],

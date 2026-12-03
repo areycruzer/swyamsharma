@@ -1,0 +1,158 @@
+.nameplate {
+  position: relative;
+  flex: none;
+  isolation: isolate;
+  white-space: nowrap;
+}
+
+.name {
+  opacity: 1;
+}
+
+.alias {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  color: var(--primary);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1.34em;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.trigger {
+  position: absolute;
+  z-index: 1;
+  inset: -0.08em -0.1em;
+  border-radius: 0.2em;
+  cursor: pointer;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.cut,
+.speedLines,
+.spark {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+}
+
+.nameplate[data-revealed="true"] .name {
+  opacity: 0;
+}
+
+.nameplate[data-revealed="true"] .alias {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .name,
+  .alias {
+    transition: opacity 120ms ease-out;
+  }
+
+  .nameplate[data-revealed="true"] .name {
+    animation: name-tear 230ms ease-in both;
+  }
+
+  .nameplate[data-revealed="true"] .alias {
+    animation: alias-impact 440ms cubic-bezier(0.18, 0.72, 0.26, 1) both;
+  }
+
+  .nameplate[data-revealed="true"] .cut {
+    display: block;
+    inset: 43% -0.46em auto;
+    height: 0.46em;
+    background: linear-gradient(90deg, transparent, #45b9f8 27%, #e9fbff 58%, #ffe2a1 82%, #ff874b);
+    clip-path: polygon(0 83%, 30% 45%, 73% 19%, 100% 0, 84% 53%, 42% 79%, 12% 100%);
+    animation: ink-slash 380ms cubic-bezier(0.16, 0.8, 0.38, 1) both;
+  }
+
+  .nameplate[data-revealed="true"] .speedLines {
+    display: block;
+    inset: -0.19em -0.64em;
+    background:
+      linear-gradient(90deg, transparent, #45b9f8) 4% 20% / 39% 0.07em,
+      linear-gradient(90deg, transparent, var(--primary)) 2% 35% / 31% 0.04em,
+      linear-gradient(90deg, transparent, var(--primary)) 83% 70% / 48% 0.07em,
+      linear-gradient(90deg, transparent, #ff874b) 87% 88% / 28% 0.045em;
+    background-repeat: no-repeat;
+    animation: speed-ink 415ms ease-out both;
+  }
+
+  .nameplate[data-revealed="true"] .spark {
+    display: block;
+    top: -0.16em;
+    right: 0.04em;
+    width: 0.96em;
+    aspect-ratio: 1;
+    background: linear-gradient(145deg, #fff4cf 25%, #ff9d50 72%);
+    clip-path: polygon(50% 0, 58% 37%, 84% 16%, 65% 43%, 100% 50%, 65% 57%, 84% 84%, 58% 64%, 50% 100%, 42% 64%, 16% 84%, 35% 57%, 0 50%, 35% 43%, 16% 16%, 42% 37%);
+    animation: impact-spark 390ms ease-out both;
+  }
+}
+
+@keyframes name-tear {
+  0%, 20% {
+    opacity: 1;
+    transform: none;
+  }
+
+  55% {
+    opacity: 0.72;
+    transform: translate(-0.075em, 0.025em) skewX(-13deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-0.31em, 0.1em) skewX(-21deg) scaleX(0.82);
+  }
+}
+
+@keyframes alias-impact {
+  0%, 24% {
+    opacity: 0;
+    clip-path: inset(94% 0 0);
+    transform: translateX(0.36em) skewX(-24deg) scale(1.1, 0.78);
+  }
+
+  53% {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: translateX(-0.035em) skewX(-10deg) scale(1.08, 1.13);
+    text-shadow: -0.085em 0 #45b9f8, 0.08em 0 #e38b4c;
+  }
+
+  100% {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: none;
+    text-shadow: none;
+  }
+}
+
+@keyframes ink-slash {
+  0% { opacity: 0; transform: translateX(-38%) rotate(-13deg) scaleX(0.26); }
+  34% { opacity: 0.95; transform: translateX(0) rotate(-13deg) scaleX(1); }
+  100% { opacity: 0; transform: translateX(25%) rotate(-13deg) scaleX(0.76); }
+}
+
+@keyframes speed-ink {
+  0% { opacity: 0; transform: translateX(-24%) skewY(-12deg); }
+  38% { opacity: 0.75; }
+  100% { opacity: 0; transform: translateX(13%) skewY(-12deg); }
+}
+
+@keyframes impact-spark {
+  0%, 24% { opacity: 0; transform: scale(0.25) rotate(-24deg); }
+  46% { opacity: 1; transform: scale(1) rotate(8deg); }
+  100% { opacity: 0; transform: translate(0.3em, -0.25em) scale(0.4) rotate(37deg); }
+}

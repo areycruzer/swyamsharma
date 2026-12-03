@@ -104,6 +104,7 @@ export interface PersonalInfo {
 
 export interface HeroConfig {
   greeting: string;
+  alias: string;
   waveEmoji: string | React.ElementType;
   headlineBefore: string;
   highlightedPhrases: [string, string];

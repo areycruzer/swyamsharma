@@ -1,12 +1,12 @@
 "use client";
 
+import { HeroName } from "@/components/landing/hero-name";
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { VerseText } from "@/components/verse-text";
 import { heroConfig } from "@/config/hero";
 import { personalClientConfig } from "@/config/site-client";
 import { trackEvent } from "@/lib/analytics";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useHaptic } from "react-haptic";
 
 import styles from "./hero.module.css";
@@ -85,17 +85,7 @@ export function Hero() {
         <div className="w-full min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 max-sm:justify-between">
             <div className="flex min-w-0 items-center gap-1 text-xl  font-mono font-semibold tracking-wide sm:text-2xl">
-            <VerseText
-              text={heroConfig.greeting}
-              className="font-serif"
-              style={
-                {
-                  "--vt-ink": "var(--foreground)",
-                  "--vt-blend": "var(--verse-text-blend, multiply)",
-                  "--vt-leading": "inherit",
-                } as CSSProperties
-              }
-            />
+            <HeroName name={heroConfig.greeting} alias={heroConfig.alias} />
             <span className={`${styles.wave} no-js-visible flex items-center`}>
               <span
                 className="inline-block text-xl leading-none"
