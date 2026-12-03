@@ -179,6 +179,10 @@
   border-radius: var(--radius-lg);
 }
 
+.utility[aria-pressed="true"] .utilityFace {
+  color: var(--primary);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .tab:hover,
   .utility:hover {

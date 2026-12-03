@@ -13,13 +13,15 @@ const emptyCostume = {
 };
 
 const stage = document.getElementById("stage");
-const sound = document.getElementById("sound");
-const status = document.getElementById("status");
 
 let player;
 let ready = false;
 let started = false;
 let soundEnabled = false;
+
+function notifySoundChange() {
+  window.parent.postMessage("header-animation-audio-changed", window.location.origin);
+}
 
 async function fetchJson(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
@@ -30,8 +32,7 @@ async function fetchJson(url) {
 function setSound(enabled) {
   soundEnabled = enabled;
   player.audioEngine.inputNode.gain.value = enabled ? 1 : 0;
-  sound.setAttribute("aria-pressed", String(enabled));
-  sound.textContent = enabled ? "Sound on" : "Sound off";
+  notifySoundChange();
 }
 
 function startFight() {
@@ -39,16 +40,15 @@ function startFight() {
   started = true;
 }
 
-sound.addEventListener("click", () => {
+function toggleSound() {
   setSound(!soundEnabled);
   if (!soundEnabled) return;
 
   player.audioEngine.audioContext.resume().catch(() => {
     setSound(false);
-    status.textContent = "The browser could not start the audio.";
   });
   if (ready && !started) startFight();
-});
+}
 
 async function loadFight() {
   try {
@@ -58,8 +58,13 @@ async function loadFight() {
     player.appendTo(stage);
 
     if (player.audioEngine) {
+      window.headerAnimationAudio = {
+        get enabled() {
+          return soundEnabled;
+        },
+        toggle: toggleSound,
+      };
       setSound(false);
-      sound.disabled = false;
     }
 
     const { project_token: token } = await fetchJson(
@@ -101,8 +106,11 @@ async function loadFight() {
     player.renderer.draw();
     requestAnimationFrame(() => stage.classList.add("is-ready"));
   } catch (error) {
-    sound.disabled = true;
-    status.textContent = "The header animation is unavailable.";
+    if (window.headerAnimationAudio) {
+      setSound(false);
+      delete window.headerAnimationAudio;
+      notifySoundChange();
+    }
     console.error(error);
   }
 }
