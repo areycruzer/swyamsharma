@@ -23,6 +23,9 @@ export function SiteHeader() {
       >
         <Link
           href="/"
+          target="_blank"
+          rel="noopener noreferrer"
+          prefetch={false}
           aria-label="Home"
           aria-current={pathname === "/" ? "page" : undefined}
           className={cn(
@@ -38,11 +41,13 @@ export function SiteHeader() {
         <div className="hidden items-center gap-1.5 md:flex">
           {siteNavigationItems.filter((item) => item.id !== "home").map((item) => {
             const active = isNavigationItemActive(item, pathname);
-            const NavigationLink = item.id === "resume" ? "a" : Link;
             return (
-              <NavigationLink
+              <Link
                 key={item.id}
                 href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                prefetch={false}
                 aria-current={active ? "location" : undefined}
                 data-active={active}
                 data-tab={item.id}
@@ -52,7 +57,7 @@ export function SiteHeader() {
                 <span aria-hidden="true" className={styles.tile}>
                   <item.Icon className="text-foreground" />
                 </span>
-              </NavigationLink>
+              </Link>
             );
           })}
         </div>

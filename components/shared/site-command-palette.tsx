@@ -16,7 +16,6 @@ import {
 } from "@/components/shared/site-icons";
 import { FaGithub } from "react-icons/fa6";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useMemo, useState } from "react";
 
@@ -76,11 +75,12 @@ export function SiteCommandPalette({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
-  const router = useRouter();
   const { setTheme } = useTheme();
 
   const groups = useMemo<CommandPaletteGroup[]>(() => {
-    const go = (href: string) => () => router.push(href);
+    const openInNewTab = (href: string) => () => {
+      window.open(href, "_blank", "noopener,noreferrer");
+    };
 
     const projectItems: CommandPaletteItem[] = projectsConfig
       .filter((project) => project.enabled !== false)
@@ -94,7 +94,7 @@ export function SiteCommandPalette({
           />
         ),
         keywords: ["project", "case study", project.category, project.id],
-        onSelect: go(`/project/${project.id}`),
+        onSelect: openInNewTab(`/project/${project.id}`),
       }));
 
     return [
@@ -106,44 +106,42 @@ export function SiteCommandPalette({
             label: "Home",
             icon: <Home className="size-4" />,
             keywords: ["landing", "start", "top"],
-            onSelect: go("/"),
+            onSelect: openInNewTab("/"),
           },
           {
             id: "go-projects",
             label: "All projects",
             icon: <Layers className="size-4" />,
             keywords: ["projects", "work", "code"],
-            onSelect: go("/projects"),
+            onSelect: openInNewTab("/projects"),
           },
           {
             id: "go-resume",
             label: "Résumé",
             icon: <MessageSquareQuote className="size-4" />,
             keywords: ["resume", "experience", "cv", "download"],
-            // This URL redirects to a PDF and requires a browser document request.
-            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-            onSelect: () => window.location.assign("/resume"),
+            onSelect: openInNewTab("/resume"),
           },
           {
             id: "go-security",
             label: "Security recognition",
             icon: <ShieldCheck className="size-4" />,
             keywords: ["bug bounties", "hall of fame", "disclosures", "awards"],
-            onSelect: go("/#security"),
+            onSelect: openInNewTab("/#security"),
           },
           {
             id: "go-privacy",
             label: "Privacy",
             icon: <ShieldCheck className="size-4" />,
             keywords: ["privacy", "data", "analytics", "cookies"],
-            onSelect: go("/privacy"),
+            onSelect: openInNewTab("/privacy"),
           },
           {
             id: "go-contact",
             label: "Contact",
             icon: <HeartHandshake className="size-4" />,
             keywords: ["email", "contact", "socials", "message"],
-            onSelect: go("/#contact"),
+            onSelect: openInNewTab("/#contact"),
           },
         ],
       },
@@ -156,7 +154,7 @@ export function SiteCommandPalette({
             label: "Send a message",
             icon: <Message className="size-4" />,
             keywords: ["contact", "form", "email", "write"],
-            onSelect: go("/contact"),
+            onSelect: openInNewTab("/contact"),
           },
           {
             id: "open-github",
@@ -164,8 +162,7 @@ export function SiteCommandPalette({
             icon: <FaGithub className="size-4" />,
             badge: "external",
             keywords: ["repo", "source", "repository", "code", "stars"],
-            onSelect: () =>
-              window.open(bannerClientConfig.openSourceUrl, "_blank"),
+            onSelect: openInNewTab(bannerClientConfig.openSourceUrl),
           },
           {
             id: "copy-url",
@@ -189,7 +186,7 @@ export function SiteCommandPalette({
         ],
       },
     ];
-  }, [router]);
+  }, []);
 
   const pages = useMemo<CommandPalettePage[]>(
     () => [

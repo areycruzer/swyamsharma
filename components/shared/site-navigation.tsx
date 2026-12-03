@@ -53,12 +53,14 @@ export function SiteNavigationMenu() {
         <nav aria-label={navigationConfig.label} className="flex flex-col gap-0.5">
           {siteNavigationItems.map((item, index) => {
             const isActive = isNavigationItemActive(item, pathname);
-            const NavigationLink = item.id === "resume" ? m.a : MotionLink;
             return (
-              <NavigationLink
+              <MotionLink
                 key={item.id}
                 {...revealOnMount({ y: -6, delay: revealDelay(index, 0.04, 0.16) })}
                 href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                prefetch={false}
                 aria-current={isActive ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className={cn(
@@ -69,7 +71,7 @@ export function SiteNavigationMenu() {
                 <item.Icon className="size-6 shrink-0" />
                 <span>{item.label}</span>
                 {isActive && <span aria-hidden="true" className="ml-auto size-1 rounded-full bg-primary" />}
-              </NavigationLink>
+              </MotionLink>
             );
           })}
         </nav>

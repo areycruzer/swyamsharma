@@ -18,6 +18,8 @@ export function ComponentHighlights() {
             <Link
               key={component.id}
               href={component.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group group/component-card relative flex items-stretch"
             >
               <div className="relative z-10 flex h-full w-full items-center gap-4 px-4 py-5 transition-colors hover:bg-muted/10">

@@ -184,7 +184,7 @@ export function Hero() {
               <span>
                 <strong className="font-medium text-foreground">AICTE selected me to represent India</strong>{" "}
                 at the Singapore–India Hackathon. Our six-person team built{" "}
-                <Link href="/project/lore" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-current">Lore</Link>{" "}
+                <Link href="/project/lore" target="_blank" rel="noopener noreferrer" prefetch={false} className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-current">Lore</Link>{" "}
                 at Singapore Management University and placed in the Singtel track’s top five.
               </span>
             </li>
@@ -195,7 +195,7 @@ export function Hero() {
               <span>
                 <strong className="font-medium text-foreground">National winner, Smart India Hackathon 2025.</strong>{" "}
                 I led development of{" "}
-                <Link href="/project/shree-anna" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-current">Shree Anna</Link>,{" "}
+                <Link href="/project/shree-anna" target="_blank" rel="noopener noreferrer" prefetch={false} className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-current">Shree Anna</Link>,{" "}
                 Team LifelineX’s mobile marketplace for the millet supply chain.
               </span>
             </li>

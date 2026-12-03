@@ -175,7 +175,7 @@ export function InsightsChart({ points }: { points: typeof benchmark }) {
             {metric.label}
           </span>
         ))}
-        <a className="ml-auto underline" href="https://github.com/areycruzer/substrate-friction/blob/main/data/shipped/gate-results.json">Raw counts</a>
+        <a href="https://github.com/areycruzer/substrate-friction/blob/main/data/shipped/gate-results.json" target="_blank" rel="noopener noreferrer" className="ml-auto underline">Raw counts</a>
         <span id={`${id}-instructions`} className="sr-only">
           {insightsConfig.chartLabel}. {insightsConfig.instructions}
         </span>

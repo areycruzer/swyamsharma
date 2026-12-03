@@ -88,6 +88,9 @@ export function NotFoundContent({
         <Button asChild variant="secondary" className={styles.homeButton}>
           <Link
             href={notFoundConfig.home.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            prefetch={false}
             onPointerEnter={(event) => {
               if (event.pointerType === "mouse") onHomePointerChange(true);
             }}

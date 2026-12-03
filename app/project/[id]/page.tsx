@@ -96,7 +96,7 @@ export default async function ProjectPage({
           {media.video ? (
             <video controls playsInline preload="none" poster={media.src} aria-label={media.alt} className="w-full rounded-sm">
               <source src={media.video} type="video/mp4" />
-              <a href={media.video}>Open demo video</a>
+              <a href={media.video} target="_blank" rel="noopener noreferrer">Open demo video</a>
             </video>
           ) : (
             <PaperFrame>

@@ -59,6 +59,9 @@ export function ProjectContent({
             <m.div variants={itemVariants} className="mb-8">
               <Link
                 href="/projects"
+                target="_blank"
+                rel="noopener noreferrer"
+                prefetch={false}
                 className="group inline-flex min-h-11 items-center gap-1.5 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               >
                 <PortfolioSticker

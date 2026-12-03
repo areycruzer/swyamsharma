@@ -92,7 +92,7 @@ export function FooterContact() {
         className="size-7 shrink-0 rounded-md object-cover"
       />
       <div className="relative min-w-0 flex-1">
-        <Link href="/contact" className="block truncate text-xs font-medium leading-tight tracking-tight text-foreground hover:underline">
+        <Link href="/contact" target="_blank" rel="noopener noreferrer" prefetch={false} className="block truncate text-xs font-medium leading-tight tracking-tight text-foreground hover:underline">
           Contact {personalClientConfig.fullName}
         </Link>
         <a href={`mailto:${emailAddress}`} className="block truncate text-[11px] leading-tight text-muted-foreground hover:underline">
