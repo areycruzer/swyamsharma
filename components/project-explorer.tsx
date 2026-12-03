@@ -227,7 +227,8 @@ function WorkRow({
       <Link
         href={href}
         onClick={handleClick}
-        {...(isExternal
+        prefetch={false}
+        {...(href !== "#"
           ? { target: "_blank", rel: "noopener noreferrer" }
           : {})}
         onMouseEnter={

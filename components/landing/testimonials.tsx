@@ -204,7 +204,7 @@ export function Testimonials() {
               <h3 className="font-medium">{event.title} <span className="font-mono text-xs font-normal text-muted-foreground">{event.date}</span></h3>
               {event.outcome && <p className="mt-1 text-xs">{event.outcome}</p>}
               {event.summary && <p className="mt-1 leading-relaxed text-muted-foreground">{event.summary}</p>}
-              {event.links?.map((link) => <a key={link.href} href={link.href} className="mr-3 text-xs underline">{link.label}</a>)}
+              {event.links?.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="mr-3 text-xs underline">{link.label}</a>)}
             </li>
           ))}
         </ul>

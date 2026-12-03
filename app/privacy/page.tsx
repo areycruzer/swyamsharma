@@ -19,7 +19,7 @@ export default function PrivacyPage() {
 
   return (
     <main id="main-content" className="min-h-dvh space-y-5 border-x bg-background px-4 py-16 sm:px-6">
-      <Link className="inline-flex min-h-10 items-center gap-2 text-sm font-medium underline underline-offset-4" href="/">
+      <Link href="/" target="_blank" rel="noopener noreferrer" prefetch={false} className="inline-flex min-h-10 items-center gap-2 text-sm font-medium underline underline-offset-4">
         <ArrowLeft size={15} aria-hidden="true" /> Back to the portfolio
       </Link>
       <h1 className="font-serif text-4xl tracking-tight">Privacy</h1>
