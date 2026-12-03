@@ -11,6 +11,11 @@ const emptyCostume = {
   rotationCenterX: 240,
   rotationCenterY: 180,
 };
+// Match the green-flag opening while the first animation frame is pending.
+const openingFighters = new Map([
+  ["Objeto1", { x: 193, y: -140, direction: -90, currentCostume: 0 }],
+  ["Objeto2", { x: -200, y: -142, direction: 90, currentCostume: 0 }],
+]);
 
 const stage = document.getElementById("stage");
 
@@ -50,9 +55,35 @@ function toggleSound() {
   if (ready && !started) startFight();
 }
 
+function prepareOpening(project) {
+  const hasOpeningFighters = [...openingFighters.keys()].every(
+    name => project.targets.some(target => target.name === name && !target.isStage),
+  );
+
+  for (const target of project.targets) {
+    if (hasOpeningFighters && !target.isStage) {
+      const pose = openingFighters.get(target.name);
+      target.visible = Boolean(pose);
+      if (pose) Object.assign(target, pose);
+    }
+
+    for (const [index, costume] of target.costumes.entries()) {
+      if (target.isStage && costume.md5ext === blankBackdrop) {
+        target.currentCostume = index;
+      }
+      if (costume.md5ext === blankBackdrop || costume.md5ext === introThumbnail) {
+        Object.assign(costume, emptyCostume);
+      }
+    }
+  }
+}
+
 async function loadFight() {
   try {
     player = new window.Scaffolding.Scaffolding();
+    // A small margin at the stage edges keeps the opening sprites' feet in frame.
+    player.height = 376;
+    stage.style.aspectRatio = `${player.width} / ${player.height}`;
     player.setup();
     player.vm.setCompilerOptions({ enabled: false });
     player.appendTo(stage);
@@ -80,13 +111,7 @@ async function loadFight() {
       throw new Error("The Scratch project contains an unsupported extension.");
     }
 
-    for (const target of project.targets) {
-      for (const costume of target.costumes) {
-        if (costume.md5ext === blankBackdrop || costume.md5ext === introThumbnail) {
-          Object.assign(costume, emptyCostume);
-        }
-      }
-    }
+    prepareOpening(project);
 
     const storage = player.storage;
     storage.addWebStore(
@@ -100,11 +125,13 @@ async function loadFight() {
     await player.loadProject(JSON.stringify(project));
     player.renderer.setBackgroundColor(0, 0, 0, 0);
     ready = true;
-    if (soundEnabled || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      startFight();
-    }
     player.renderer.draw();
-    requestAnimationFrame(() => stage.classList.add("is-ready"));
+    requestAnimationFrame(() => {
+      stage.classList.add("is-ready");
+      if (!started && (soundEnabled || !window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        startFight();
+      }
+    });
   } catch (error) {
     if (window.headerAnimationAudio) {
       setSound(false);

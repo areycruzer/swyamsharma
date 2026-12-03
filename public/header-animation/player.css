@@ -12,8 +12,7 @@ body {
   position: absolute;
   bottom: 7px;
   left: 50%;
-  width: min(100%, 590px);
-  aspect-ratio: 4 / 3;
+  width: min(calc(100% - 12px), 342px);
   transform: translateX(-50%);
   visibility: hidden;
   pointer-events: none;
@@ -26,4 +25,10 @@ body {
 #stage canvas {
   background: transparent;
   image-rendering: pixelated;
+}
+
+@media (min-height: 150px) {
+  #stage {
+    width: min(calc(100% - 12px), 476px);
+  }
 }
