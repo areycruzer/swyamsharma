@@ -13,7 +13,6 @@ export type SectionId =
   | "services"
   | "workflow"
   | "github"
-  | "bookmarks"
   | "bookshelf"
   | "certifications"
   | "insights"
@@ -136,10 +135,7 @@ export interface TrazoColophonConfig {
   href: string;
 }
 
-export type AboutGreetings = Record<"morning" | "afternoon" | "evening", string>;
-
 export interface AboutItem {
-  id: string;
   lead: string;
   illustration: "browser" | "notebook" | "plane";
   body: string;
@@ -297,22 +293,9 @@ export type LinkCardIcon = ComponentType<
   }
 >;
 
-export interface BookmarksConfig {
-  title: string;
-  items: Bookmark[];
-}
-
 export interface CertificationsConfig {
   title: string;
   items: Certification[];
-}
-
-export interface Bookmark {
-  id: string;
-  url: string;
-  title: string;
-  domain: string;
-  icon?: LinkCardIcon;
 }
 
 export interface Book {
@@ -546,7 +529,6 @@ export interface PortfolioConfig {
   personal: PersonalInfo;
   sectionOrder: SectionId[];
   sectionFlags: Record<SectionId, boolean>;
-  bookmarks: BookmarksConfig;
   certifications: CertificationsConfig;
   banner: {
     imageSrc: string;

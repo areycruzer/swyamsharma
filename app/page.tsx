@@ -1,5 +1,4 @@
 import { About } from "@/components/landing/about";
-import { Bookmarks } from "@/components/landing/bookmarks";
 import { Bookshelf } from "@/components/landing/bookshelf";
 import { Certifications } from "@/components/landing/certifications";
 import { ComponentHighlights } from "@/components/landing/component-highlights";
@@ -44,7 +43,6 @@ const staticSections: Partial<
     />
   ),
   components: () => <ComponentHighlights />,
-  bookmarks: () => <Bookmarks />,
   bookshelf: () => <Bookshelf books={getEnabledBooks()} />,
   certifications: () => <Certifications />,
   insights: () => <Insights />,
@@ -53,10 +51,10 @@ const staticSections: Partial<
 
 const railLabels: Partial<Record<SectionId, string>> = {
   projects: "Work", components: "Contributions", skills: "Stack", sponsors: "Experience", security: "Security",
-  testimonials: "Hackathons", bookshelf: "Project shelf", bookmarks: "Research", certifications: "Credentials",
+  testimonials: "Hackathons", bookshelf: "Project shelf", certifications: "Credentials",
 };
-const legacyAnchors: Partial<Record<SectionId, string>> = {
-  sponsors: "work", testimonials: "hackathons", bookmarks: "recognition", socials: "contact",
+const legacyAnchors: Partial<Record<SectionId, string[]>> = {
+  sponsors: ["work"], testimonials: ["hackathons"], components: ["bookmarks", "recognition"], socials: ["contact"],
 };
 
 export default function Home() {
@@ -105,7 +103,9 @@ export default function Home() {
               id={sectionId}
               className="relative bg-background scroll-mt-20"
             >
-              {legacyAnchors[sectionId] && <span aria-hidden="true" id={legacyAnchors[sectionId]} className="absolute top-0 scroll-mt-20" />}
+              {legacyAnchors[sectionId]?.map((anchor) => (
+                <span key={anchor} aria-hidden="true" id={anchor} className="absolute top-0 scroll-mt-20" />
+              ))}
               {note && <SideNote side={note.side}>{note.text}</SideNote>}
               {content}
             </div>

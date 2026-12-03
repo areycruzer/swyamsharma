@@ -24,8 +24,4 @@ export const socialsConfig: SocialLink[] = [
     href: "mailto:swyam7@gmail.com", icon: "gmail", action: "mailto", order: 5,
     copyValue: "swyam7@gmail.com", shortcutKey: "C", tooltipDefault: "Send email",
   },
-  {
-    id: "demo", platform: "YouTube", handle: "Kwik 112 demo",
-    href: "https://www.youtube.com/watch?v=Ka1ObWIoYsI", icon: "youtube", action: "external", order: 6,
-  },
 ];

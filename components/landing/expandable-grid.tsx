@@ -1,8 +1,6 @@
 "use client";
 
 import { ArrowBigDown, ArrowBigUp } from "@/components/shared/site-icons";
-import { trackEvent } from "@/lib/analytics";
-import Link from "next/link";
 import { useState, type ReactNode } from "react";
 
 interface ExpandableGridProps {
@@ -10,7 +8,6 @@ interface ExpandableGridProps {
   extraItems?: ReactNode;
   totalCount: number;
   itemLabel: string;
-  expandEventName?: "bookmarks_expanded_toggled";
 }
 
 export function ExpandableGrid({
@@ -18,7 +15,6 @@ export function ExpandableGrid({
   extraItems,
   totalCount,
   itemLabel,
-  expandEventName,
 }: ExpandableGridProps) {
   const [showAll, setShowAll] = useState(false);
 
@@ -33,15 +29,7 @@ export function ExpandableGrid({
         <div className="flex items-center justify-center border-y py-4">
           <button
             type="button"
-            onClick={() => {
-              const nextShowAll = !showAll;
-              setShowAll(nextShowAll);
-              if (expandEventName) {
-                trackEvent(expandEventName, {
-                  expanded: nextShowAll,
-                });
-              }
-            }}
+            onClick={() => setShowAll((expanded) => !expanded)}
             aria-expanded={showAll}
             className="flex cursor-pointer items-center gap-2 font-sans text-xs text-muted-foreground transition-colors hover:text-foreground"
           >
@@ -55,41 +43,5 @@ export function ExpandableGrid({
         </div>
       )}
     </>
-  );
-}
-
-interface TrackedBookmarkLinkProps {
-  href: string;
-  itemId: string;
-  title: string;
-  domain: string;
-  className?: string;
-  children: ReactNode;
-}
-
-export function TrackedBookmarkLink({
-  href,
-  itemId,
-  title,
-  domain,
-  className,
-  children,
-}: TrackedBookmarkLinkProps) {
-  return (
-    <Link
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => {
-        trackEvent("bookmark_clicked", {
-          item_id: itemId,
-          title,
-          domain,
-        });
-      }}
-      className={className}
-    >
-      {children}
-    </Link>
   );
 }

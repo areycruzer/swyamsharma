@@ -16,6 +16,8 @@ const openingFighters = new Map([
   ["Objeto1", { x: 193, y: -140, direction: -90, currentCostume: 0 }],
   ["Objeto2", { x: -200, y: -142, direction: 90, currentCostume: 0 }],
 ]);
+const finalFade = "V%nUIHQe.0i?ab``MweX";
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const stage = document.getElementById("stage");
 
@@ -43,6 +45,10 @@ function setSound(enabled) {
 function startFight() {
   player.start();
   started = true;
+}
+
+function shouldPlay() {
+  return soundEnabled || !motionPreference.matches;
 }
 
 function toggleSound() {
@@ -76,6 +82,57 @@ function prepareOpening(project) {
       }
     }
   }
+}
+
+function stopAfterFinalFade(project) {
+  // The authored music thread keeps running after the last picture.
+  const blocks = project.targets.find(target => target.name === "Objeto11")?.blocks;
+  const fade = blocks?.[finalFade];
+  if (fade?.opcode !== "control_repeat" || fade.next !== null) return;
+
+  const stop = "portfolio-stop-after-final-fade";
+  fade.next = stop;
+  blocks[stop] = {
+    opcode: "control_stop",
+    parent: finalFade,
+    next: null,
+    fields: { STOP_OPTION: ["all", null] },
+    inputs: {},
+    shadow: false,
+    topLevel: false,
+  };
+}
+
+function enableReplay() {
+  const opening = player.vm.runtime.targets.map(target => ({
+    target,
+    costume: target.currentCostume,
+    visible: target.visible,
+    x: target.x,
+    y: target.y,
+    direction: target.direction,
+    size: target.size,
+  }));
+  let replayFrame = 0;
+
+  player.addEventListener("PROJECT_RUN_STOP", () => {
+    if (!started || replayFrame) return;
+    replayFrame = requestAnimationFrame(() => {
+      replayFrame = 0;
+      started = false;
+      for (const { target, costume, visible, x, y, direction, size } of opening) {
+        target.setCostume(costume);
+        if (!target.isStage) {
+          target.setXY(x, y);
+          target.setDirection(direction);
+          target.setSize(size);
+          target.setVisible(visible);
+        }
+      }
+      player.renderer.draw();
+      if (shouldPlay()) startFight();
+    });
+  });
 }
 
 async function loadFight() {
@@ -112,6 +169,7 @@ async function loadFight() {
     }
 
     prepareOpening(project);
+    stopAfterFinalFade(project);
 
     const storage = player.storage;
     storage.addWebStore(
@@ -123,12 +181,13 @@ async function loadFight() {
     );
 
     await player.loadProject(JSON.stringify(project));
+    enableReplay();
     player.renderer.setBackgroundColor(0, 0, 0, 0);
     ready = true;
     player.renderer.draw();
     requestAnimationFrame(() => {
       stage.classList.add("is-ready");
-      if (!started && (soundEnabled || !window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      if (!started && shouldPlay()) {
         startFight();
       }
     });
