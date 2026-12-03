@@ -80,6 +80,27 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        source: "/header-animation/index.html",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'none'",
+              "sandbox allow-scripts allow-same-origin",
+              "script-src 'self' https://cdn.jsdelivr.net",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: blob:",
+              "font-src 'self' data:",
+              "connect-src data: blob: https://trampoline.turbowarp.org https://projects.scratch.mit.edu https://assets.scratch.mit.edu",
+              "worker-src blob:",
+              "frame-ancestors 'self'",
+              "base-uri 'none'",
+              "form-action 'none'",
+            ].join("; "),
+          },
+        ],
+      },
+      {
         source: "/icons/:path*",
         headers: staticAssetCache,
       },
