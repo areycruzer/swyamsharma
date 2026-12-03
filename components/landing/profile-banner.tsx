@@ -1,19 +1,21 @@
-"use client";
-
-import { profileBannerConfig } from "@/config/profile-banner";
-import { HeroFluidDither } from "./hero-fluid-dither";
 import styles from "./profile-banner.module.css";
 
 export function ProfileBanner() {
   return (
-    <div className="relative">
-      <div
-        className={styles.waveStage}
-        role="img"
-        aria-label={profileBannerConfig.label}
+    <div className={styles.waveStage}>
+      <iframe
+        className={styles.animation}
+        src="/header-animation/index.html"
+        title="Naruto vs. Sasuke header animation and sound control"
+      />
+      <a
+        className={styles.source}
+        href="https://scratch.mit.edu/projects/407197772/"
+        target="_blank"
+        rel="noopener noreferrer"
       >
-        <HeroFluidDither className={styles.waveCanvas} />
-      </div>
+        Animation by Sasuke_MESS10
+      </a>
     </div>
   );
 }
