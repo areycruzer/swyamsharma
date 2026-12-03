@@ -1,11 +1,13 @@
 "use client";
 
+import { AboutIllustration } from "@/components/landing/about-illustration";
 import { HeroName } from "@/components/landing/hero-name";
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { heroConfig } from "@/config/hero";
 import { personalClientConfig } from "@/config/site-client";
 import { trackEvent } from "@/lib/analytics";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useHaptic } from "react-haptic";
 
@@ -175,7 +177,15 @@ export function Hero() {
               </>
             )}
           </p>
-
+          <p className="flex items-start gap-2 border-t border-dashed pt-3 text-pretty text-xs leading-relaxed text-muted-foreground sm:text-sm">
+            <span className="shrink-0"><AboutIllustration kind="plane" /></span>
+            <span>
+              <strong className="font-medium text-foreground">AICTE selected me to represent India</strong>{" "}
+              at the Singapore–India Hackathon. Our six-person team built{" "}
+              <Link href="/project/lore" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-current">Lore</Link>{" "}
+              at Singapore Management University and placed in the Singtel track’s top five.
+            </span>
+          </p>
         </div>
       </div>
 

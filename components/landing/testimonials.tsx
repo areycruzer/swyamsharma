@@ -1,7 +1,10 @@
 "use client";
 
+import { HackathonCounter } from "@/components/landing/hackathon-counter";
+import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { hackathons } from "@/config/portfolio-record";
+import { hackathonWins } from "@/config/site-client";
 import type { Testimonial } from "@/config/types";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +14,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type ComponentProps,
   type PointerEvent as ReactPointerEvent,
 } from "react";
 
@@ -22,7 +26,17 @@ const SLIDE_WIDTH = 340;
 const SLIDE_WIDTH_MD = 350;
 
 const stickers = ["globe", "models", "work-open", "sparkles", "usage", "reactions", "bookshelf", "terminal", "activity-music", "activity-competing"];
-const enabledTestimonials: Testimonial[] = hackathons.map((event, index) => ({
+const featuredWinIcons = new Map<string, ComponentProps<typeof PortfolioSticker>["name"]>([
+  ["Smart India Hackathon", "work-open"],
+  ["KIET AI Hackathon", "sparkles"],
+  ["HashHacks 7.0", "reactions"],
+]);
+const featuredWins = hackathons.flatMap((event) => {
+  const icon = featuredWinIcons.get(event.title);
+  return icon ? [{ ...event, icon }] : [];
+});
+const remainingEvents = hackathons.filter((event) => !featuredWinIcons.has(event.title));
+const enabledTestimonials: Testimonial[] = remainingEvents.map((event, index) => ({
   id: event.title, name: event.title, role: [event.date, event.outcome].filter(Boolean).join(" · "),
   content: event.summary ?? event.outcome ?? event.title, avatar: event.title[0],
   image: `/images/portfolio-stickers/${stickers[index % stickers.length]}.svg`,
@@ -171,9 +185,26 @@ export function Testimonials() {
 
   return (
     <section ref={sectionRef} className="border-t border-dashed pt-8">
-      <h2 className="no-js-visible section-heading mb-3">
-        Hackathons
-      </h2>
+      <div className="no-js-visible section-heading mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2>Hackathons</h2>
+        <HackathonCounter wins={hackathonWins} />
+      </div>
+      <ul aria-label="Featured hackathon wins" className="mb-3 grid divide-y divide-border border-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {featuredWins.map((event) => (
+          <li key={event.title}>
+            <a
+              href={event.links?.[0]?.href}
+              className="flex h-full items-center gap-3 px-4 py-3 hover:bg-muted/20 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+            >
+              <PortfolioSticker name={event.icon} size={32} className="size-8 shrink-0" />
+              <span>
+                <span className="block font-mono text-[11px] font-medium text-primary">{event.outcome}</span>
+                <span className="mt-0.5 block text-sm font-medium">{event.title}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
       <div className="relative mb-[15px] flex flex-col">
         <TestimonialsTrack items={marqueeTop} paused={!inView} />
         {marqueeBottom.length > 0 && (
@@ -196,7 +227,7 @@ export function Testimonials() {
           <ArrowUpRightCircle className="size-3.5" />
         </summary>
         <ul className="divide-y border-t">
-          {hackathons.map((event) => (
+          {[...featuredWins, ...remainingEvents].map((event) => (
             <li key={event.title} className="px-6 py-3 text-sm">
               <h3 className="font-medium">{event.title} <span className="font-mono text-xs font-normal text-muted-foreground">{event.date}</span></h3>
               {event.outcome && <p className="mt-1 text-xs">{event.outcome}</p>}

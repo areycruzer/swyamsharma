@@ -1,7 +1,6 @@
 import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { contributions } from "@/config/portfolio-record";
 import Link from "next/link";
-import { ArrowUpRightCircle } from "@/components/shared/site-icons";
 
 export function ComponentHighlights() {
   const icons = ["usage", "bookshelf", "testimonial", "reactions"] as const;
@@ -49,15 +48,6 @@ export function ComponentHighlights() {
         })}
       </div>
 
-      <div className="flex justify-center items-center border-y py-4">
-        <Link
-          href="#recognition"
-          className="flex items-center gap-2 font-sans text-xs text-muted-foreground transition-colors hover:text-foreground"
-        >
-          See more open source and research
-          <ArrowUpRightCircle className="size-3.5" />
-        </Link>
-      </div>
     </section>
   );
 }

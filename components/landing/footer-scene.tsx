@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef, type ReactNode } from "react";
+import { Fragment, useRef } from "react";
 import dynamic from "next/dynamic";
 import { m, useInView, useReducedMotion, useSpring, type Variants } from "motion/react";
 import { FooterContact } from "@/components/landing/footer-contact";
@@ -42,7 +42,7 @@ const wordVariants: Variants = {
   },
 };
 
-export function FooterScene({ children }: { children: ReactNode }) {
+export function FooterScene() {
   const reducedMotion = useReducedMotion();
   const earthStageRef = useRef<HTMLDivElement>(null);
   const earthMounted = useInView(earthStageRef, { once: true, margin: "400px" });
@@ -169,10 +169,6 @@ export function FooterScene({ children }: { children: ReactNode }) {
           >
             {earthMounted ? <FooterEarth /> : null}
           </m.div>
-        </div>
-
-        <div className="absolute inset-x-4 top-1/2 z-10 flex -translate-y-1/2 justify-center">
-          {children}
         </div>
       </m.div>
       <p className="pb-8 text-center font-mono text-[11px] text-muted-foreground md:pb-20">
