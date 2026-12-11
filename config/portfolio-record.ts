@@ -234,16 +234,6 @@ export const contributions = [
   },
 ];
 
-export const skills = [
-  { name: "Languages", tools: "Python, TypeScript, JavaScript, SQL, Swift, C/C++" },
-  { name: "Web", tools: "React, Next.js, Vite, Tailwind CSS, shadcn/ui" },
-  { name: "Mobile", tools: "SwiftUI, React Native, Expo" },
-  { name: "Backend & data", tools: "Node.js, Express, REST APIs, Django REST Framework, PostgreSQL, MongoDB, MySQL, Firebase, Supabase" },
-  { name: "AI & agents", tools: "MCP, LangChain, CrewAI, AutoGen, Gemini API, OpenAI API, n8n" },
-  { name: "Security", tools: "Digital forensics, ISO 27001, OSINT, Kali Linux" },
-  { name: "Testing & delivery", tools: "Git, Docker, Playwright, pytest, GitHub Actions, CI/CD, Vercel, Render" },
-];
-
 export const securityCredits = [
   {
     organization: "Hunter",
