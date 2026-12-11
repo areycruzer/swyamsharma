@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { ExpandableGrid } from "@/components/landing/expandable-grid";
-import { skills } from "@/config/portfolio-record";
 import { siteConfig } from "@/config/site";
 import type { Certification } from "@/config/types";
 import Link from "next/link";
@@ -82,14 +81,6 @@ export function Certifications() {
           <p className="mt-1 font-mono text-xs">Aug 2023–May 2027 (expected) · CGPA 8.9/10</p>
           <p className="mt-2">Coursework includes algorithms, operating systems, databases, computer networks, and object-oriented programming.</p>
           <a href="https://www.ipu.ac.in" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block underline">University</a>
-          <dl className="mt-4 grid gap-2">
-            {skills.map((group) => (
-              <div key={group.name}>
-                <dt className="font-medium text-foreground">{group.name}</dt>
-                <dd>{group.tools}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </details>
     </section>

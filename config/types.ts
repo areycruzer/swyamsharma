@@ -141,50 +141,6 @@ export interface AboutItem {
   body: string;
 }
 
-export type SkillCategory =
-  | "language"
-  | "frontend"
-  | "backend"
-  | "workflow-ai";
-
-export interface SkillCategoryConfig {
-  id: SkillCategory;
-  label: string;
-}
-
-export interface SkillItem {
-  id: string;
-  name: string;
-  icon: SkillIcon;
-  category: SkillCategory;
-  order: number;
-  enabled?: boolean;
-}
-
-export type SkillIcon =
-  | "nextjs"
-  | "react"
-  | "typescript"
-  | "javascript"
-  | "tailwind"
-  | "ai-sdk"
-  | "shadcn"
-  | "better-auth"
-  | "prisma"
-  | "trpc"
-  | "tanstack"
-  | "claude"
-  | "cursor"
-  | "python"
-  | "postgres"
-  | "nodejs"
-  | "docker"
-  | "github"
-  | "mongodb"
-  | "swift"
-  | "playwright"
-  | "express";
-
 export interface SocialLink {
   id: string;
   platform: string;
