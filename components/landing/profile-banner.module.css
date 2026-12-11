@@ -17,13 +17,10 @@
   width: 100%;
   height: 100%;
   border: 0;
-  color-scheme: light;
+  /* Match the player document's scheme so the theme background shows through. */
+  color-scheme: only light;
   pointer-events: none;
   mask-image: linear-gradient(transparent var(--navigation-bottom), #000 calc(var(--navigation-bottom) + 15px));
-}
-
-:global(.dark) .animation {
-  color-scheme: dark;
 }
 
 .profile {
