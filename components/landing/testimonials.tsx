@@ -173,8 +173,8 @@ export function Testimonials() {
 
   return (
     <section ref={sectionRef} className="border-t border-dashed pt-8">
-      <div className="no-js-visible section-heading mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2>Hackathons</h2>
+      <div className="no-js-visible mb-3 flex flex-wrap items-center justify-between gap-2 pr-6">
+        <h2 className="section-heading">Hackathons</h2>
         <HackathonCounter wins={hackathonWins} />
       </div>
       <div className="relative mb-[15px] flex flex-col">

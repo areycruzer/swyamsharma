@@ -1,10 +1,11 @@
 "use client";
 
 import { LazyMotion, m, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type SyntheticEvent } from "react";
 import { cn } from "@/lib/utils";
 import { reveal, revealDelay } from "@/lib/motion";
 import styles from "./bookshelf.module.css";
+import manga from "./manga-volume.module.css";
 
 // Load layout-projection features lazily so routes only download domMax when
 // the bookshelf hydrates, while keeping the component self-contained for registry consumers.
@@ -24,6 +25,11 @@ export interface BookshelfBook {
   author: string;
   cover: { src: string; width: number; height: number; alt: string };
   spine: { src: string; height: number; width: number };
+  /** Real product screenshot shown on the opened cover. */
+  preview?: string;
+  href?: string;
+  liveUrl?: string;
+  tagline?: string;
 }
 
 export interface BookshelfProps {
@@ -41,17 +47,88 @@ export interface BookshelfProps {
   className?: string;
 }
 
+const SPINE_TONES = ["#0b0b0b", "#f4efe6", "#f6832e", "#0b0b0b", "#f4efe6"] as const;
+
+function volumeTitle(book: BookshelfBook) {
+  return book.title.split(" · ")[0];
+}
+
+function MangaSpine({ book, index }: { book: BookshelfBook; index: number }) {
+  const tone = SPINE_TONES[index % SPINE_TONES.length];
+  const dark = tone === "#0b0b0b";
+  return (
+    <span
+      className={manga.spine}
+      style={{ background: tone, color: dark ? "#f4efe6" : "#0b0b0b" }}
+    >
+      <span className={manga.spineMark}>S</span>
+      <span className={manga.spineTitle}>{volumeTitle(book)}</span>
+      <span className={manga.spineBand} />
+      <span className={manga.spineVol}>{String(index + 1).padStart(2, "0")}</span>
+    </span>
+  );
+}
+
+/** The cover lives inside the book's toggle button, so links are spans that navigate on activation. */
+function CoverLink({
+  href,
+  label,
+  external,
+  accent,
+}: {
+  href: string;
+  label: string;
+  external?: boolean;
+  accent?: boolean;
+}) {
+  const open = (event: SyntheticEvent) => {
+    event.stopPropagation();
+    event.preventDefault();
+    if (external || /^https?:/.test(href)) window.open(href, "_blank", "noopener,noreferrer");
+    else window.location.assign(href);
+  };
+  return (
+    <span
+      role="link"
+      tabIndex={0}
+      className={cn(manga.coverLink, accent && manga.coverLinkAccent)}
+      onClick={open}
+      onPointerDown={(event) => event.stopPropagation()}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") open(event);
+      }}
+    >
+      {label}
+    </span>
+  );
+}
+
 function BookCover({
   book,
+  index,
   unavailableMessage,
 }: {
   book: BookshelfBook;
+  index: number;
   unavailableMessage: string;
 }) {
   const [failed, setFailed] = useState(false);
 
   return (
-    <span className={styles.cover}>
+    <span className={cn(styles.cover, manga.cover)}>
+      <span className={manga.coverTop}>
+        <span className={manga.coverTitle}>{volumeTitle(book)}</span>
+        <span className={manga.coverVol}>
+          VOL.<b>{String(index + 1).padStart(2, "0")}</b>
+        </span>
+      </span>
+      <span className={manga.coverActions}>
+        {book.tagline && <span className={manga.coverTagline}>{book.tagline}</span>}
+        <span className={manga.coverButtons}>
+          {book.href && <CoverLink href={book.href} label="View project" />}
+          {book.liveUrl && <CoverLink href={book.liveUrl} label="Live ↗" external accent />}
+        </span>
+      </span>
       {failed ? (
         <span className={styles.fallback}>
           <span>{book.title}</span>
@@ -62,13 +139,13 @@ function BookCover({
         // Consumer artwork needs no Next.js loader or domain configuration.
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={book.cover.src}
+          src={book.preview ?? book.cover.src}
           width={book.cover.width}
           height={book.cover.height}
           alt={book.cover.alt}
           loading="lazy"
           decoding="async"
-          className={styles.coverImage}
+          className={cn(styles.coverImage, manga.coverImage)}
           onError={() => setFailed(true)}
         />
       )}
@@ -253,6 +330,7 @@ export function Bookshelf({
                       <BookCover
                         key={book.cover.src}
                         book={book}
+                        index={index}
                         unavailableMessage={coverUnavailableMessage}
                       />
                     </m.span>
@@ -263,17 +341,7 @@ export function Bookshelf({
                       transition={{ duration: instant ? 0 : 0.18 }}
                       aria-hidden="true"
                     >
-                      {/* Artwork uses the supplied URL without a framework image loader. */}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={book.spine.src}
-                        alt=""
-                        width={book.spine.width}
-                        height={book.spine.height}
-                        loading="lazy"
-                        decoding="async"
-                        className={styles.spineImage}
-                      />
+                      <MangaSpine book={book} index={index} />
                     </m.span>
                   </m.span>
                 </m.button>

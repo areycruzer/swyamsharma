@@ -4,14 +4,12 @@ import { Fragment, useRef } from "react";
 import dynamic from "next/dynamic";
 import { m, useInView, useReducedMotion, useSpring, type Variants } from "motion/react";
 import { FooterContact } from "@/components/landing/footer-contact";
-import { TrazoColophon } from "@/components/landing/trazo-colophon";
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { footerClientConfig as footerConfig } from "@/config/site-client";
 import { MOTION_EASE } from "@/lib/motion";
 
-const FooterEarth = dynamic(
-  () =>
-    import("@/components/landing/footer-earth").then((mod) => mod.FooterEarth),
+const FooterBots = dynamic(
+  () => import("@/components/landing/footer-bots").then((mod) => mod.FooterBots),
   { ssr: false },
 );
 
@@ -127,19 +125,10 @@ export function FooterScene() {
             />
           </p>
         </m.div>
-
-        <m.div
-          data-reveal=""
-          variants={itemVariants}
-          className="mt-4"
-        >
-          <TrazoColophon />
-        </m.div>
       </m.div>
 
       <m.div
         ref={earthStageRef}
-        aria-hidden="true"
         data-reveal=""
         variants={earthVariants}
         initial="hidden"
@@ -167,7 +156,7 @@ export function FooterScene() {
               rotate: reducedMotion ? 0 : rotate,
             }}
           >
-            {earthMounted ? <FooterEarth /> : null}
+            {earthMounted ? <FooterBots /> : null}
           </m.div>
         </div>
       </m.div>

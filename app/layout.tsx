@@ -4,6 +4,8 @@ import { FrameGutters } from "@/components/shared/frame-gutters";
 import { MotionProvider } from "@/components/shared/motion-provider";
 import { PostHogProvider } from "@/components/shared/posthog-provider";
 import { SiteHeader } from "@/components/shared/site-header";
+import { SitePreloader } from "@/components/shared/site-preloader";
+import { SwirlBackground } from "@/components/shared/swirl-background";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { heroConfig } from "@/config/hero";
@@ -11,7 +13,7 @@ import { siteConfig } from "@/config/site";
 import { socialsConfig } from "@/config/socials";
 import { cn } from "@/lib/utils";
 import { Metadata, Viewport } from "next";
-import { DM_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Bangers, DM_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -43,6 +45,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
   display: "swap",
 });
+
+const bangers = Bangers({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-bangers",
+  display: "swap",
+});
+
+const introBootstrapScript = `(function(){try{var d=document.documentElement;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.intro="reduced";return;}if(sessionStorage.getItem("swyam-intro-seen")){d.dataset.intro="skip";return;}d.dataset.intro="playing";}catch(e){document.documentElement.dataset.intro="skip";}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.meta.url),
@@ -154,10 +165,12 @@ export default function RootLayout({
         "bg-background font-sans",
         DmSans.variable,
         instrumentSerif.variable,
+        bangers.variable,
       )}
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: introBootstrapScript }} />
         <link rel="me" href={portfolioProfileUrl} />
         <link
           rel="preload"
@@ -174,8 +187,16 @@ export default function RootLayout({
         className={`${geistMono.variable} antialiased`}
       >
         <noscript>
-          <style>{`.no-js-visible { opacity: 1 !important; transform: none !important; filter: none !important; stroke-dashoffset: 0 !important; stroke-dasharray: none !important; }`}</style>
+          <style>{`.no-js-visible { opacity: 1 !important; transform: none !important; filter: none !important; stroke-dashoffset: 0 !important; stroke-dasharray: none !important; } [data-site-preloader] { display: none !important; }`}</style>
         </noscript>
+        <svg aria-hidden="true" focusable="false" width="0" height="0" className="absolute">
+          <filter id="ink-rough" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
+        <SitePreloader />
+        <SwirlBackground />
         <ThemeProvider>
           <MotionProvider>
             <TooltipProvider>
