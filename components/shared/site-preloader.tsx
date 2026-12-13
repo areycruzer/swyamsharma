@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import styles from "./site-preloader.module.css";
 
-const STORAGE_KEY = "swyam-intro-seen";
 const ORANGE = "#f6832e";
 const PAPER = "#f4efe6";
 
@@ -173,11 +172,6 @@ export function SitePreloader() {
   const [cutAngle, setCutAngle] = useState(27);
 
   const dismiss = useCallback(() => {
-    try {
-      sessionStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // Storage can be unavailable in private contexts.
-    }
     document.documentElement.dataset.intro = "skip";
     setPhase("done");
     setMounted(false);

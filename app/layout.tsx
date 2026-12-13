@@ -53,7 +53,20 @@ const bangers = Bangers({
   display: "swap",
 });
 
-const introBootstrapScript = `(function(){try{var d=document.documentElement;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.intro="reduced";return;}if(sessionStorage.getItem("swyam-intro-seen")){d.dataset.intro="skip";return;}d.dataset.intro="playing";}catch(e){document.documentElement.dataset.intro="skip";}})();`;
+const introBootstrapScript = `(() => {
+  const root = document.documentElement;
+  const storageKey = "swyam-intro-seen";
+  try {
+    if (sessionStorage.getItem(storageKey)) {
+      root.dataset.intro = "skip";
+      return;
+    }
+    sessionStorage.setItem(storageKey, "1");
+    root.dataset.intro = matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "playing";
+  } catch {
+    root.dataset.intro = "skip";
+  }
+})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.meta.url),
