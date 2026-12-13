@@ -1,7 +1,7 @@
 "use client";
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Volume2, VolumeX } from "scribbles-icons";
+import { VolumeOff, VolumeOn } from "@/components/shared/site-icons";
 import { useSyncExternalStore } from "react";
 import styles from "./site-header.module.css";
 
@@ -36,7 +36,7 @@ function subscribe(onChange: () => void) {
 
 export function AnimationSoundButton() {
   const enabled = useSyncExternalStore(subscribe, () => getAudio()?.enabled ?? null, () => null);
-  const Icon = enabled ? Volume2 : VolumeX;
+  const Icon = enabled ? VolumeOn : VolumeOff;
 
   return (
     <Tooltip>
@@ -51,7 +51,7 @@ export function AnimationSoundButton() {
           onClick={() => getAudio()?.toggle()}
         >
           <span className={styles.utilityFace}>
-            <Icon aria-hidden="true" weight="bold" className="size-[14.4px]" />
+            <Icon className="size-[14.4px]" />
           </span>
         </button>
       </TooltipTrigger>

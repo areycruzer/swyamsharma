@@ -135,6 +135,23 @@ export const TrendingUp = createMangaIcon(() => (
   </>
 ));
 
+const SPEAKER_PATH = "M3 9H6L11 5V19L6 15H3Z";
+
+export const VolumeOn = createMangaIcon(() => (
+  <>
+    <path d={SPEAKER_PATH} />
+    <path d="M15 9Q18 12 15 15" />
+    <path d="M18.5 6Q24 12 18.5 18" stroke={ORANGE} />
+  </>
+));
+
+export const VolumeOff = createMangaIcon(() => (
+  <>
+    <path d={SPEAKER_PATH} />
+    <path d="M15 9L21 15M21 9L15 15" stroke={ORANGE} />
+  </>
+));
+
 export const X = createMangaIcon(() => (
   <>
     <path d="M6 6L18 18" />

@@ -179,10 +179,6 @@
   border-radius: var(--radius-lg);
 }
 
-.utility[aria-pressed="true"] .utilityFace {
-  color: var(--primary);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .tab:hover,
   .utility:hover {
@@ -529,6 +525,12 @@
 .tab[data-active="true"] .chipIcon {
   color: currentColor;
   background: none;
+}
+
+.utility[aria-pressed="true"] .utilityFace {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--ichigo-orange) 12%, var(--background));
+  border-color: var(--ichigo-orange);
 }
 
 @media (hover: hover) and (pointer: fine) {

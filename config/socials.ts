@@ -2,6 +2,12 @@ import type { SocialLink } from "@/config/types";
 
 export const socialSectionConfig = { title: "Socials" };
 
+export const publicEmailContact = {
+  id: "email", platform: "Email", handle: "swyam7@gmail.com",
+  href: "mailto:swyam7@gmail.com", icon: "gmail", action: "mailto", order: 5,
+  copyValue: "swyam7@gmail.com", shortcutKey: "C", tooltipDefault: "Send email",
+} satisfies SocialLink;
+
 export const socialsConfig: SocialLink[] = [
   {
     id: "github", platform: "GitHub", handle: "@areycruzer",
@@ -19,9 +25,5 @@ export const socialsConfig: SocialLink[] = [
     id: "resume", platform: "Résumé", handle: "Download PDF",
     href: "/resume", icon: "resume", action: "external", order: 4,
   },
-  {
-    id: "email", platform: "Email", handle: "swyam7@gmail.com",
-    href: "mailto:swyam7@gmail.com", icon: "gmail", action: "mailto", order: 5,
-    copyValue: "swyam7@gmail.com", shortcutKey: "C", tooltipDefault: "Send email",
-  },
+  publicEmailContact,
 ];
