@@ -100,7 +100,7 @@ export function FooterBots() {
   const els = useRef<(HTMLDivElement | null)[]>([]);
   const timers = useRef<number[]>([]);
   const world = useRef<{ plats: Platform[]; wallL: number; wallR: number }>({ plats: [], wallL: 0, wallR: 0 });
-  const dragInfo = useRef<{ i: number; dx: number; dy: number; lx: number; ly: number; lt: number; moved: boolean } | null>(null);
+  const dragInfo = useRef<{ i: number; pointerId: number; dx: number; dy: number; lx: number; ly: number; lt: number; moved: boolean } | null>(null);
 
   const setView = (i: number, patch: Partial<View>) =>
     setViews((prev) => prev.map((v, j) => (j === i ? { ...v, ...patch } : v)));
@@ -298,21 +298,24 @@ export function FooterBots() {
   }, [mounted]);
 
   const onDown = (i: number) => (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragInfo.current || e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     const b = bodies.current[i];
     dragInfo.current = {
-      i, dx: b.x - e.pageX, dy: b.y - e.pageY, lx: e.pageX, ly: e.pageY, lt: performance.now(), moved: false,
+      i, pointerId: e.pointerId, dx: b.x - e.pageX, dy: b.y - e.pageY,
+      lx: e.pageX, ly: e.pageY, lt: performance.now(), moved: false,
     };
   };
 
   const onMove = (i: number) => (e: React.PointerEvent<HTMLDivElement>) => {
     const d = dragInfo.current;
-    if (!d || d.i !== i) return;
+    if (!d || d.i !== i || d.pointerId !== e.pointerId) return;
     const b = bodies.current[i];
     if (!d.moved && Math.hypot(e.pageX - d.lx, e.pageY - d.ly) > 5) {
       d.moved = true;
       b.mode = "drag";
       b.plat = null;
+      setView(i, { mode: "drag" });
       say(i, pick(THROW_LINES), null, 1200);
     }
     if (!d.moved) return;
@@ -328,16 +331,9 @@ export function FooterBots() {
     b.rot = Math.max(-30, Math.min(30, b.vx * 3));
   };
 
-  const onUp = (i: number) => () => {
-    const d = dragInfo.current;
-    dragInfo.current = null;
+  const poke = (i: number) => () => {
+    if (dragInfo.current?.i === i) return;
     const b = bodies.current[i];
-    if (d?.moved) {
-      b.vx = Math.max(-26, Math.min(26, b.vx));
-      b.vy = Math.max(-26, Math.min(26, b.vy));
-      b.mode = "fall";
-      return;
-    }
     const now = performance.now();
     b.clicks = [...b.clicks.filter((t) => now - t < 1500), now];
     if (b.clicks.length >= 5) {
@@ -351,6 +347,22 @@ export function FooterBots() {
     }
     const l = pick([...SHARED, ...OWN[KINDS[i]]]);
     say(i, b.clicks.length >= 3 ? `${l.text} (stop poking!)` : l.text, l.act);
+  };
+
+  const endPointer = (i: number, e: React.PointerEvent<HTMLDivElement>, cancelled = false) => {
+    const drag = dragInfo.current;
+    if (!drag || drag.i !== i || drag.pointerId !== e.pointerId) return;
+    dragInfo.current = null;
+    if (!drag.moved) {
+      if (!cancelled) poke(i)();
+      return;
+    }
+
+    const b = bodies.current[i];
+    b.vx = cancelled ? 0 : Math.max(-26, Math.min(26, b.vx));
+    b.vy = cancelled ? 0 : Math.max(-26, Math.min(26, b.vy));
+    b.mode = "fall";
+    setView(i, { mode: "fall" });
   };
 
   return (
@@ -378,9 +390,11 @@ export function FooterBots() {
                   data-mode={v.mode}
                   onPointerDown={onDown(i)}
                   onPointerMove={onMove(i)}
-                  onPointerUp={onUp(i)}
+                  onPointerUp={(e) => endPointer(i, e)}
+                  onPointerCancel={(e) => endPointer(i, e, true)}
+                  onLostPointerCapture={(e) => endPointer(i, e, true)}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") onUp(i)();
+                    if (e.key === "Enter" || e.key === " ") poke(i)();
                   }}
                 >
                   {v.line && <span className={styles.bubble}>{v.line}</span>}
