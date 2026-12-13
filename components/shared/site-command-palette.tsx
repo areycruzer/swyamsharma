@@ -8,7 +8,6 @@ import {
   Layers,
   Link,
   MessageSquareQuote,
-  Message,
   Monitor,
   ShieldCheck,
   Moon,
@@ -140,8 +139,8 @@ export function SiteCommandPalette({
             id: "go-contact",
             label: "Contact",
             icon: <HeartHandshake className="size-4" />,
-            keywords: ["email", "contact", "socials", "message"],
-            onSelect: openInNewTab("/#contact"),
+            keywords: ["email", "contact", "socials", "message", "write"],
+            onSelect: openInNewTab("/contact"),
           },
         ],
       },
@@ -149,13 +148,6 @@ export function SiteCommandPalette({
       {
         label: "Actions",
         items: [
-          {
-            id: "send-message",
-            label: "Send a message",
-            icon: <Message className="size-4" />,
-            keywords: ["contact", "form", "email", "write"],
-            onSelect: openInNewTab("/contact"),
-          },
           {
             id: "open-github",
             label: "Open GitHub",

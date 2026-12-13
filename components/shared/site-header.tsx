@@ -65,7 +65,7 @@ export function SiteHeader() {
           })}
         </div>
       </m.nav>
-      <HeaderActions showAnimationSound />
+      <HeaderActions showAnimationSound={pathname === "/"} />
     </header>
   );
 }

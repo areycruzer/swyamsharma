@@ -13,6 +13,7 @@
 
 .tab,
 .utility {
+  --header-accent-ink: color-mix(in oklab, var(--ichigo-orange) 62%, var(--foreground));
   --surface-fill: var(--secondary);
   --surface-top: color-mix(in oklch, var(--surface-fill) 62%, var(--background));
   --surface-bottom: color-mix(in oklch, var(--surface-fill) 94%, var(--foreground));
@@ -26,6 +27,7 @@
 
 :global(.dark) .tab,
 :global(.dark) .utility {
+  --header-accent-ink: var(--ichigo-orange);
   --surface-top: color-mix(in oklch, var(--surface-fill) 92%, var(--foreground));
   --surface-bottom: color-mix(in oklch, var(--surface-fill) 86%, var(--background));
   --surface-highlight: color-mix(in oklch, var(--foreground) 14%, transparent);
@@ -177,10 +179,6 @@
   position: relative;
   width: 28.8px;
   border-radius: var(--radius-lg);
-}
-
-.utility[aria-pressed="true"] .utilityFace {
-  color: var(--primary);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -520,7 +518,7 @@
 }
 
 .tab[data-active="true"] .label {
-  color: var(--ichigo-orange);
+  color: var(--header-accent-ink);
   background: color-mix(in oklab, var(--ichigo-orange) 12%, var(--background));
   border-color: var(--ichigo-orange);
   box-shadow: none;
@@ -531,10 +529,16 @@
   background: none;
 }
 
+.utility[aria-pressed="true"] .utilityFace {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--ichigo-orange) 12%, var(--background));
+  border-color: var(--ichigo-orange);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .tab:hover .label,
   .utility:hover .utilityFace {
-    color: var(--ichigo-orange);
+    color: var(--header-accent-ink);
     border-color: var(--ichigo-orange);
     transform: none;
     box-shadow: none;
