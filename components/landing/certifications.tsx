@@ -1,10 +1,21 @@
 import { ArrowUpRight } from "@/components/shared/site-icons";
 import { ExpandableGrid } from "@/components/landing/expandable-grid";
+import { MangaGlyph, type MangaGlyphKind } from "@/components/shared/manga-glyph";
 import { siteConfig } from "@/config/site";
 import type { Certification } from "@/config/types";
 import Link from "next/link";
 
 const DEFAULT_VISIBLE_ITEMS = 4;
+
+function credentialGlyph(title: string): MangaGlyphKind {
+  const t = title.toLowerCase();
+  if (/iso|27001|security associate/.test(t)) return "shield";
+  if (/hackathon|winner/.test(t)) return "trophy";
+  if (/green|chapter|wiley/.test(t)) return "scroll";
+  if (/cyber/.test(t)) return "bug";
+  if (/cloud|aws|azure/.test(t)) return "chip";
+  return "badge";
+}
 
 function renderCertificationItem(item: Certification) {
   return (
@@ -16,15 +27,9 @@ function renderCertificationItem(item: Certification) {
         className="flex h-full items-stretch px-4 py-5 transition-colors hover:bg-muted/10"
       >
         <div className="relative z-10 flex min-w-0 flex-1 items-center gap-4">
-          <div className="relative flex size-10 shrink-0 items-center justify-center rounded-sm transition-colors">
-            {item.icon && (
-              <item.icon
-                size={18}
-                className="text-muted-foreground transition-colors group-hover:text-foreground"
-              />
-            )}
-            <div className="pointer-events-none absolute inset-0 rounded-sm ring-1 ring-inset ring-muted-foreground/5" />
-          </div>
+          <span className="manga-glyph-frame flex size-12 shrink-0 items-center justify-center transition-transform group-hover:-rotate-6">
+            <MangaGlyph kind={credentialGlyph(item.title)} size={34} />
+          </span>
 
           <div className="flex min-w-0 grow flex-col">
             <h3 className="truncate text-sm font-medium tracking-tight text-muted-foreground transition-colors group-hover:text-foreground">
@@ -36,7 +41,7 @@ function renderCertificationItem(item: Certification) {
             </p>
           </div>
 
-          <ArrowUpRight className="ml-auto size-3.5 text-muted-foreground/30 transition-all group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-primary" />
+          <ArrowUpRight className="ml-auto size-3.5 text-muted-foreground/30 transition-all group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-[var(--ichigo-orange)]" />
         </div>
       </Link>
       <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-muted-foreground/5" />

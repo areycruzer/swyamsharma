@@ -2,7 +2,6 @@
 
 import { AboutIllustration } from "@/components/landing/about-illustration";
 import { HeroName } from "@/components/landing/hero-name";
-import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { SiteSticker } from "@/components/shared/site-sticker";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { heroConfig } from "@/config/hero";
@@ -87,11 +86,11 @@ export function Hero() {
       <div className="flex flex-col items-start gap-2">
         <div className="w-full min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 max-sm:justify-between">
-            <div className="flex min-w-0 items-center gap-1 text-xl  font-mono font-semibold tracking-wide sm:text-2xl">
+            <div className="flex min-w-0 items-center gap-2 text-4xl font-mono font-semibold tracking-wide sm:text-5xl">
             <HeroName name={heroConfig.greeting} alias={heroConfig.alias} />
             <span className={`${styles.wave} no-js-visible flex items-center`}>
               <span
-                className="inline-block text-xl leading-none"
+                className="inline-block text-4xl leading-none sm:text-5xl"
                 onMouseEnter={() => {
                   vibrate();
                   handleWaveAudio(true, "hover");
@@ -189,9 +188,7 @@ export function Hero() {
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="flex w-12 shrink-0 justify-center pt-0.5">
-                <PortfolioSticker name="activity-competing" size={26} />
-              </span>
+              <span className="shrink-0"><AboutIllustration kind="trophy" /></span>
               <span>
                 <strong className="font-medium text-foreground">National winner, Smart India Hackathon 2025.</strong>{" "}
                 I led development of{" "}

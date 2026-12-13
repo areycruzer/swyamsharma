@@ -163,6 +163,10 @@ export function FrameGutters() {
               className="frame-gutter-dots-lit absolute inset-0"
             />
           </div>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-10 top-[28%] size-1.5 rounded-full bg-[var(--ichigo-orange)] opacity-45 shadow-[0_0_10px_var(--ichigo-orange)] motion-safe:animate-pulse motion-reduce:hidden"
+          />
         </div>
       </div>
     </div>

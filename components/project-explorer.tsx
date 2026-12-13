@@ -1,14 +1,10 @@
 "use client";
 
 import { ProjectVideo } from "@/components/project-video";
+import { ArrowUpRight, Play, X } from "@/components/shared/site-icons";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import {
-  ArrowUpRight,
-  ImageIcon,
-  Play,
-  X,
-} from "lucide-react";
+import { ImageIcon } from "lucide-react";
 import {
   AnimatePresence,
   domAnimation,
@@ -90,86 +86,68 @@ function PaperFolderIcon({
   className?: string;
 }) {
   const patternId = useId();
-  const silhouette = "m4 7 15-2 5 5 17-1 2 5 3 1-6 21-33 1-3-5Z";
-  const front = open
-    ? "M4 17 15 16 18 18 43 15 37 33 8 34Z"
-    : "M7 15 18 14 21 16 39 15 38 33 8 34Z";
 
   return (
     <svg
       viewBox="0 0 48 40"
       aria-hidden="true"
       focusable="false"
-      color="var(--cutout-ink, var(--foreground))"
       className={cn(
-        "h-8 w-10 shrink-0 overflow-visible",
-        "[--cutout-paper:var(--background)] dark:[--cutout-paper:var(--foreground)] dark:[--cutout-ink:var(--background)]",
+        "h-8 w-10 shrink-0 overflow-visible text-foreground",
         className,
       )}
       fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      stroke="currentColor"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
     >
       <defs>
         <pattern
           id={patternId}
-          width="3"
-          height="3"
+          width="3.5"
+          height="3.5"
           patternUnits="userSpaceOnUse"
         >
-          <circle cx="1" cy="1" r="0.5" className="fill-current opacity-30" />
+          <circle cx="1.2" cy="1.2" r="0.6" fill="currentColor" opacity="0.28" />
         </pattern>
       </defs>
-      <g stroke="currentColor">
+      <path
+        d="M5 7H19L23 11H43V34H5V7Z"
+        fill="var(--background)"
+        strokeWidth="2.2"
+      />
+      <path
+        d="M5 14H43V34H5V14Z"
+        fill={`url(#${patternId})`}
+        stroke="none"
+      />
+      {open && (
         <path
-          d={silhouette}
-          transform="translate(1 2)"
+          d="M8 14L12 10H39L37 14"
           fill="currentColor"
-          strokeWidth="4"
-          opacity="0.1"
+          fillOpacity="0.12"
+          strokeWidth="1.4"
         />
-        <path
-          d={silhouette}
-          fill="var(--cutout-paper, var(--background))"
-          stroke="var(--cutout-paper, var(--background))"
-          strokeWidth="4"
-        />
-        <path
-          d={silhouette}
-          fill="color-mix(in oklch, var(--chart-2, #3b82f6) 14%, var(--cutout-paper, var(--background)))"
-        />
-        {open && (
-          <path
-            d="m7 12 12-2 5 5 15-1-1 19-29 2Z"
-            fill="currentColor"
-            fillOpacity="0.12"
-            strokeWidth="1"
-          />
-        )}
-        <path
-          d="m8 10 9-1 3 3-12 1Z"
-          fill="var(--chart-2, #3b82f6)"
-          fillOpacity="0.85"
-          strokeWidth="0.8"
-        />
-        <path
-          d={front}
-          fill="var(--cutout-paper, var(--background))"
-          strokeWidth="1.2"
-        />
-        <path d={front} fill={`url(#${patternId})`} stroke="none" />
-        <path
-          d="m12 21 10-1v4l-10 1Z"
-          fill="var(--chart-1, #f97316)"
-          fillOpacity="0.7"
-          stroke="none"
-        />
-        <path
-          d="m12 28 20-1m-20 3 14-1"
-          strokeWidth="0.7"
-          opacity="0.55"
-        />
-      </g>
+      )}
+      <path
+        d={open ? "M3 16H45L41 34H7L3 16Z" : "M5 15H43V34H5V15Z"}
+        fill="var(--background)"
+        fillOpacity="0.88"
+        strokeWidth="2.2"
+      />
+      <path
+        d="M11 30L37 17"
+        stroke="var(--ichigo-orange, #f6832e)"
+        strokeWidth="2.6"
+      />
+      <rect
+        x="11"
+        y="20"
+        width="10"
+        height="2.2"
+        fill="currentColor"
+        stroke="none"
+      />
     </svg>
   );
 }
@@ -245,8 +223,12 @@ function WorkRow({
             : undefined
         }
         onBlur={showHoverPreview ? onPreviewEnd : undefined}
-        className="group micro-transition flex min-h-11 items-center gap-2 rounded-sm px-3 py-2 hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20"
+        className="group relative micro-transition flex min-h-11 items-center gap-2 rounded-sm px-3 py-2 hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20"
       >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-1.5 top-1.5 size-2 rounded-tr-sm border-r-[1.5px] border-t-[1.5px] border-[var(--ichigo-orange)] opacity-0 transition-opacity duration-[180ms] ease-out group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+        />
         <span className={cn("min-w-0 flex-1 truncate text-sm font-medium transition-colors group-hover:text-primary group-focus-visible:text-primary", showHoverPreview && project.video && "mr-8")}>
           {subtitle ? (
             <>
@@ -266,7 +248,7 @@ function WorkRow({
 
         <span
           aria-hidden="true"
-          className="inline-flex shrink-0 text-muted-foreground/30 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:text-primary"
+          className="inline-flex shrink-0 text-muted-foreground/30 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--ichigo-orange)] group-focus-visible:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:text-[var(--ichigo-orange)]"
         >
           {linkIcon ?? <ArrowUpRight className="size-3.5" />}
         </span>

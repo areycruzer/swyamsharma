@@ -14,6 +14,8 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-instrument-serif);
+  --font-manga: var(--font-bangers);
+  --color-ichigo-orange: var(--ichigo-orange);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -59,6 +61,7 @@
      both read it, so a route can widen the column without the header drifting
      out of alignment. `/components` switches it in card view. */
   --frame-max-w: 48rem;
+  --ichigo-orange: #f6832e;
   --not-found-paper: oklch(1 0 0);
   --not-found-button: oklch(0.94 0 0);
   --motion-duration-fast: 180ms;
@@ -265,7 +268,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply  selection:bg-gray-400 selection:text-white bg-background text-foreground;
+    @apply  selection:bg-gray-400 selection:text-white bg-transparent text-foreground;
   }
 
   button:not(:disabled),
@@ -1049,4 +1052,172 @@ code[data-theme*=" "] span,
 
 .skip-to-content:focus {
   top: 0;
+}
+
+/* Ink & Crescent editorial accents */
+::selection {
+  background: color-mix(in oklab, var(--ichigo-orange) 28%, transparent);
+  color: var(--foreground);
+}
+
+/* Hand-lettered manga display type for headings and short labels. Body copy stays DM Sans. */
+h1,
+h2,
+h3,
+.font-manga {
+  font-family: var(--font-bangers), var(--font-sans), sans-serif;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: 0.045em;
+}
+
+main#main-content h2 {
+  position: relative;
+  display: inline-block;
+  padding: 0.05em 0.45em 0.1em;
+  font-size: 1.65rem;
+  line-height: 1.1;
+  color: var(--background);
+  background: var(--foreground);
+  clip-path: polygon(0 6%, 100% 0, 97% 100%, 2% 92%);
+  transform: rotate(-1.5deg);
+}
+
+main#main-content h2::after {
+  content: "";
+  position: absolute;
+  right: -0.1em;
+  bottom: -0.05em;
+  width: 0.5em;
+  height: 0.18em;
+  background: var(--ichigo-orange);
+}
+
+main#main-content h3 {
+  font-size: 1.15rem;
+}
+
+/* Every icon reads as hand-inked: a slight wobble along each stroke. */
+svg[data-ink],
+[data-site-chrome] svg,
+main#main-content svg:not([data-no-ink]):not(.recharts-surface) {
+  filter: url(#ink-rough);
+}
+
+.dark {
+  --manga-paper: #1c1a17;
+}
+
+.manga-glyph {
+  transform-origin: 50% 60%;
+  transition: transform 260ms cubic-bezier(0.34, 1.8, 0.5, 1);
+}
+
+.manga-glyph-frame {
+  transition: transform 220ms cubic-bezier(0.34, 1.8, 0.5, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover .manga-glyph,
+  button:hover .manga-glyph,
+  li:hover .manga-glyph,
+  .manga-glyph:hover {
+    animation: glyph-pop 520ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  li:hover > span > .manga-glyph-frame {
+    transform: rotate(-6deg) translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .manga-glyph-frame .manga-glyph {
+    animation: glyph-idle 3.6s ease-in-out infinite;
+  }
+  li:nth-child(2) .manga-glyph-frame .manga-glyph { animation-delay: 1.2s; }
+  li:nth-child(3) .manga-glyph-frame .manga-glyph { animation-delay: 2.4s; }
+}
+
+@keyframes glyph-pop {
+  0% { transform: scale(1) rotate(0); }
+  35% { transform: scale(1.22) rotate(-12deg); }
+  65% { transform: scale(0.94) rotate(7deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes glyph-idle {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-2px) rotate(-4deg); }
+}
+
+.dark .pixel-bot {
+  filter: drop-shadow(1px 0 0 #f4efe6) drop-shadow(-1px 0 0 #f4efe6) drop-shadow(0 1px 0 #f4efe6) drop-shadow(0 -1px 0 #f4efe6);
+}
+
+/* GitHub heatmap as a manga training log: screentone squares building up to ink bursts. */
+.manga-heatmap .manga-cell {
+  border-radius: 2px 3px 1px 3px;
+  transform: rotate(-4deg);
+  font-size: 0 !important;
+  transition: transform 180ms cubic-bezier(0.34, 1.8, 0.5, 1);
+}
+
+.manga-heatmap .manga-cell[data-level="0"] {
+  background: transparent !important;
+  border: 1px dashed color-mix(in oklab, var(--foreground) 22%, transparent);
+}
+
+.manga-heatmap .manga-cell[data-level="1"] {
+  background: radial-gradient(var(--foreground) 0.6px, transparent 0.8px) 0 0 / 3px 3px !important;
+  border: 1px solid var(--foreground);
+}
+
+.manga-heatmap .manga-cell[data-level="2"] {
+  background: repeating-linear-gradient(-45deg, var(--foreground) 0 1px, transparent 1px 3px) !important;
+  border: 1px solid var(--foreground);
+}
+
+.manga-heatmap .manga-cell[data-level="3"] {
+  background: var(--foreground) !important;
+  border: 1px solid var(--foreground);
+}
+
+.manga-heatmap .manga-cell[data-level="4"] {
+  background: var(--ichigo-orange) !important;
+  clip-path: polygon(50% 0, 62% 32%, 100% 22%, 72% 52%, 96% 84%, 58% 70%, 50% 100%, 40% 70%, 4% 84%, 28% 52%, 0 22%, 38% 32%);
+  transform: scale(1.35) rotate(-4deg);
+}
+
+.manga-heatmap button:hover .manga-cell {
+  transform: scale(1.7) rotate(8deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .manga-heatmap::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 0;
+    width: 14px;
+    height: 12px;
+    background:
+      linear-gradient(var(--ichigo-orange) 0 0) 4px 0 / 6px 3px no-repeat,
+      linear-gradient(var(--foreground) 0 0) 3px 3px / 8px 6px no-repeat,
+      linear-gradient(var(--foreground) 0 0) 3px 9px / 2px 3px no-repeat,
+      linear-gradient(var(--foreground) 0 0) 9px 9px / 2px 3px no-repeat;
+    image-rendering: pixelated;
+    animation: heat-runner 7s steps(60) infinite;
+  }
+}
+
+@keyframes heat-runner {
+  from { transform: translateX(0); }
+  to { transform: translateX(640px); }
+}
+
+/* Colour stickers become monochrome manga stamps. */
+main#main-content img[src*="sticker"],
+main#main-content img[src*="/stickers/"],
+[data-site-chrome] img[src*="sticker"] {
+  filter: grayscale(1) contrast(1.45) brightness(0.98);
 }

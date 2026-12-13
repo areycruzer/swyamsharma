@@ -122,7 +122,7 @@ const CalendarGrid = memo(function CalendarGrid({
       role="grid"
       aria-label={copy.calendarLabel}
       aria-describedby={hintId}
-      className="group/cal flex py-1"
+      className="group/cal manga-heatmap relative flex py-1"
       onPointerOver={onPointerOver}
       onFocus={onFocus}
       onBlur={onBlur}
@@ -178,8 +178,9 @@ const CalendarGrid = memo(function CalendarGrid({
                     ) : (
                       <span
                         aria-hidden="true"
+                        data-level={day.count === null ? undefined : Math.min(day.count, 4)}
                         className={cn(
-                          "pointer-events-none inline-flex size-3 select-none items-center justify-center rounded-full font-mono font-semibold leading-none tabular-nums group-hover:ring-1 group-hover:ring-foreground/60",
+                          "manga-cell pointer-events-none inline-flex size-3 select-none items-center justify-center font-mono font-semibold leading-none tabular-nums group-hover:ring-1 group-hover:ring-foreground/60",
                           day.count === null && "ring-1 ring-inset ring-border",
                           day.count !== null &&
                             day.count > 0 &&

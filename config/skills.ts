@@ -33,56 +33,41 @@ export const skillsSectionConfig: { title: string; categories: SkillGroup[] } = 
   title: "Stack",
   categories: [
     {
-      label: "Languages",
+      label: "Code",
       skills: [
         { name: "Python", icon: SiPython },
-        { name: "TypeScript & JavaScript", icon: TSIcon },
+        { name: "TypeScript", icon: TSIcon },
         { name: "SQL" },
       ],
     },
     {
-      label: "Web & data",
+      label: "Build",
       skills: [
-        { name: "React & Next.js", icon: NextjsIcon },
-        { name: "Tailwind CSS", icon: TailwindIcon },
-        { name: "Node.js & Express", icon: SiNodedotjs },
+        { name: "Next.js", icon: NextjsIcon },
+        { name: "React Native", icon: ReactIcon },
+        { name: "Tailwind", icon: TailwindIcon },
+        { name: "Node.js", icon: SiNodedotjs },
         { name: "FastAPI", icon: SiFastapi },
-        { name: "PostgreSQL", icon: SiPostgresql },
+        { name: "Postgres", icon: SiPostgresql },
         { name: "MongoDB", icon: SiMongodb },
-      ],
-    },
-    {
-      label: "Mobile & desktop",
-      skills: [
-        { name: "React Native & Expo", icon: ReactIcon },
         { name: "SwiftUI", icon: SiSwift },
         { name: "Electron", icon: SiElectron },
       ],
     },
     {
-      label: "AI & voice",
+      label: "AI & ship",
       skills: [
-        { name: "MCP (Python)", icon: SiModelcontextprotocol },
-        { name: "OpenAI & Gemini APIs", icon: SiOpenai },
-        { name: "Deepgram & AssemblyAI", icon: SiDeepgram },
-      ],
-    },
-    {
-      label: "Testing & delivery",
-      skills: [
-        { name: "Playwright & pytest", icon: MdOutlineTheaterComedy },
-        { name: "Test selection & benchmarks" },
-        { name: "GitHub Actions", icon: SiGithubactions },
+        { name: "MCP", icon: SiModelcontextprotocol },
+        { name: "LLM APIs", icon: SiOpenai },
+        { name: "Voice AI", icon: SiDeepgram },
+        { name: "Playwright", icon: MdOutlineTheaterComedy },
+        { name: "CI/CD", icon: SiGithubactions },
         { name: "Docker", icon: SiDocker },
       ],
     },
     {
-      label: "Security & forensics",
-      skills: [
-        { name: "Web & API security" },
-        { name: "Responsible disclosure" },
-        { name: "Digital forensics" },
-      ],
+      label: "Security",
+      skills: [{ name: "Web & API security" }, { name: "Forensics" }],
     },
   ],
 };

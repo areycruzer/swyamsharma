@@ -154,7 +154,7 @@ const Social = () => {
                     />
                   </div>
                 ) : (
-                  <ArrowUpRight className="ml-auto size-3.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 text-muted-foreground/30 micro-transition group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-primary group-focus-visible:translate-x-0.5 group-focus-visible:translate-y-0.5 group-focus-visible:text-primary" />
+                  <ArrowUpRight className="ml-auto size-3.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 text-muted-foreground/30 micro-transition group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-[var(--ichigo-orange)] group-focus-visible:translate-x-0.5 group-focus-visible:translate-y-0.5 group-focus-visible:text-[var(--ichigo-orange)]" />
                 )}
               </div>
             </div>

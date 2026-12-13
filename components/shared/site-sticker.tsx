@@ -1,6 +1,25 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
+import { MangaGlyph, type MangaGlyphKind } from "@/components/shared/manga-glyph";
 import { cn } from "@/lib/utils";
+
+const SITE_GLYPHS: Record<string, MangaGlyphKind> = {
+  "sun-burst": "burst",
+  "solid-star": "star",
+  starfish: "star",
+  "lightning-bolt": "bolt",
+  "flower-red": "burst",
+  "six-star": "star",
+  "pink-dino": "bug",
+  "flower-yellow": "burst",
+  "red-crab": "bug",
+  spiral: "spiral",
+  asterisk: "burst",
+  "star-outline": "star",
+  earth: "earth",
+  "peace-hand": "sword",
+  coffee: "coffee",
+  "app-badge": "badge",
+};
 
 const STICKER_DIMENSIONS = {
   "sun-burst": { width: 256, height: 256 },
@@ -37,42 +56,18 @@ export interface SiteStickerProps {
 export function SiteSticker({
   name,
   size,
-  width,
   height,
-  loading = "lazy",
   className,
   style,
-  "aria-hidden": ariaHidden = true,
 }: SiteStickerProps) {
-  const dimensions = STICKER_DIMENSIONS[name];
-  const resolvedWidth = width ?? size ?? dimensions.width;
-  const resolvedHeight = height ?? size ?? dimensions.height;
-  const attrWidth =
-    typeof resolvedWidth === "number" && Number.isInteger(resolvedWidth)
-      ? resolvedWidth
-      : dimensions.width;
-  const attrHeight =
-    typeof resolvedHeight === "number" && Number.isInteger(resolvedHeight)
-      ? resolvedHeight
-      : dimensions.height;
+  const resolvedHeight = height ?? size ?? STICKER_DIMENSIONS[name].height;
 
   return (
-    <Image
-      alt=""
-      src={`/images/stickers/${name}.svg`}
-      width={attrWidth}
-      height={attrHeight}
-      loading={loading}
-      decoding="async"
-      draggable={false}
-      unoptimized
-      aria-hidden={ariaHidden}
-      className={cn("inline-block select-none object-contain", className)}
-      style={{
-        width: resolvedWidth,
-        height: resolvedHeight,
-        ...style,
-      }}
+    <MangaGlyph
+      kind={SITE_GLYPHS[name]}
+      size={resolvedHeight}
+      className={cn("select-none", className)}
+      style={{ width: resolvedHeight, height: resolvedHeight, ...style }}
     />
   );
 }

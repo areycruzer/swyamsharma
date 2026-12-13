@@ -1,4 +1,4 @@
-import { About } from "@/components/landing/about";
+import { AiCrew } from "@/components/landing/ai-crew";
 import { Bookshelf } from "@/components/landing/bookshelf";
 import { Certifications } from "@/components/landing/certifications";
 import { ComponentHighlights } from "@/components/landing/component-highlights";
@@ -6,14 +6,14 @@ import { Footer } from "@/components/landing/footer";
 import { GitHubSection } from "@/components/landing/github-section";
 import { Hero } from "@/components/landing/hero";
 import { Insights } from "@/components/landing/insights";
-import { ProfileBanner } from "@/components/landing/profile-banner";
+import { HeaderAnimation } from "@/components/landing/header-animation";
 import { HomeProjectExplorer } from "@/components/landing/home-project-explorer";
 import { HomeSectionRail } from "@/components/landing/home-section-rail";
 import { GitSkeleton } from "@/components/skeletons/github-skeleton";
 import { SecurityRecognition } from "@/components/landing/security-recognition";
 import { Skills } from "@/components/landing/skills";
 import Social from "@/components/landing/social";
-import { SponsorsSection } from "@/components/landing/sponsors";
+import { ExperienceTimeline } from "@/components/landing/experience-timeline";
 import { Testimonials } from "@/components/landing/testimonials";
 import { PixelDissolve } from "@/components/ui/pixel-dissolve";
 import { SideNote } from "@/components/shared/side-note";
@@ -34,7 +34,7 @@ const staticSections: Partial<
   socials: () => <Social />,
   skills: () => <Skills />,
   security: () => <SecurityRecognition />,
-  about: () => <About />,
+  about: () => <AiCrew />,
   testimonials: () => <Testimonials />,
   projects: () => (
     <HomeProjectExplorer
@@ -46,12 +46,12 @@ const staticSections: Partial<
   bookshelf: () => <Bookshelf books={getEnabledBooks()} />,
   certifications: () => <Certifications />,
   insights: () => <Insights />,
-  sponsors: () => <SponsorsSection />,
+  sponsors: () => <ExperienceTimeline />,
 };
 
 const railLabels: Partial<Record<SectionId, string>> = {
-  projects: "Work", components: "Contributions", skills: "Stack", sponsors: "Experience", security: "Security",
-  testimonials: "Hackathons", bookshelf: "Project shelf", certifications: "Credentials",
+  projects: "Projects", components: "Contributions", skills: "Stack", sponsors: "Experience", security: "Security",
+  testimonials: "Hackathons", bookshelf: "Project shelf", certifications: "Credentials", about: "Bot crew",
 };
 const legacyAnchors: Partial<Record<SectionId, string[]>> = {
   sponsors: ["work"], testimonials: ["hackathons"], components: ["bookmarks", "recognition"], socials: ["contact"],
@@ -70,7 +70,7 @@ export default function Home() {
         className="relative flex min-h-dvh flex-col gap-y-4 overflow-x-clip border-x bg-background pt-0 xl:overflow-x-visible"
       >
         <div id="hero" className="bg-background scroll-mt-20">
-          <ProfileBanner />
+          <HeaderAnimation />
           <Hero />
         </div>
         {siteConfig.sectionOrder.map((sectionId) => {

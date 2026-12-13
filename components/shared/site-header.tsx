@@ -53,16 +53,19 @@ export function SiteHeader() {
                 data-tab={item.id}
                 className={cn(styles.tab, item.id === "projects" && styles.accent)}
               >
-                <span className={styles.label}>{item.label}</span>
-                <span aria-hidden="true" className={styles.tile}>
-                  <item.Icon className="text-foreground" />
+                <span className={styles.label}>
+                  <span aria-hidden="true" className={styles.chipIcon}>
+                    <item.Icon />
+                  </span>
+                  <span className={styles.chipText}>{item.label}</span>
+                  <span aria-hidden="true" className={styles.swoosh} />
                 </span>
               </Link>
             );
           })}
         </div>
       </m.nav>
-      <HeaderActions showAnimationSound={pathname === "/"} />
+      <HeaderActions showAnimationSound />
     </header>
   );
 }

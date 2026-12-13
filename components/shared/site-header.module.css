@@ -250,6 +250,110 @@
   }
 }
 
+/* Manga ink pills, after the reference: paper fill, hand-inked outline, hard offset shadow. */
+.label,
+.tile,
+.utilityFace {
+  height: 30px;
+  color: #0b0b0b;
+  background: #f4efe6;
+  border: 2px solid #0b0b0b;
+  box-shadow: 2px 2px 0 #0b0b0b;
+}
+
+.label {
+  padding-inline: 13px;
+  border-radius: 999px 900px 999px 950px / 900px 999px 950px 999px;
+  font-family: var(--font-bangers), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+}
+
+.tile,
+.utilityFace {
+  width: 30px;
+  border-radius: 7px 10px 8px 11px;
+}
+
+.tab[data-active="true"] .label,
+.tab[data-active="true"] .tile,
+.mobileTrigger .label,
+.mobileTrigger .tile,
+.accent .label {
+  color: #f4efe6;
+  background: #0b0b0b;
+  border-color: #0b0b0b;
+  box-shadow: 2px 2px 0 var(--ichigo-orange);
+}
+
+:global(.dark) .label,
+:global(.dark) .tile,
+:global(.dark) .utilityFace {
+  border-color: #f4efe6;
+  box-shadow: 2px 2px 0 var(--ichigo-orange);
+}
+
+.utility {
+  color: #0b0b0b;
+}
+
+.tile > svg path,
+.tile > svg polygon,
+.tile > svg rect,
+.tile > svg circle,
+.utilityFace svg path {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 0;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tab:hover .label,
+  .tab:hover .tile,
+  .utility:hover .utilityFace {
+    transform: translate(-1px, -2px) rotate(-1.5deg);
+    box-shadow: 3px 4px 0 var(--ichigo-orange);
+  }
+
+  .tab:hover .tile > svg path,
+  .tab:hover .tile > svg polygon,
+  .tab:hover .tile > svg rect,
+  .tab:hover .tile > svg circle,
+  .utility:hover .utilityFace svg path {
+    animation: ink-draw 560ms cubic-bezier(0.6, 0, 0.3, 1) both;
+  }
+
+  .tab:hover .tile > svg {
+    animation: ink-wiggle 560ms ease-in-out;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tab .tile > svg {
+    animation: ink-idle 4.8s ease-in-out infinite;
+  }
+
+  .tab:nth-child(2) .tile > svg { animation-delay: 1.6s; }
+  .tab:nth-child(3) .tile > svg { animation-delay: 3.2s; }
+}
+
+@keyframes ink-draw {
+  from { stroke-dashoffset: 80; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ink-wiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  30% { transform: rotate(-12deg) scale(1.12); }
+  60% { transform: rotate(8deg) scale(0.96); }
+}
+
+@keyframes ink-idle {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  92% { transform: rotate(-10deg) translateY(-1px); }
+  96% { transform: rotate(6deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .label,
   .tile,
@@ -257,5 +361,192 @@
   .tile > svg,
   .tile > img {
     transition: none;
+    animation: none !important;
+  }
+}
+
+/* Single-chip nav: icon + hand-lettered label inside one inked pill. */
+.tab .label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 6px;
+  overflow: visible;
+  color: var(--foreground);
+  background: var(--background);
+  border: 2px solid var(--foreground);
+  border-radius: 12px 16px 11px 15px / 15px 11px 16px 12px;
+  box-shadow: 3px 3px 0 var(--foreground);
+  transform: rotate(-1deg);
+  transition: transform 220ms cubic-bezier(0.34, 1.7, 0.5, 1), box-shadow 220ms ease, background 160ms ease, color 160ms ease;
+}
+
+.tab:nth-child(2) .label { transform: rotate(1deg); }
+.tab:nth-child(3) .label { transform: rotate(-0.5deg); }
+
+.chipIcon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--background);
+  background: var(--foreground);
+  border-radius: 6px 8px 5px 9px;
+}
+
+.chipIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.chipText {
+  font-family: var(--font-bangers), sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  padding-top: 1px;
+}
+
+.swoosh {
+  position: absolute;
+  left: 34px;
+  right: 10px;
+  bottom: 3px;
+  height: 3px;
+  background: var(--ichigo-orange);
+  border-radius: 3px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.tab .tile {
+  display: none !important;
+}
+
+.tab[data-active="true"] .label {
+  color: var(--background);
+  background: var(--foreground);
+  box-shadow: 3px 3px 0 var(--ichigo-orange);
+}
+
+.tab[data-active="true"] .chipIcon {
+  color: var(--foreground);
+  background: var(--ichigo-orange);
+}
+
+.tab[data-active="true"] .swoosh {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tab:hover .label {
+    transform: translateY(-3px) rotate(-3deg);
+    box-shadow: 4px 6px 0 var(--ichigo-orange);
+  }
+
+  .tab:hover .swoosh {
+    transform: scaleX(1);
+  }
+
+  .tab:hover .chipIcon {
+    animation: ink-wiggle 520ms ease-in-out;
+  }
+
+  .tab:active .label {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--foreground);
+  }
+}
+
+/* Unified flat style: nav pills and icon buttons share one look. */
+.tab .label,
+.utility .utilityFace {
+  height: 34px;
+  gap: 7px;
+  padding: 0 14px 0 10px;
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--background) 82%, transparent);
+  border: 1px solid color-mix(in oklab, var(--foreground) 20%, transparent);
+  border-radius: 999px;
+  box-shadow: none;
+  transform: none;
+  backdrop-filter: blur(10px);
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.utility .utilityFace {
+  width: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.utility,
+.tab {
+  box-shadow: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  transform: none !important;
+}
+
+.tab .chipIcon {
+  width: auto;
+  height: auto;
+  color: currentColor;
+  background: none;
+  border-radius: 0;
+}
+
+.tab .chipIcon svg,
+.utility .utilityFace svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tab .chipText {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-top: 0;
+}
+
+.tab .swoosh {
+  display: none;
+}
+
+.tab[data-active="true"] .label {
+  color: var(--ichigo-orange);
+  background: color-mix(in oklab, var(--ichigo-orange) 12%, var(--background));
+  border-color: var(--ichigo-orange);
+  box-shadow: none;
+}
+
+.tab[data-active="true"] .chipIcon {
+  color: currentColor;
+  background: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover .label,
+  .utility:hover .utilityFace {
+    color: var(--ichigo-orange);
+    border-color: var(--ichigo-orange);
+    transform: none;
+    box-shadow: none;
+  }
+
+  .tab:hover .chipIcon {
+    animation: none;
+  }
+
+  .tab:active .label,
+  .utility:active .utilityFace {
+    transform: scale(0.96);
+    box-shadow: none;
   }
 }

@@ -2,7 +2,7 @@ import type { Project } from "@/config/types";
 import type { ProjectExplorerItem } from "@/components/project-explorer";
 
 export const projectsSectionConfig = {
-  title: "Work",
+  title: "Projects",
   liveButtonLabel: "Live site",
   sourceButtonLabel: "Source code",
 };
