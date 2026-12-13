@@ -302,11 +302,16 @@
   opacity: 1;
 }
 
-.skipButton {
+.controls {
   position: fixed;
   right: clamp(1.75rem, 5vw, 3.75rem);
   bottom: clamp(1.75rem, 5vw, 3.75rem);
   z-index: 101;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.controlButton {
   padding: 0.35rem 0.95rem 0.4rem;
   border: 2px solid #f4efe6;
   border-radius: 999px 900px 999px 950px;
@@ -320,15 +325,25 @@
   transition: transform 150ms ease;
 }
 
-.preloader[data-phase="reveal"] .skipButton {
-  opacity: 0;
+.preloader[data-phase="reveal"] .controls {
+  visibility: hidden;
 }
 
-.skipButton:hover,
-.skipButton:focus-visible {
+.preloader[data-phase="static"] .soundButton {
+  display: none;
+}
+
+.controlButton:hover,
+.controlButton:focus-visible {
   transform: translateY(-2px);
   outline: 2px solid #f6832e;
   outline-offset: 3px;
+}
+
+@media (max-width: 36rem) {
+  .content > .meta {
+    margin-bottom: 2.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -343,6 +358,7 @@
     transition: none !important;
   }
 
+  .soundButton,
   .halfLower,
   .cutLine {
     display: none;

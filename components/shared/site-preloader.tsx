@@ -78,10 +78,8 @@ function Katana() {
 }
 
 /** Synthesised katana: a metallic draw ring, a filtered-noise whoosh, and a low cut thump. */
-function playSlash() {
+function playSlash(ac: AudioContext) {
   try {
-    const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    const ac = new Ctx();
     const now = ac.currentTime;
     const master = ac.createGain();
     master.gain.value = 0.55;
@@ -128,10 +126,8 @@ function playSlash() {
     thump.connect(tg).connect(master);
     thump.start(now + 0.36);
     thump.stop(now + 0.75);
-
-    window.setTimeout(() => ac.close().catch(() => {}), 1500);
   } catch {
-    // Audio is optional; browsers may block it before a user gesture.
+    // Keep the intro running if the sound effect fails.
   }
 }
 
@@ -167,15 +163,64 @@ function NameCard({ hidden }: { hidden?: boolean }) {
 
 export function SitePreloader() {
   const skipRef = useRef<HTMLButtonElement>(null);
+  const audio = useRef<{ context: AudioContext; played: boolean } | null>(null);
+  const slashStarted = useRef(false);
   const [phase, setPhase] = useState<IntroPhase>("draw");
   const [mounted, setMounted] = useState(true);
   const [cutAngle, setCutAngle] = useState(27);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+
+  const stopAudio = useCallback(() => {
+    const current = audio.current;
+    audio.current = null;
+    if (current) void current.context.close().catch(() => {});
+  }, []);
+
+  const playEnabledSlash = useCallback(() => {
+    const current = audio.current;
+    if (!slashStarted.current || !current || current.played || current.context.state !== "running") return;
+
+    current.played = true;
+    playSlash(current.context);
+  }, []);
+
+  const toggleSound = () => {
+    if (audio.current) {
+      stopAudio();
+      setSoundEnabled(false);
+      return;
+    }
+
+    const AudioContextClass =
+      window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return;
+
+    try {
+      const context = new AudioContextClass();
+      audio.current = { context, played: false };
+      setSoundEnabled(true);
+      void context
+        .resume()
+        .then(() => {
+          if (audio.current?.context === context) playEnabledSlash();
+        })
+        .catch(() => {
+          if (audio.current?.context !== context) return;
+          stopAudio();
+          setSoundEnabled(false);
+        });
+    } catch {
+      stopAudio();
+      setSoundEnabled(false);
+    }
+  };
 
   const dismiss = useCallback(() => {
+    stopAudio();
     document.documentElement.dataset.intro = "skip";
     setPhase("done");
     setMounted(false);
-  }, []);
+  }, [stopAudio]);
 
   useEffect(() => {
     const state = document.documentElement.dataset.intro;
@@ -201,8 +246,9 @@ export function SitePreloader() {
       ? [window.setTimeout(() => setPhase("static"), 0), window.setTimeout(dismiss, 1400)]
       : [
           window.setTimeout(() => {
+            slashStarted.current = true;
             setPhase("slash");
-            playSlash();
+            playEnabledSlash();
           }, 1150),
           window.setTimeout(() => setPhase("hold"), 1550),
           window.setTimeout(() => setPhase("reveal"), 2050),
@@ -213,8 +259,9 @@ export function SitePreloader() {
       window.removeEventListener("keydown", onKeyDown);
       window.clearTimeout(tAngle);
       timers.forEach((t) => window.clearTimeout(t));
+      stopAudio();
     };
-  }, [dismiss]);
+  }, [dismiss, playEnabledSlash, stopAudio]);
 
   if (!mounted || phase === "done") return null;
 
@@ -249,9 +296,20 @@ export function SitePreloader() {
           <Katana />
         </div>
       </div>
-      <button ref={skipRef} type="button" onClick={dismiss} className={styles.skipButton}>
-        Skip intro
-      </button>
+      <div className={styles.controls}>
+        <button
+          type="button"
+          aria-label="Intro sound"
+          aria-pressed={soundEnabled}
+          onClick={toggleSound}
+          className={`${styles.controlButton} ${styles.soundButton}`}
+        >
+          Sound <span aria-hidden="true">{soundEnabled ? "on" : "off"}</span>
+        </button>
+        <button ref={skipRef} type="button" onClick={dismiss} className={styles.controlButton}>
+          Skip intro
+        </button>
+      </div>
     </div>
   );
 }
