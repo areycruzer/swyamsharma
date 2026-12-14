@@ -16,8 +16,8 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 
-const MARQUEE_SPEED = 64;
-const MARQUEE_SPEED_HOVER = 24;
+const MARQUEE_SPEED = 20;
+const MARQUEE_SPEED_HOVER = 6;
 const MARQUEE_GAP = 15;
 /* Must match the slide's w-85 / md:w-87.5 classes. */
 const SLIDE_WIDTH = 340;

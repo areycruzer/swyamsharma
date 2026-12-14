@@ -10,7 +10,7 @@ export type Role = {
   summary?: string;
 };
 
-export const work: Role[] = [
+export const work: (Role & { summary: string })[] = [
   {
     organization: "WheelOps · IraOra Solutions",
     title: "Software Development Engineer Intern",
@@ -43,11 +43,13 @@ export const work: Role[] = [
     organization: "Haryana Police · Gurugram",
     title: "Cybersecurity Intern",
     period: "Jun–Jul 2025",
+    summary: "I learned how cybersecurity supports day-to-day police work in Gurugram.",
   },
   {
     organization: "Inblue",
     title: "Sustainability Advisor",
     period: "Jun–Jul 2024",
+    summary: "I advised the team on how to weigh the environmental impact of everyday decisions.",
   },
 ];
 
