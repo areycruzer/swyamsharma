@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import styles from "./site-preloader.module.css";
 
@@ -163,11 +164,13 @@ function NameCard({ hidden }: { hidden?: boolean }) {
 }
 
 export function SitePreloader() {
+  const pathname = usePathname();
   const skipRef = useRef<HTMLButtonElement>(null);
   const audio = useRef<{ context: AudioContext; played: boolean } | null>(null);
   const soundCueReached = useRef(false);
   const [phase, setPhase] = useState<IntroPhase>("draw");
-  const [visible, setVisible] = useState(true);
+  // The root layout persists across navigation. Only a document opened on Home starts the intro.
+  const [visible, setVisible] = useState(pathname === "/");
   const [cutAngle, setCutAngle] = useState(27);
   const [sound, setSound] = useState<SoundState>("on");
   const awaitingGesture = sound === "awaiting-gesture";
@@ -269,6 +272,10 @@ export function SitePreloader() {
   }, [dismiss, playIntroSound, resumeAudio, stopAudio, visible]);
 
   if (!visible) return null;
+  if (pathname !== "/") {
+    setVisible(false);
+    return null;
+  }
 
   return (
     <div
