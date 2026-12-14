@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Message } from "@/components/shared/site-icons";
+import { portfolioOpenGraph } from "@/config/site";
 import { personalClientConfig } from "@/config/site-client";
 import { publicEmailContact, socialsConfig } from "@/config/socials";
 import { ContactForm } from "./contact-form";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description: "Contact Swyam Sharma (Cruzer), a software engineer in Delhi NCR working on voice agents, developer tools, and security research.",
   alternates: { canonical: "/contact" },
+  openGraph: { ...portfolioOpenGraph, url: "/contact" },
 };
 
 const profiles = socialsConfig

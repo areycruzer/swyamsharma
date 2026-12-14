@@ -1,3 +1,11 @@
+import { personalClientConfig } from "./site-client";
+
+export const portfolioShare = {
+  name: personalClientConfig.fullName,
+  role: "Software Engineer",
+  description: "Voice agents, developer tools, and security research.",
+};
+
 export const openGraphConfig = {
   colors: {
     background: "rgb(0, 0, 0)",
