@@ -8,6 +8,7 @@ const nameInk = {
   "--vt-ink": "var(--foreground)",
   "--vt-blend": "var(--verse-text-blend, multiply)",
   "--vt-leading": "inherit",
+  "--vt-wrap": "nowrap",
 } as CSSProperties;
 
 export function HeroName({ name, alias }: { name: string; alias: string }) {

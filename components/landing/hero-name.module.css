@@ -3,10 +3,29 @@
   flex: none;
   isolation: isolate;
   white-space: nowrap;
+  font-size: clamp(1.75rem, 9vw, 3.125rem);
+  line-height: 1.1;
+  word-spacing: 0.035em;
+}
+
+.nameplate::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0.21em;
+  left: -1%;
+  width: 46%;
+  height: 0.17em;
+  background: var(--ichigo-orange);
+  clip-path: polygon(0 100%, 14% 40%, 100% 0, 91% 52%, 96% 28%, 13% 92%, 20% 68%);
 }
 
 .name {
   opacity: 1;
+}
+
+.name :global(.vt-prose) {
+  letter-spacing: 0.015em;
 }
 
 .alias {
@@ -15,12 +34,10 @@
   display: flex;
   align-items: center;
   opacity: 0;
-  color: var(--ichigo-orange, #f6832e);
-  font-family: var(--font-sans), sans-serif;
-  font-size: 1.24em;
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  color: var(--foreground);
+  font-family: var(--font-bangers), var(--font-sans), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.045em;
   line-height: 1;
 }
 

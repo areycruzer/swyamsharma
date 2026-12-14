@@ -48,8 +48,8 @@ export const siteConfig: PortfolioConfig = {
       alt: `${portfolioTitle}. ${portfolioShare.description}`,
     },
     twitterCreator: "@areyswyam",
-    icon: "/favicon.svg",
-    appleIcon: "/apple-touch-icon.png",
+    icon: "/favicon.svg?v=ink-1",
+    appleIcon: "/apple-touch-icon.png?v=ink-1",
     googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
     manifest: {
       name: portfolioTitle,
@@ -61,17 +61,17 @@ export const siteConfig: PortfolioConfig = {
       theme_color: "#18181b",
       icons: [
         {
-          src: "/favicon.ico",
+          src: "/favicon.ico?v=ink-1",
           sizes: "any",
           type: "image/x-icon",
         },
         {
-          src: "/android-chrome-192x192.png",
+          src: "/android-chrome-192x192.png?v=ink-1",
           sizes: "192x192",
           type: "image/png",
         },
         {
-          src: "/android-chrome-512x512.png",
+          src: "/android-chrome-512x512.png?v=ink-1",
           sizes: "512x512",
           type: "image/png",
         },
