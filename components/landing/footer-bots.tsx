@@ -99,7 +99,6 @@ export function FooterBots() {
   const bodies = useRef<Body[]>([]);
   const els = useRef<(HTMLDivElement | null)[]>([]);
   const timers = useRef<number[]>([]);
-  const world = useRef<{ plats: Platform[]; wallL: number; wallR: number }>({ plats: [], wallL: 0, wallR: 0 });
   const dragInfo = useRef<{ i: number; pointerId: number; dx: number; dy: number; lx: number; ly: number; lt: number; moved: boolean } | null>(null);
 
   const setView = (i: number, patch: Partial<View>) =>
@@ -120,8 +119,8 @@ export function FooterBots() {
 
   useEffect(() => {
     if (!mounted) return;
-    world.current = collectPlatforms();
-    const ground = document.querySelector("[data-bot-ground]")?.getBoundingClientRect();
+    const groundEl = document.querySelector("[data-bot-ground]");
+    const ground = groundEl?.getBoundingClientRect();
     const gy = ground ? ground.top + window.scrollY : document.documentElement.scrollHeight - 40;
     const gl = ground ? ground.left + window.scrollX : 0;
     const gw = ground ? ground.width : 600;
@@ -130,14 +129,29 @@ export function FooterBots() {
       mode: "fall", dir: i % 2 ? -1 : 1, plat: null, wall: 1, timer: 60 + i * 40, clicks: [],
     }));
 
-    const refresh = window.setInterval(() => {
-      world.current = collectPlatforms();
-    }, 900);
-
+    const visible = new Set<Element>();
+    const speechTimers = timers.current;
+    let world: ReturnType<typeof collectPlatforms> | undefined;
+    let groundY = gy;
+    let refreshAt = 0;
     let raf = 0;
-    const step = () => {
+    const step = (now: number) => {
+      if (!visible.size && !dragInfo.current) {
+        raf = 0;
+        return;
+      }
       raf = requestAnimationFrame(step);
-      const { plats, wallL, wallR } = world.current;
+      if (!world || now >= refreshAt) {
+        world = collectPlatforms();
+        refreshAt = now + 900;
+        // Expanding a section can move the floor while the simulation is asleep.
+        const floorY = world.plats[world.plats.length - 1].y;
+        for (const body of bodies.current) {
+          if (body.y === groundY && body.mode !== "drag") body.y = floorY;
+        }
+        groundY = floorY;
+      }
+      const { plats, wallL, wallR } = world;
       bodies.current.forEach((b, i) => {
         const prevY = b.y;
         const prevMode = b.mode;
@@ -289,10 +303,28 @@ export function FooterBots() {
         }
       });
     };
-    raf = requestAnimationFrame(step);
+    // Bots can be thrown or climb far above their original footer.
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      if (visible.size && !raf) {
+        refreshAt = 0;
+        raf = requestAnimationFrame(step);
+      }
+    }, { rootMargin: "80px" });
+    if (groundEl) observer.observe(groundEl);
+    els.current.forEach((el, i) => {
+      if (!el) return;
+      const b = bodies.current[i];
+      el.style.transform = `translate(${b.x - SIZE / 2}px, ${b.y - SIZE}px)`;
+      observer.observe(el);
+    });
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(raf);
-      window.clearInterval(refresh);
+      speechTimers.forEach((id) => window.clearTimeout(id));
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted]);

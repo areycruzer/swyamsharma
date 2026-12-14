@@ -16,6 +16,7 @@ import { Popover as PopoverPrimitive } from "radix-ui";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  memo,
   useCallback,
   useEffect,
   useId,
@@ -182,7 +183,7 @@ interface PreviewHandlers {
   linkIcon?: ReactNode;
 }
 
-function WorkRow({
+const WorkRow = memo(function WorkRow({
   project,
   onPreviewStart,
   onPreviewEnd,
@@ -277,7 +278,7 @@ function WorkRow({
       )}
     </li>
   );
-}
+});
 
 export type ProjectExplorerProps = {
   /** The projects to display, grouped by year. */
@@ -366,7 +367,9 @@ export function ProjectExplorer({
   const springX = useSpring(0, { stiffness: 260, damping: 26, mass: 0.6 });
   const springY = useSpring(0, { stiffness: 260, damping: 26, mass: 0.6 });
 
+  const previewOpen = activeProject !== null;
   useEffect(() => {
+    if (!previewOpen) return;
     const hide = () => setActiveProject(null);
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") hide(); };
     window.addEventListener("scroll", hide, { passive: true });
@@ -375,7 +378,7 @@ export function ProjectExplorer({
       window.removeEventListener("scroll", hide);
       window.removeEventListener("keydown", onKey);
     };
-  }, []);
+  }, [previewOpen]);
 
   const handleMouseMove = useCallback(
     (event: React.MouseEvent) => {

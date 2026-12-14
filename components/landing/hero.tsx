@@ -21,12 +21,21 @@ const locationTimeFormatter = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23",
 });
 
+function LocationClock() {
+  const [time, setTime] = useState(() => locationTimeFormatter.format(new Date()));
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setTime(locationTimeFormatter.format(new Date())), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return <span className="font-sans text-xs tracking-wider tabular-nums">{time}</span>;
+}
+
 export function Hero() {
   const { vibrate } = useHaptic();
   const vibrateAudio = useRef<HTMLAudioElement>(null);
   const lastWaveTrackRef = useRef<number>(0);
-  const [isLocationTooltipOpen, setIsLocationTooltipOpen] = useState(false);
-  const [locationTime, setLocationTime] = useState<string | null>(null);
 
   const [beforeHighlight, afterHighlight] = heroConfig.description.split(
     heroConfig.descriptionHighlight,
@@ -59,19 +68,6 @@ export function Hero() {
     audio.pause();
     audio.currentTime = 0;
   };
-
-  useEffect(() => {
-    if (!isLocationTooltipOpen) return;
-
-    const updateLocationTime = () => {
-      setLocationTime(locationTimeFormatter.format(new Date()));
-    };
-
-    updateLocationTime();
-    const intervalId = window.setInterval(updateLocationTime, 1000);
-
-    return () => window.clearInterval(intervalId);
-  }, [isLocationTooltipOpen]);
 
   useEffect(() => {
     const vibrate = vibrateAudio.current;
@@ -124,7 +120,7 @@ export function Hero() {
               aria-hidden="true"
               className={`${styles.dot} no-js-visible size-2 rounded-full bg-muted ring-1 ring-inset ring-muted max-sm:hidden`}
             />
-            <Tooltip onOpenChange={setIsLocationTooltipOpen}>
+            <Tooltip>
               <TooltipTrigger
                 className="group micro-transition flex min-h-4 shrink-0 items-center whitespace-nowrap rounded-sm text-xs text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 hover:text-foreground sm:text-sm"
               >
@@ -143,9 +139,7 @@ export function Hero() {
                 </span>
               </TooltipTrigger>
               <TooltipContent>
-                <span className="font-sans text-xs tracking-wider">
-                  {locationTime ?? "--:--:--"}
-                </span>
+                <LocationClock />
               </TooltipContent>
             </Tooltip>
           </div>

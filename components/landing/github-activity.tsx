@@ -607,32 +607,38 @@ export function GitHubActivity({ calendar }: { calendar: ActivityCalendar }) {
         </div>
       )}
 
-      <div
-        className="mt-2 flex items-center justify-center gap-1.5 font-mono text-[10px] text-muted-foreground"
-        aria-label={copy.legend}
-      >
-        <span>{copy.less}</span>
-        {[0, 1, 2, 3, 4].map((level) => (
-          <span
-            key={level}
-            aria-hidden="true"
-            className="size-1.5 rounded-full"
-            style={{ backgroundColor: activityColor(level) }}
-          />
-        ))}
-        <span>{copy.more}</span>
-        {stickerByIndex.size > 0 && (
-          <span className="ml-2 flex items-center gap-1">
-            <SiteSticker
-              name={githubRepoStickers[0]}
-              size={12}
-              loading="lazy"
-              className="block shrink-0"
-            />
-            {copy.newRepository}
-          </span>
-        )}
-      </div>
+      <CalendarLegend hasRepositories={stickerByIndex.size > 0} />
     </div>
   );
 }
+
+const CalendarLegend = memo(function CalendarLegend({ hasRepositories }: { hasRepositories: boolean }) {
+  return (
+    <div
+      className="mt-2 flex items-center justify-center gap-1.5 font-mono text-xs text-muted-foreground"
+      aria-label={copy.legend}
+    >
+      <span>{copy.less}</span>
+      {[0, 1, 2, 3, 4].map((level) => (
+        <span
+          key={level}
+          aria-hidden="true"
+          className="size-1.5 rounded-full"
+          style={{ backgroundColor: activityColor(level) }}
+        />
+      ))}
+      <span>{copy.more}</span>
+      {hasRepositories && (
+        <span className="ml-2 flex items-center gap-1">
+          <SiteSticker
+            name={githubRepoStickers[0]}
+            size={12}
+            loading="lazy"
+            className="block shrink-0"
+          />
+          {copy.newRepository}
+        </span>
+      )}
+    </div>
+  );
+});

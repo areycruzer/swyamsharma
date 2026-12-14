@@ -35,7 +35,7 @@ function renderCertificationItem(item: Certification) {
             <h3 className="truncate text-sm font-medium tracking-tight text-muted-foreground transition-colors group-hover:text-foreground">
               {item.title}
             </h3>
-            <p className="truncate font-mono text-[10px] tracking-wider text-muted-foreground/60">
+            <p className="truncate font-mono text-xs tracking-wide text-muted-foreground">
               {item.domain}
               {item.date ? ` • ${item.date}` : ""}
             </p>
