@@ -103,11 +103,6 @@
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --verse-text-blend: multiply;
-  --heatmap-level-0: oklch(0.92 0 0);
-  --heatmap-level-1: oklch(0.882 0.057 254.128);
-  --heatmap-level-2: oklch(0.707 0.165 254.624);
-  --heatmap-level-3: oklch(0.488 0.243 264.376);
-  --heatmap-level-4: oklch(0.379 0.146 265.522);
   --scrollbar-thumb: oklch(0.87 0 0);
   --scrollbar-thumb-hover: oklch(0.78 0 0);
   --logo-wax-light: oklch(0.96 0.11 95);
@@ -218,11 +213,6 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
-  --heatmap-level-0: oklch(0.28 0 0);
-  --heatmap-level-1: oklch(0.379 0.08 254.128);
-  --heatmap-level-2: oklch(0.488 0.14 254.624);
-  --heatmap-level-3: oklch(0.627 0.18 264.376);
-  --heatmap-level-4: oklch(0.707 0.165 254.624);
   --scrollbar-thumb: oklch(0.34 0 0);
   --scrollbar-thumb-hover: oklch(0.45 0 0);
   --hero-wave-stop-1: 28 42 66;
@@ -1155,35 +1145,44 @@ main#main-content svg:not([data-no-ink]):not(.recharts-surface) {
 }
 
 /* GitHub heatmap as a manga training log: screentone squares building up to ink bursts. */
-.manga-heatmap .manga-cell {
+.manga-cell {
   border-radius: 2px 3px 1px 3px;
   transform: rotate(-4deg);
-  font-size: 0 !important;
   transition: transform 180ms cubic-bezier(0.34, 1.8, 0.5, 1);
 }
 
-.manga-heatmap .manga-cell[data-level="0"] {
-  background: transparent !important;
-  border: 1px dashed color-mix(in oklab, var(--foreground) 22%, transparent);
+.manga-cell[data-level="upcoming"] {
+  border: 1px solid color-mix(in oklab, var(--foreground) 52%, transparent);
+  border-radius: 50%;
+  transform: none;
 }
 
-.manga-heatmap .manga-cell[data-level="1"] {
-  background: radial-gradient(var(--foreground) 0.6px, transparent 0.8px) 0 0 / 3px 3px !important;
+.manga-cell[data-level="missing"] {
+  background: linear-gradient(-45deg, transparent 44%, var(--foreground) 44% 56%, transparent 56%);
   border: 1px solid var(--foreground);
 }
 
-.manga-heatmap .manga-cell[data-level="2"] {
-  background: repeating-linear-gradient(-45deg, var(--foreground) 0 1px, transparent 1px 3px) !important;
+.manga-cell[data-level="0"] {
+  border: 1px dashed color-mix(in oklab, var(--foreground) 52%, transparent);
+}
+
+.manga-cell[data-level="1"] {
+  background: radial-gradient(var(--foreground) 0.6px, transparent 0.8px) 0 0 / 3px 3px;
   border: 1px solid var(--foreground);
 }
 
-.manga-heatmap .manga-cell[data-level="3"] {
-  background: var(--foreground) !important;
+.manga-cell[data-level="2"] {
+  background: repeating-linear-gradient(-45deg, var(--foreground) 0 1px, transparent 1px 3px);
   border: 1px solid var(--foreground);
 }
 
-.manga-heatmap .manga-cell[data-level="4"] {
-  background: var(--ichigo-orange) !important;
+.manga-cell[data-level="3"] {
+  background: var(--foreground);
+  border: 1px solid var(--foreground);
+}
+
+.manga-cell[data-level="4"] {
+  background: color-mix(in oklab, var(--ichigo-orange) 85%, var(--foreground));
   clip-path: polygon(50% 0, 62% 32%, 100% 22%, 72% 52%, 96% 84%, 58% 70%, 50% 100%, 40% 70%, 4% 84%, 28% 52%, 0 22%, 38% 32%);
   transform: scale(1.35) rotate(-4deg);
 }

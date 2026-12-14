@@ -68,7 +68,3 @@ export function buildActivityCalendar(data: Contribution[], minWeeks = 0) {
 export type ActivityCalendar = NonNullable<
   ReturnType<typeof buildActivityCalendar>
 >;
-
-export function activityColor(count: number) {
-  return `var(--heatmap-level-${Math.min(count, 4)})`;
-}
