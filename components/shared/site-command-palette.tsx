@@ -15,6 +15,8 @@ import {
 } from "@/components/shared/site-icons";
 import { FaGithub } from "react-icons/fa6";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { scrollToHome } from "@/lib/page-scroll";
 import { useTheme } from "next-themes";
 import { useMemo, useState } from "react";
 
@@ -75,6 +77,7 @@ export function SiteCommandPalette({
   onOpenChange: (open: boolean) => void;
 }) {
   const { setTheme } = useTheme();
+  const router = useRouter();
 
   const groups = useMemo<CommandPaletteGroup[]>(() => {
     const openInNewTab = (href: string) => () => {
@@ -105,7 +108,10 @@ export function SiteCommandPalette({
             label: "Home",
             icon: <Home className="size-4" />,
             keywords: ["landing", "start", "top"],
-            onSelect: openInNewTab("/"),
+            onSelect: () => {
+              if (window.location.pathname === "/") scrollToHome();
+              else router.push("/");
+            },
           },
           {
             id: "go-projects",
@@ -178,7 +184,7 @@ export function SiteCommandPalette({
         ],
       },
     ];
-  }, []);
+  }, [router]);
 
   const pages = useMemo<CommandPalettePage[]>(
     () => [

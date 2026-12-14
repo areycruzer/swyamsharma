@@ -3,6 +3,7 @@
 import { HeaderActions } from "@/components/shared/header-actions";
 import { Logo } from "@/components/shared/logo";
 import { siteNavigationItems, isNavigationItemActive } from "@/components/shared/site-navigation";
+import { onHomeNavigate } from "@/lib/page-scroll";
 import { navigationConfig } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -23,8 +24,7 @@ export function SiteHeader() {
       >
         <Link
           href="/"
-          target="_blank"
-          rel="noopener noreferrer"
+          onNavigate={onHomeNavigate}
           prefetch={false}
           aria-label="Home"
           aria-current={pathname === "/" ? "page" : undefined}

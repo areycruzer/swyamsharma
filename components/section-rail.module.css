@@ -1,0 +1,29 @@
+/* Keep the 56 / 44 / 36 / 28px wave on the compositor. Only the old and
+   new current marks need a React update when the section changes. */
+.dash {
+  transform: scaleX(0.5);
+}
+
+.mark[aria-current] + .mark + .mark .dash,
+.mark:has(+ .mark + .mark[aria-current]) .dash {
+  transform: scaleX(calc(36 / 56));
+}
+
+.mark[aria-current] + .mark .dash,
+.mark:has(+ .mark[aria-current]) .dash {
+  transform: scaleX(calc(44 / 56));
+}
+
+.mark[aria-current] .dash {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dash {
+    transition:
+      transform var(--motion-duration-slow) var(--motion-ease-standard),
+      background-color var(--motion-duration-fast),
+      translate var(--motion-duration-fast),
+      scale var(--motion-duration-fast);
+  }
+}
