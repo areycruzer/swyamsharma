@@ -7,6 +7,7 @@ const ORANGE = "#f6832e";
 const PAPER = "#f4efe6";
 
 type IntroPhase = "draw" | "slash" | "hold" | "reveal" | "static";
+type SoundState = "on" | "off" | "awaiting-gesture";
 
 function Katana() {
   return (
@@ -168,7 +169,8 @@ export function SitePreloader() {
   const [phase, setPhase] = useState<IntroPhase>("draw");
   const [visible, setVisible] = useState(true);
   const [cutAngle, setCutAngle] = useState(27);
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [sound, setSound] = useState<SoundState>("on");
+  const awaitingGesture = sound === "awaiting-gesture";
 
   const stopAudio = useCallback(() => {
     const current = audio.current;
@@ -192,11 +194,17 @@ export function SitePreloader() {
     try {
       const context = audio.current?.context ?? new AudioContextClass();
       audio.current ??= { context, played: false };
+      // An autoplay-blocked resume can stay pending until the visitor taps.
+      queueMicrotask(() => {
+        if (audio.current?.context === context && context.state !== "running") {
+          setSound("awaiting-gesture");
+        }
+      });
       void context
         .resume()
         .then(() => {
           if (audio.current?.context !== context || context.state !== "running") return;
-          setSoundEnabled(true);
+          setSound("on");
           playIntroSound();
         })
         .catch(() => {
@@ -208,9 +216,9 @@ export function SitePreloader() {
   }, [playIntroSound]);
 
   const toggleSound = () => {
-    if (soundEnabled) {
+    if (sound === "on") {
       stopAudio();
-      setSoundEnabled(false);
+      setSound("off");
     } else {
       resumeAudio();
     }
@@ -271,6 +279,11 @@ export function SitePreloader() {
       aria-label="Swyam Sharma portfolio introduction"
       className={styles.preloader}
       style={{ "--cut-angle": `${cutAngle}deg` } as CSSProperties}
+      onClick={(event) => {
+        if (awaitingGesture && event.target instanceof Element && !event.target.closest("button")) {
+          resumeAudio();
+        }
+      }}
     >
       {[0, 1].map((index) => (
         <div
@@ -296,12 +309,12 @@ export function SitePreloader() {
       <div className={styles.controls}>
         <button
           type="button"
-          aria-label="Intro sound"
-          aria-pressed={soundEnabled}
+          aria-label={awaitingGesture ? undefined : "Intro sound"}
+          aria-pressed={awaitingGesture ? undefined : sound === "on"}
           onClick={toggleSound}
           className={styles.controlButton}
         >
-          Sound <span aria-hidden="true">{soundEnabled ? "on" : "off"}</span>
+          {awaitingGesture ? "Play sound" : `Sound ${sound}`}
         </button>
         <button ref={skipRef} type="button" onClick={dismiss} className={styles.controlButton}>
           Skip intro
