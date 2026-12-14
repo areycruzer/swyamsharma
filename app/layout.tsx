@@ -54,21 +54,6 @@ const bangers = Bangers({
   display: "swap",
 });
 
-const introBootstrapScript = `(() => {
-  const root = document.documentElement;
-  const storageKey = "swyam-intro-seen";
-  try {
-    if (sessionStorage.getItem(storageKey)) {
-      root.dataset.intro = "skip";
-      return;
-    }
-    sessionStorage.setItem(storageKey, "1");
-    root.dataset.intro = matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "playing";
-  } catch {
-    root.dataset.intro = "skip";
-  }
-})();`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.meta.url),
   title: {
@@ -176,7 +161,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: introBootstrapScript }} />
         <link rel="me" href={portfolioProfileUrl} />
         <link
           rel="preload"

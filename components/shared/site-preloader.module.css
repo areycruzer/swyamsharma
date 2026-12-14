@@ -9,10 +9,6 @@
   touch-action: none;
 }
 
-:global(html[data-intro="skip"]) .preloader {
-  display: none !important;
-}
-
 .half {
   position: absolute;
   inset: 0;
@@ -329,10 +325,6 @@
   visibility: hidden;
 }
 
-.preloader[data-phase="static"] .soundButton {
-  display: none;
-}
-
 .controlButton:hover,
 .controlButton:focus-visible {
   transform: translateY(-2px);
@@ -358,7 +350,6 @@
     transition: none !important;
   }
 
-  .soundButton,
   .halfLower,
   .cutLine {
     display: none;

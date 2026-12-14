@@ -6,7 +6,7 @@ import styles from "./site-preloader.module.css";
 const ORANGE = "#f6832e";
 const PAPER = "#f4efe6";
 
-type IntroPhase = "draw" | "slash" | "hold" | "reveal" | "static" | "done";
+type IntroPhase = "draw" | "slash" | "hold" | "reveal" | "static";
 
 function Katana() {
   return (
@@ -164,9 +164,9 @@ function NameCard({ hidden }: { hidden?: boolean }) {
 export function SitePreloader() {
   const skipRef = useRef<HTMLButtonElement>(null);
   const audio = useRef<{ context: AudioContext; played: boolean } | null>(null);
-  const slashStarted = useRef(false);
+  const soundCueReached = useRef(false);
   const [phase, setPhase] = useState<IntroPhase>("draw");
-  const [mounted, setMounted] = useState(true);
+  const [visible, setVisible] = useState(true);
   const [cutAngle, setCutAngle] = useState(27);
   const [soundEnabled, setSoundEnabled] = useState(false);
 
@@ -176,62 +176,57 @@ export function SitePreloader() {
     if (current) void current.context.close().catch(() => {});
   }, []);
 
-  const playEnabledSlash = useCallback(() => {
+  const playIntroSound = useCallback(() => {
     const current = audio.current;
-    if (!slashStarted.current || !current || current.played || current.context.state !== "running") return;
+    if (!soundCueReached.current || !current || current.played || current.context.state !== "running") return;
 
     current.played = true;
     playSlash(current.context);
   }, []);
 
-  const toggleSound = () => {
-    if (audio.current) {
-      stopAudio();
-      setSoundEnabled(false);
-      return;
-    }
-
+  const resumeAudio = useCallback(() => {
     const AudioContextClass =
       window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioContextClass) return;
 
     try {
-      const context = new AudioContextClass();
-      audio.current = { context, played: false };
-      setSoundEnabled(true);
+      const context = audio.current?.context ?? new AudioContextClass();
+      audio.current ??= { context, played: false };
       void context
         .resume()
         .then(() => {
-          if (audio.current?.context === context) playEnabledSlash();
+          if (audio.current?.context !== context || context.state !== "running") return;
+          setSoundEnabled(true);
+          playIntroSound();
         })
         .catch(() => {
-          if (audio.current?.context !== context) return;
-          stopAudio();
-          setSoundEnabled(false);
+          // The sound button can retry within a user gesture.
         });
     } catch {
+      // Keep the intro visible when the browser cannot initialize audio.
+    }
+  }, [playIntroSound]);
+
+  const toggleSound = () => {
+    if (soundEnabled) {
       stopAudio();
       setSoundEnabled(false);
+    } else {
+      resumeAudio();
     }
   };
 
   const dismiss = useCallback(() => {
     stopAudio();
-    document.documentElement.dataset.intro = "skip";
-    setPhase("done");
-    setMounted(false);
+    setVisible(false);
   }, [stopAudio]);
 
   useEffect(() => {
-    const state = document.documentElement.dataset.intro;
-    if (state === "skip") {
-      const t = window.setTimeout(() => setMounted(false), 0);
-      return () => window.clearTimeout(t);
-    }
+    if (!visible) return;
 
-    const reduced =
-      state === "reduced" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    resumeAudio();
     skipRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") dismiss();
@@ -242,14 +237,16 @@ export function SitePreloader() {
       (Math.atan2(window.innerHeight * 0.58, window.innerWidth * 1.1) * 180) / Math.PI;
     const tAngle = window.setTimeout(() => setCutAngle(angle), 0);
 
+    const showSoundCue = (nextPhase: "slash" | "static") => {
+      soundCueReached.current = true;
+      setPhase(nextPhase);
+      playIntroSound();
+    };
+
     const timers = reduced
-      ? [window.setTimeout(() => setPhase("static"), 0), window.setTimeout(dismiss, 1400)]
+      ? [window.setTimeout(() => showSoundCue("static"), 0), window.setTimeout(dismiss, 1400)]
       : [
-          window.setTimeout(() => {
-            slashStarted.current = true;
-            setPhase("slash");
-            playEnabledSlash();
-          }, 1150),
+          window.setTimeout(() => showSoundCue("slash"), 1150),
           window.setTimeout(() => setPhase("hold"), 1550),
           window.setTimeout(() => setPhase("reveal"), 2050),
           window.setTimeout(dismiss, 2700),
@@ -261,9 +258,9 @@ export function SitePreloader() {
       timers.forEach((t) => window.clearTimeout(t));
       stopAudio();
     };
-  }, [dismiss, playEnabledSlash, stopAudio]);
+  }, [dismiss, playIntroSound, resumeAudio, stopAudio, visible]);
 
-  if (!mounted || phase === "done") return null;
+  if (!visible) return null;
 
   return (
     <div
@@ -302,7 +299,7 @@ export function SitePreloader() {
           aria-label="Intro sound"
           aria-pressed={soundEnabled}
           onClick={toggleSound}
-          className={`${styles.controlButton} ${styles.soundButton}`}
+          className={styles.controlButton}
         >
           Sound <span aria-hidden="true">{soundEnabled ? "on" : "off"}</span>
         </button>
