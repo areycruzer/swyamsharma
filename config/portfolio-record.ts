@@ -34,8 +34,8 @@ export const work: (Role & { summary: string })[] = [
   },
   {
     organization: "Digital Dreams Innovation Trust",
-    title: "Full-Stack Developer Intern",
-    period: "Jul–Sep 2025",
+    title: "Web Developer Intern",
+    period: "Jul–Aug 2025",
     summary:
       "I shipped five React and TypeScript front ends and three Node.js and Express API modules backed by MongoDB. Refactoring data fetching and lazy-loading the front end brought Lighthouse Performance scores above 95.",
   },

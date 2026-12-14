@@ -16,43 +16,33 @@ export function SwirlBackground() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0;
-    let h = 0;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const isDark = () => document.documentElement.classList.contains("dark");
+    let dark = isDark();
     let image: ImageData;
+    let radii: Float64Array;
+    let angles: Float64Array;
     let raf = 0;
     let last = 0;
 
-    const resize = () => {
-      w = Math.ceil(window.innerWidth / PIXEL);
-      h = Math.ceil(window.innerHeight / PIXEL);
-      canvas.width = w;
-      canvas.height = h;
-      image = ctx.createImageData(w, h);
-    };
-
     const draw = (t: number) => {
-      const dark = document.documentElement.classList.contains("dark");
+      dark = isDark();
       const bg = dark ? [6, 14, 6] : [250, 246, 238];
       const fg = dark ? [150, 80, 10] : [246, 131, 46];
       const time = t / 1000;
-      const cx = w / 2;
-      const cy = h / 2;
-      const maxR = Math.hypot(cx, cy);
-      const data = image.data;
+      const { width: w, height: h, data } = image;
 
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
-          const dx = x - cx;
-          const dy = y - cy;
-          const r = Math.hypot(dx, dy) / maxR;
-          const a = Math.atan2(dy, dx);
+          const pixel = y * w + x;
+          const r = radii[pixel];
+          const a = angles[pixel];
           const twist = a + Math.sin(r * 3 - time * 0.6) * 0.6 + time * 0.08;
           let v = 0.5 + 0.5 * Math.sin(twist * RAYS);
           v *= Math.min(1, r * 4) * (1 - r * 0.45);
           const on = v > BAYER[(y & 3) * 4 + (x & 3)];
           const c = on ? fg : bg;
-          const i = (y * w + x) * 4;
+          const i = pixel * 4;
           data[i] = c[0];
           data[i + 1] = c[1];
           data[i + 2] = c[2];
@@ -69,13 +59,53 @@ export function SwirlBackground() {
       draw(t);
     };
 
+    // Animated frames already read the theme. Only watch for changes while still.
+    const themeObserver = new MutationObserver(() => {
+      if (isDark() !== dark) draw(0);
+    });
+    const syncMotion = () => {
+      cancelAnimationFrame(raf);
+      themeObserver.disconnect();
+      if (reduced.matches) {
+        draw(0);
+        themeObserver.observe(document.documentElement, { attributeFilter: ["class"] });
+      } else {
+        last = -Infinity;
+        raf = requestAnimationFrame(loop);
+      }
+    };
+
+    const resize = () => {
+      const w = Math.ceil(window.innerWidth / PIXEL);
+      const h = Math.ceil(window.innerHeight / PIXEL);
+      if (image?.width === w && image.height === h) return;
+      canvas.width = w;
+      canvas.height = h;
+      image = ctx.createImageData(w, h);
+
+      // Polar coordinates depend only on the size of the low-resolution grid.
+      const maxR = Math.hypot(w / 2, h / 2);
+      radii = new Float64Array(w * h);
+      angles = new Float64Array(w * h);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const dx = x - w / 2;
+          const dy = y - h / 2;
+          radii[y * w + x] = Math.hypot(dx, dy) / maxR;
+          angles[y * w + x] = Math.atan2(dy, dx);
+        }
+      }
+      syncMotion();
+    };
+
     resize();
     window.addEventListener("resize", resize);
-    if (reduced) draw(0);
-    else raf = requestAnimationFrame(loop);
+    reduced.addEventListener("change", syncMotion);
 
     return () => {
       cancelAnimationFrame(raf);
+      themeObserver.disconnect();
+      reduced.removeEventListener("change", syncMotion);
       window.removeEventListener("resize", resize);
     };
   }, []);

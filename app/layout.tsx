@@ -5,6 +5,7 @@ import { MotionProvider } from "@/components/shared/motion-provider";
 import { PostHogProvider } from "@/components/shared/posthog-provider";
 import { SiteHeader } from "@/components/shared/site-header";
 import { SitePreloader } from "@/components/shared/site-preloader";
+import { SmoothScroll } from "@/components/shared/smooth-scroll";
 import { SwirlBackground } from "@/components/shared/swirl-background";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -15,6 +16,7 @@ import { socialsConfig } from "@/config/socials";
 import { cn } from "@/lib/utils";
 import { Metadata, Viewport } from "next";
 import { Bangers, DM_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -185,6 +187,7 @@ export default function RootLayout({
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </svg>
+        <SmoothScroll />
         <SitePreloader />
         <SwirlBackground />
         <ThemeProvider>

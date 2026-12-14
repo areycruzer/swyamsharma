@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { m } from "motion/react";
+import { onHomeNavigate } from "@/lib/page-scroll";
 import { Plus } from "@/components/shared/site-icons";
 import { getNavigationIcon } from "@/components/showcase/component-icons";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -58,8 +59,9 @@ export function SiteNavigationMenu() {
                 key={item.id}
                 {...revealOnMount({ y: -6, delay: revealDelay(index, 0.04, 0.16) })}
                 href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(item.id === "home"
+                  ? { onNavigate: onHomeNavigate }
+                  : { target: "_blank", rel: "noopener noreferrer" })}
                 prefetch={false}
                 aria-current={isActive ? "page" : undefined}
                 onClick={() => setOpen(false)}

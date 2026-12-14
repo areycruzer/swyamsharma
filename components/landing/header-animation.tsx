@@ -6,7 +6,8 @@ export function HeaderAnimation() {
         src="/header-animation/index.html"
         title="Header animation"
         loading="eager"
-        className="block h-[190px] w-full border-0 bg-transparent sm:h-[220px]"
+        tabIndex={-1}
+        className="pointer-events-none block h-[190px] w-full border-0 bg-transparent sm:h-[220px]"
         style={{ colorScheme: "light" }}
       />
     </div>

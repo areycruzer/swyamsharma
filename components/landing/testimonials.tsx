@@ -11,7 +11,6 @@ import { ArrowUpRightCircle } from "@/components/shared/site-icons";
 import {
   useEffect,
   useRef,
-  useState,
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
@@ -96,7 +95,7 @@ function TestimonialSlide({ testimonial }: { testimonial: Testimonial }) {
             <span className="truncate text-sm font-medium tracking-tight">
               {testimonial.name}
             </span>
-            <span className="truncate font-mono text-[10px] tracking-wider text-muted-foreground/60">
+            <span className="truncate font-mono text-xs text-muted-foreground">
               {testimonial.role}
             </span>
           </div>
@@ -110,12 +109,10 @@ function TestimonialsTrack({
   items,
   reverse = false,
   borderTop = true,
-  paused = false,
 }: {
   items: Testimonial[];
   reverse?: boolean;
   borderTop?: boolean;
-  paused?: boolean;
 }) {
   return (
     <div
@@ -127,7 +124,6 @@ function TestimonialsTrack({
       <div
         className="testimonial-marquee"
         data-reverse={reverse ? "true" : undefined}
-        data-paused={paused ? "true" : undefined}
         style={
           {
             "--marquee-duration": `${marqueeDuration(items.length, SLIDE_WIDTH)}s`,
@@ -154,17 +150,14 @@ function TestimonialsTrack({
 
 export function Testimonials() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const node = sectionRef.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
-      setInView(true);
-      return;
-    }
+    if (!node || typeof IntersectionObserver === "undefined") return;
 
+    // Pause the CSS animation without re-rendering either copy of every card.
     const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
+      ([entry]) => node.toggleAttribute("data-marquee-paused", !entry.isIntersecting),
       { rootMargin: "120px 0px" },
     );
     observer.observe(node);
@@ -178,13 +171,12 @@ export function Testimonials() {
         <HackathonCounter wins={hackathonWins} />
       </div>
       <div className="relative mb-[15px] flex flex-col">
-        <TestimonialsTrack items={marqueeTop} paused={!inView} />
+        <TestimonialsTrack items={marqueeTop} />
         {marqueeBottom.length > 0 && (
           <TestimonialsTrack
             items={marqueeBottom}
             reverse
             borderTop={false}
-            paused={!inView}
           />
         )}
         {/* pointer-events-none: these sit at z-10 above the slider and would

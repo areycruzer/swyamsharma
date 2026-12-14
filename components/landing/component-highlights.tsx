@@ -33,7 +33,7 @@ export function ComponentHighlights() {
                       {component.title}
                     </h3>
                     {component.id === "#7002" && (
-                      <span className="shrink-0 rounded-full bg-primary px-1.5 py-0.5 font-mono text-[9px] leading-3 font-medium text-primary-foreground">
+                      <span className="shrink-0 rounded-full bg-primary px-1.5 py-0.5 font-mono text-xs leading-3 font-medium text-primary-foreground dark:text-background">
                         Merged
                       </span>
                     )}

@@ -8,6 +8,7 @@
 import {
   type CSSProperties,
   Fragment,
+  memo,
   type Ref,
   useEffect,
   useImperativeHandle,
@@ -1065,7 +1066,7 @@ function ShardPiece({ text, shard }: { text: string; shard: Shard }) {
 }
 
 /** One word as the press has it: waiting, glitching or printed. */
-function PressWord({
+const PressWord = memo(function PressWord({
   text,
   state,
 }: {
@@ -1144,7 +1145,7 @@ function PressWord({
       </span>
     </span>
   )
-}
+})
 
 /** The words with their spacing, each in its press state. */
 function Words({
@@ -1431,7 +1432,7 @@ function VerseTextBody({
 }
 
 /** <VerseText /> with its stylesheet, which React 19 hoists into <head> once per page. */
-export function VerseText(props: VerseTextProps) {
+export const VerseText = memo(function VerseText(props: VerseTextProps) {
   return (
     <>
       <style href="verse-text" precedence="default">
@@ -1440,7 +1441,7 @@ export function VerseText(props: VerseTextProps) {
       <VerseTextBody {...props} />
     </>
   )
-}
+})
 
 const CSS = `
 /*

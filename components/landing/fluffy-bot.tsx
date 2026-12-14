@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 export type FluffyMood = "happy" | "focused" | "sleepy" | "excited";
 
 const PUFFS = Array.from({ length: 14 }, (_, i) => {
@@ -5,7 +7,7 @@ const PUFFS = Array.from({ length: 14 }, (_, i) => {
   return { x: 32 + Math.cos(a) * 21, y: 34 + Math.sin(a) * 19 };
 });
 
-export function FluffyBot({
+export const FluffyBot = memo(function FluffyBot({
   tint,
   mood,
   size = 56,
@@ -53,4 +55,4 @@ export function FluffyBot({
       <ellipse cx="40" cy="55" rx="5" ry="3" fill={tint} stroke="#1a1a1a" strokeWidth="2" />
     </svg>
   );
-}
+});
