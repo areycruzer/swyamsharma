@@ -12,7 +12,7 @@ import { revealOnMount } from "@/lib/motion";
 import dynamic from "next/dynamic";
 import { bannerClientConfig } from "@/config/site-client";
 import { trackEvent } from "@/lib/analytics";
-import { Moon, Search, Sun } from "@/components/shared/site-icons";
+import { MangaGlyph } from "@/components/shared/manga-glyph";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { navigationConfig } from "@/config/navigation";
@@ -103,7 +103,7 @@ export function HeaderActions({ showAnimationSound }: { showAnimationSound: bool
               }}
               className={`${styles.utility} cursor-pointer`}
             >
-              <span className={styles.utilityFace}><Search className="size-[14.4px]" /></span>
+              <span className={styles.utilityFace}><MangaGlyph kind="search" size={22} /></span>
             </button>
           </TooltipTrigger>
           <TooltipContent>
@@ -119,8 +119,8 @@ export function HeaderActions({ showAnimationSound }: { showAnimationSound: bool
               onClick={() => toggleTheme("button")}
             >
               <span className={styles.utilityFace}>
-                <Sun className="size-[14.4px] rotate-0 scale-100 transition-transform duration-300 dark:-rotate-90 dark:scale-0 motion-reduce:transition-none" />
-                <Moon className="absolute size-[14.4px] rotate-90 scale-0 transition-transform duration-300 dark:rotate-0 dark:scale-100 motion-reduce:transition-none" />
+                <span className={styles.sun}><MangaGlyph kind="sun" size={22} /></span>
+                <span className={styles.moon}><MangaGlyph kind="moon" size={22} /></span>
               </span>
             </button>
           </TooltipTrigger>

@@ -3,16 +3,11 @@
 import {
   Contrast,
   FolderOpen,
-  HeartHandshake,
-  Home,
-  Layers,
   Link,
-  MessageSquareQuote,
   Monitor,
   ShieldCheck,
-  Moon,
-  Sun,
 } from "@/components/shared/site-icons";
+import { MangaGlyph } from "@/components/shared/manga-glyph";
 import { FaGithub } from "react-icons/fa6";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -106,7 +101,7 @@ export function SiteCommandPalette({
           {
             id: "go-home",
             label: "Home",
-            icon: <Home className="size-4" />,
+            icon: <MangaGlyph kind="home" size={20} />,
             keywords: ["landing", "start", "top"],
             onSelect: () => {
               if (window.location.pathname === "/") scrollToHome();
@@ -116,14 +111,14 @@ export function SiteCommandPalette({
           {
             id: "go-projects",
             label: "All projects",
-            icon: <Layers className="size-4" />,
+            icon: <MangaGlyph kind="open-folder" size={20} />,
             keywords: ["projects", "work", "code"],
             onSelect: openInNewTab("/projects"),
           },
           {
             id: "go-resume",
             label: "Résumé",
-            icon: <MessageSquareQuote className="size-4" />,
+            icon: <MangaGlyph kind="document" size={20} />,
             keywords: ["resume", "experience", "cv", "download"],
             onSelect: openInNewTab("/resume"),
           },
@@ -144,7 +139,7 @@ export function SiteCommandPalette({
           {
             id: "go-contact",
             label: "Contact",
-            icon: <HeartHandshake className="size-4" />,
+            icon: <MangaGlyph kind="plane" size={20} />,
             keywords: ["email", "contact", "socials", "message", "write"],
             onSelect: openInNewTab("/contact"),
           },
@@ -196,13 +191,13 @@ export function SiteCommandPalette({
           {
             id: "theme-light",
             label: "Light",
-            icon: <Sun className="size-4" />,
+            icon: <MangaGlyph kind="sun" size={20} />,
             onSelect: () => setTheme("light"),
           },
           {
             id: "theme-dark",
             label: "Dark",
-            icon: <Moon className="size-4" />,
+            icon: <MangaGlyph kind="moon" size={20} />,
             onSelect: () => setTheme("dark"),
           },
           {

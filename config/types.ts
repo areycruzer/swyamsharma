@@ -476,7 +476,7 @@ export interface SiteNavigationItem {
   id: string;
   label: string;
   href: string;
-  icon: "home" | "stack" | "testimonial" | "sparkles";
+  icon: "home" | "open-folder" | "document" | "plane";
   order: number;
 }
 
