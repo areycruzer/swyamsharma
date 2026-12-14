@@ -9,7 +9,8 @@ import { SwirlBackground } from "@/components/shared/swirl-background";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { heroConfig } from "@/config/hero";
-import { siteConfig } from "@/config/site";
+import { portfolioShare } from "@/config/opengraph";
+import { portfolioOpenGraph, siteConfig } from "@/config/site";
 import { socialsConfig } from "@/config/socials";
 import { cn } from "@/lib/utils";
 import { Metadata, Viewport } from "next";
@@ -84,20 +85,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteConfig.meta.url,
   },
-  openGraph: {
-    type: "website",
-    locale: siteConfig.meta.locale,
-    url: siteConfig.meta.url,
-    title: siteConfig.meta.title,
-    description: siteConfig.meta.description,
-    siteName: siteConfig.meta.shortTitle,
-    images: [siteConfig.meta.ogImage],
-  },
+  openGraph: portfolioOpenGraph,
   twitter: {
     card: "summary_large_image",
     title: siteConfig.meta.title,
-    description: siteConfig.meta.description,
-    images: [siteConfig.meta.ogImage.url],
+    description: portfolioShare.description,
+    images: [siteConfig.meta.ogImage],
     creator: siteConfig.meta.twitterCreator,
   },
   icons: {

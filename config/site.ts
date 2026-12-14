@@ -6,6 +6,7 @@ import {
   trazoColophonConfig as trazoColophon,
 } from "@/config/site-client";
 import { socialsConfig } from "@/config/socials";
+import { portfolioShare } from "@/config/opengraph";
 import type {
   AboutItem,
   FooterConfig,
@@ -24,7 +25,7 @@ export const footerConfig: FooterConfig = footerClientConfig;
 
 export const trazoColophonConfig: TrazoColophonConfig = trazoColophon;
 
-const portfolioTitle = "Swyam Sharma, Software Engineer";
+const portfolioTitle = `${portfolioShare.name}, ${portfolioShare.role}`;
 
 export const siteConfig: PortfolioConfig = {
   meta: {
@@ -41,10 +42,10 @@ export const siteConfig: PortfolioConfig = {
     category: "technology",
     locale: "en_US",
     ogImage: {
-      url: "/opengraph-image?v=3",
+      url: "/opengraph-image?v=katana-1",
       width: 1200,
       height: 630,
-      alt: "Swyam Sharma, software engineer",
+      alt: `${portfolioTitle}. ${portfolioShare.description}`,
     },
     twitterCreator: "@areyswyam",
     icon: "/favicon.svg",
@@ -163,4 +164,14 @@ export const siteConfig: PortfolioConfig = {
       { id: "cisco-cyber", title: "Introduction to Cybersecurity", url: "https://www.netacad.com/courses/introduction-to-cybersecurity", domain: "Cisco Networking Academy", icon: BookmarkCheckIcon },
     ],
   },
+};
+
+export const portfolioOpenGraph = {
+  type: "website" as const,
+  locale: siteConfig.meta.locale,
+  url: siteConfig.meta.url,
+  title: siteConfig.meta.title,
+  description: portfolioShare.description,
+  siteName: siteConfig.meta.shortTitle,
+  images: [siteConfig.meta.ogImage],
 };
