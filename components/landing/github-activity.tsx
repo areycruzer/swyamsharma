@@ -19,10 +19,7 @@ import {
   githubRepoStickers,
   githubSectionConfig as copy,
 } from "@/config/github";
-import {
-  activityColor,
-  type ActivityCalendar,
-} from "@/lib/github/github-activity";
+import type { ActivityCalendar } from "@/lib/github/github-activity";
 import { cn } from "@/lib/utils";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
@@ -62,11 +59,16 @@ function colDelay(column: number) {
   return `${column * 9}ms`;
 }
 
-function countTextClass(count: number) {
-  const tone = count <= 2 ? "text-foreground" : "text-background";
-  if (count >= 100) return cn(tone, "text-[5px] tracking-[-0.08em]");
-  if (count >= 10) return cn(tone, "text-[6px] tracking-[-0.06em]");
-  return cn(tone, "text-[7.5px]");
+function ActivityMark({ count }: { count: number | null | "upcoming" }) {
+  return (
+    <span
+      aria-hidden="true"
+      data-level={
+        typeof count === "number" ? Math.min(count, 4) : count ?? "missing"
+      }
+      className="manga-cell pointer-events-none inline-block size-3 shrink-0 group-hover:ring-1 group-hover:ring-foreground/60"
+    />
+  );
 }
 
 function buildDayLabel(day: ActivityCalendar["days"][number]) {
@@ -147,12 +149,7 @@ const CalendarGrid = memo(function CalendarGrid({
                 role="gridcell"
                 className="relative flex size-[13px] shrink-0 items-center justify-center"
               >
-                {day.upcoming && (
-                  <span
-                    aria-hidden="true"
-                    className="size-3 rounded-full ring-1 ring-inset ring-border"
-                  />
-                )}
+                {day.upcoming && <ActivityMark count="upcoming" />}
                 {day.inRange && (
                   <button
                     type="button"
@@ -176,25 +173,7 @@ const CalendarGrid = memo(function CalendarGrid({
                         />
                       </span>
                     ) : (
-                      <span
-                        aria-hidden="true"
-                        data-level={day.count === null ? undefined : Math.min(day.count, 4)}
-                        className={cn(
-                          "manga-cell pointer-events-none inline-flex size-3 select-none items-center justify-center font-mono font-semibold leading-none tabular-nums group-hover:ring-1 group-hover:ring-foreground/60",
-                          day.count === null && "ring-1 ring-inset ring-border",
-                          day.count !== null &&
-                            day.count > 0 &&
-                            countTextClass(day.count),
-                        )}
-                        style={{
-                          backgroundColor:
-                            day.count === null
-                              ? undefined
-                              : activityColor(day.count),
-                        }}
-                      >
-                        {day.count !== null && day.count > 0 ? day.count : null}
-                      </span>
+                      <ActivityMark count={day.count} />
                     )}
                   </button>
                 )}
@@ -607,37 +586,67 @@ export function GitHubActivity({ calendar }: { calendar: ActivityCalendar }) {
         </div>
       )}
 
-      <CalendarLegend hasRepositories={stickerByIndex.size > 0} />
+      <CalendarLegend
+        days={calendar.days}
+        repositoryDays={stickerByIndex.size}
+      />
     </div>
   );
 }
 
-const CalendarLegend = memo(function CalendarLegend({ hasRepositories }: { hasRepositories: boolean }) {
+const CalendarLegend = memo(function CalendarLegend({
+  days,
+  repositoryDays,
+}: {
+  days: ActivityCalendar["days"];
+  repositoryDays: number;
+}) {
+  const hasUpcoming = days.some((day) => day.upcoming);
+  const hasMissing = days.some((day) => day.inRange && day.count === null);
+
   return (
     <div
-      className="mt-2 flex items-center justify-center gap-1.5 font-mono text-xs text-muted-foreground"
+      role="group"
       aria-label={copy.legend}
+      className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-foreground"
     >
-      <span>{copy.less}</span>
-      {[0, 1, 2, 3, 4].map((level) => (
-        <span
-          key={level}
-          aria-hidden="true"
-          className="size-1.5 rounded-full"
-          style={{ backgroundColor: activityColor(level) }}
-        />
-      ))}
-      <span>{copy.more}</span>
-      {hasRepositories && (
-        <span className="ml-2 flex items-center gap-1">
-          <SiteSticker
-            name={githubRepoStickers[0]}
-            size={12}
-            loading="lazy"
-            className="block shrink-0"
-          />
-          {copy.newRepository}
-        </span>
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <span aria-hidden="true">{copy.legend}</span>
+        <div className="flex items-center gap-2 font-mono tabular-nums sm:gap-3">
+          {copy.levels.map((description, level) => (
+            <span key={level} className="flex items-center gap-1">
+              <ActivityMark count={level} />
+              <span className="sr-only">{description}, </span>
+              {level === 4 ? "4+" : level}
+            </span>
+          ))}
+        </div>
+      </div>
+      {(hasUpcoming || hasMissing || repositoryDays > 0) && (
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+          {hasUpcoming && (
+            <span className="flex items-center gap-1.5">
+              <ActivityMark count="upcoming" />
+              {copy.upcoming}
+            </span>
+          )}
+          {hasMissing && (
+            <span className="flex items-center gap-1.5">
+              <ActivityMark count={null} />
+              {copy.missing}
+            </span>
+          )}
+          {repositoryDays > 0 && (
+            <span className="flex items-center gap-1">
+              {githubRepoStickers
+                .slice(0, repositoryDays)
+                .map((name) => (
+                  <SiteSticker key={name} name={name} size={16} />
+                ))}
+              {copy.newRepository}
+            </span>
+          )}
+        </div>
       )}
     </div>
   );

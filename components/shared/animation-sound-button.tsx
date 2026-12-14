@@ -1,7 +1,7 @@
 "use client";
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { VolumeOff, VolumeOn } from "@/components/shared/site-icons";
+import { MangaGlyph } from "@/components/shared/manga-glyph";
 import { useSyncExternalStore } from "react";
 import styles from "./site-header.module.css";
 
@@ -36,7 +36,6 @@ function subscribe(onChange: () => void) {
 
 export function AnimationSoundButton() {
   const enabled = useSyncExternalStore(subscribe, () => getAudio()?.enabled ?? null, () => null);
-  const Icon = enabled ? VolumeOn : VolumeOff;
 
   return (
     <Tooltip>
@@ -51,7 +50,7 @@ export function AnimationSoundButton() {
           onClick={() => getAudio()?.toggle()}
         >
           <span className={styles.utilityFace}>
-            <Icon className="size-[14.4px]" />
+            <MangaGlyph kind={enabled ? "sound-on" : "sound-off"} size={22} />
           </span>
         </button>
       </TooltipTrigger>

@@ -1,4 +1,3 @@
-import { BottomNav } from "@/components/landing/bottom-nav";
 import { BackToTop } from "@/components/shared/back-to-top";
 import { FrameGutters } from "@/components/shared/frame-gutters";
 import { MotionProvider } from "@/components/shared/motion-provider";
@@ -203,7 +202,6 @@ export default function RootLayout({
                     {children}
                   </div>
                   <div data-site-chrome="" className="contents">
-                    <BottomNav />
                     <BackToTop />
                   </div>
                 </div>

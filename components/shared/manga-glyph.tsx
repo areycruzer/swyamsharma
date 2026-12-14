@@ -14,6 +14,13 @@ export type MangaGlyphKind =
   | "sword"
   | "star"
   | "bolt"
+  | "open-folder"
+  | "document"
+  | "sound-on"
+  | "sound-off"
+  | "search"
+  | "moon"
+  | "sun"
   | "folder"
   | "terminal"
   | "music"
@@ -33,6 +40,13 @@ const ink = {
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
 };
+
+const speaker = (
+  <>
+    <path d="M5 18h8L25 8v32L13 30H5Z" fill={PAPER} {...ink} />
+    <path d="M13 18 25 8v32L13 30Z" fill={ORANGE} {...ink} />
+  </>
+);
 
 const GLYPHS: Record<MangaGlyphKind, ReactNode> = {
   plane: (
@@ -94,6 +108,52 @@ const GLYPHS: Record<MangaGlyphKind, ReactNode> = {
     <>
       <path d="M27 4 10 27h12l-3 17 18-25H25Z" fill={ORANGE} {...ink} />
       <path d="M6 10l4 2M40 36l4 2" {...ink} strokeWidth={2} />
+    </>
+  ),
+  "open-folder": (
+    <>
+      <path d="M5 38V10h13l5 5h16v23Z" fill={ORANGE} {...ink} />
+      <path d="M5 38l5-17 34-1-6 18Z" fill={PAPER} {...ink} />
+      <path d="M15 28h11" {...ink} strokeWidth={3.5} />
+    </>
+  ),
+  document: (
+    <g transform="rotate(6 24 24)">
+      <path d="M10 5h19l9 9v29H10Z" fill={PAPER} {...ink} />
+      <path d="M29 5v10h9" {...ink} />
+      <path d="M16 23h16M16 30h10" {...ink} />
+      <path d="M15 5h8v11l-4-3-4 3Z" fill={ORANGE} {...ink} strokeWidth={2} />
+    </g>
+  ),
+  "sound-on": (
+    <>
+      {speaker}
+      <path d="M32 17q6 7 0 14M38 11q11 13 0 26" {...ink} />
+    </>
+  ),
+  "sound-off": (
+    <>
+      {speaker}
+      <path d="m33 19 10 10m0-10L33 29" {...ink} strokeWidth={3.5} />
+    </>
+  ),
+  search: (
+    <>
+      <path d="m29 33 10 10 5-5-10-10Z" fill={ORANGE} {...ink} />
+      <circle cx="20" cy="20" r="14.5" fill={PAPER} {...ink} />
+      <path d="M12 19q1-6 7-7" {...ink} />
+    </>
+  ),
+  moon: (
+    <>
+      <path d="M24 6a18 18 0 1 0 18 23A16 16 0 0 1 24 6Z" fill={PAPER} {...ink} />
+      <path d="m36 5 2.5 7L45 15l-6.5 2.5L36 24l-3-6.5-6-2.5 6-3Z" fill={ORANGE} {...ink} strokeWidth={2} />
+    </>
+  ),
+  sun: (
+    <>
+      <circle cx="24" cy="24" r="11" fill={ORANGE} {...ink} />
+      <path d="M24 3v5m0 32v5M3 24h5m32 0h5M9 9l4 4m22 22 4 4M9 39l4-4m22-22 4-4" {...ink} strokeWidth={3.2} />
     </>
   ),
   folder: (

@@ -1,556 +1,108 @@
-.homeLink {
-  -webkit-tap-highlight-color: transparent;
-}
-
-.logoStage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28.8px;
-  height: 28.8px;
-  flex-shrink: 0;
-}
-
+.homeLink,
 .tab,
 .utility {
-  --header-accent-ink: color-mix(in oklab, var(--ichigo-orange) 62%, var(--foreground));
-  --surface-fill: var(--secondary);
-  --surface-top: color-mix(in oklch, var(--surface-fill) 62%, var(--background));
-  --surface-bottom: color-mix(in oklch, var(--surface-fill) 94%, var(--foreground));
-  --surface-highlight: color-mix(in oklch, var(--background) 85%, transparent);
-  --surface-lip: color-mix(in oklch, var(--foreground) 7%, transparent);
-  --surface-ring: color-mix(in oklch, var(--foreground) 12%, transparent);
-  --surface-shadow-sm: color-mix(in oklch, var(--foreground) 10%, transparent);
-  --surface-shadow-lg: color-mix(in oklch, var(--foreground) 8%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 6px;
+  outline-offset: 2px;
   -webkit-tap-highlight-color: transparent;
 }
 
-:global(.dark) .tab,
-:global(.dark) .utility {
-  --header-accent-ink: var(--ichigo-orange);
-  --surface-top: color-mix(in oklch, var(--surface-fill) 92%, var(--foreground));
-  --surface-bottom: color-mix(in oklch, var(--surface-fill) 86%, var(--background));
-  --surface-highlight: color-mix(in oklch, var(--foreground) 14%, transparent);
-  --surface-lip: color-mix(in oklch, var(--background) 42%, transparent);
-  --surface-ring: color-mix(in oklch, var(--foreground) 13%, transparent);
-  --surface-shadow-sm: color-mix(in oklch, var(--background) 78%, transparent);
-  --surface-shadow-lg: color-mix(in oklch, var(--background) 55%, transparent);
+.homeLink {
+  background: var(--background);
 }
 
-.tab {
-  --tab-ink: var(--secondary-foreground);
-  display: inline-flex;
-  height: 44px;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 3px;
-  border-radius: var(--radius-xl);
-  color: var(--tab-ink);
-  outline-offset: 2px;
-}
-
+.homeLink:focus-visible,
 .tab:focus-visible,
 .utility:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: 2px solid var(--foreground);
 }
 
 .label,
-.tile,
 .utilityFace {
+  --edge: color-mix(in oklab, var(--foreground) 62%, var(--background));
   display: inline-flex;
-  height: 28.8px;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, var(--surface-top), var(--surface-bottom));
-  box-shadow:
-    inset 0 1px 0 var(--surface-highlight),
-    inset 0 -1px 0 var(--surface-lip),
-    0 0 0 1px var(--surface-ring),
-    0 1px 2px var(--surface-shadow-sm),
-    0 4px 10px -4px var(--surface-shadow-lg);
-  transition:
-    box-shadow var(--motion-duration-fast) var(--motion-ease-standard),
-    transform var(--motion-duration-fast) var(--motion-ease-standard),
-    color var(--motion-duration-fast) var(--motion-ease-standard);
+  min-height: 35px;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--edge);
+  border-radius: 5px 7px 4px 6px;
+  box-shadow: 1px 1px 0 var(--edge);
 }
 
 .label {
-  padding-inline: 12.6px;
-  border-radius: var(--radius-4xl);
-  font-size: 11.7px;
-  font-weight: 500;
-  line-height: 1;
-}
-
-/* Preserve the desktop control geometry when the section names change. */
-.tab[data-tab="projects"] .label { min-inline-size: 96.9375px; }
-.tab[data-tab="resume"] .label { min-inline-size: 93.71875px; }
-.tab[data-tab="contact"] .label { min-inline-size: 70.828125px; }
-
-.tile {
-  width: 28.8px;
-  border-radius: var(--radius-lg);
-}
-
-.tile > svg,
-.tile > img {
-  width: 23.4px;
-  height: 23.4px;
-  transition: transform var(--motion-duration-base) var(--motion-ease-standard);
-}
-
-.accent {
-  --surface-fill: color-mix(in oklch, var(--primary) 11%, var(--background));
-  --surface-ring: color-mix(in oklch, var(--primary) 24%, transparent);
-  --tab-ink: var(--primary);
-}
-
-:global(.dark) .accent {
-  --surface-fill: color-mix(in oklch, var(--primary) 17%, var(--background));
-  --surface-top: color-mix(in oklch, var(--surface-fill) 88%, var(--primary));
-  --surface-bottom: color-mix(in oklch, var(--surface-fill) 84%, var(--background));
-  --surface-highlight: color-mix(in oklch, var(--primary) 28%, transparent);
-  --surface-ring: color-mix(in oklch, var(--primary) 30%, transparent);
-}
-
-.tab[data-active="true"],
-.tab[data-state="open"],
-.mobileTrigger {
-  --surface-fill: var(--foreground);
-  --surface-top: color-mix(in oklch, var(--foreground) 90%, var(--background));
-  --surface-bottom: var(--foreground);
-  --surface-highlight: color-mix(in oklch, var(--background) 20%, transparent);
-  --surface-lip: color-mix(in oklch, var(--background) 10%, transparent);
-  --surface-ring: color-mix(in oklch, var(--foreground) 25%, transparent);
-  --tab-ink: var(--background);
-}
-
-:global(.dark) .tab[data-active="true"],
-:global(.dark) .tab[data-state="open"],
-:global(.dark) .mobileTrigger {
-  --surface-top: var(--foreground);
-  --surface-bottom: color-mix(in oklch, var(--foreground) 88%, var(--background));
-  --surface-highlight: color-mix(in oklch, var(--foreground) 65%, transparent);
-  --surface-lip: color-mix(in oklch, var(--background) 20%, transparent);
-  --surface-ring: color-mix(in oklch, var(--foreground) 30%, transparent);
-}
-
-.accent[data-active="true"] {
-  --surface-fill: var(--primary);
-  --surface-top: color-mix(in oklch, var(--primary) 88%, var(--primary-foreground));
-  --surface-bottom: color-mix(in oklch, var(--primary) 92%, var(--foreground));
-  --surface-highlight: color-mix(in oklch, var(--primary-foreground) 26%, transparent);
-  --surface-lip: color-mix(in oklch, var(--foreground) 18%, transparent);
-  --surface-ring: color-mix(in oklch, var(--primary) 45%, transparent);
-  --tab-ink: var(--primary-foreground);
-}
-
-:global(.dark) .accent[data-active="true"] {
-  --surface-top: color-mix(in oklch, var(--primary) 88%, var(--foreground));
-  --surface-bottom: color-mix(in oklch, var(--primary) 86%, var(--primary-foreground));
-  --surface-highlight: color-mix(in oklch, var(--foreground) 32%, transparent);
-  --surface-lip: color-mix(in oklch, var(--primary-foreground) 35%, transparent);
-  --surface-ring: color-mix(in oklch, var(--primary) 45%, transparent);
-}
-
-.tab[data-state="open"] .plus {
-  transform: rotate(45deg);
-}
-
-.tile > .plus {
-  width: 14.4px;
-  height: 14.4px;
-}
-
-.utility {
-  display: inline-flex;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-xl);
-  color: var(--muted-foreground);
-  outline-offset: 2px;
+  gap: 6px;
+  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+  font-family: var(--font-bangers), var(--font-sans), sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.1;
+  letter-spacing: 0.055em;
 }
 
 .utilityFace {
-  display: flex;
   position: relative;
-  width: 28.8px;
-  border-radius: var(--radius-lg);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .tab:hover,
-  .utility:hover {
-    --surface-fill: color-mix(in oklch, var(--secondary) 92%, var(--foreground));
-    --surface-ring: color-mix(in oklch, var(--foreground) 18%, transparent);
-    --surface-shadow-sm: color-mix(in oklch, var(--foreground) 14%, transparent);
-    --surface-shadow-lg: color-mix(in oklch, var(--foreground) 12%, transparent);
-  }
-
-  :global(.dark) .tab:hover,
-  :global(.dark) .utility:hover {
-    --surface-fill: color-mix(in oklch, var(--secondary) 86%, var(--foreground));
-    --surface-highlight: color-mix(in oklch, var(--foreground) 20%, transparent);
-    --surface-ring: color-mix(in oklch, var(--foreground) 20%, transparent);
-    --surface-shadow-sm: color-mix(in oklch, var(--background) 85%, transparent);
-    --surface-shadow-lg: color-mix(in oklch, var(--background) 65%, transparent);
-  }
-
-  .accent:hover {
-    --surface-fill: color-mix(in oklch, var(--primary) 18%, var(--background));
-    --surface-ring: color-mix(in oklch, var(--primary) 34%, transparent);
-  }
-
-  :global(.dark) .accent:hover {
-    --surface-fill: color-mix(in oklch, var(--primary) 24%, var(--background));
-    --surface-highlight: color-mix(in oklch, var(--primary) 36%, transparent);
-    --surface-ring: color-mix(in oklch, var(--primary) 40%, transparent);
-  }
-
-  .tab[data-active="true"]:hover,
-  .tab[data-state="open"]:hover,
-  .mobileTrigger:hover {
-    --surface-fill: var(--foreground);
-  }
-
-  .accent[data-active="true"]:hover {
-    --surface-fill: var(--primary);
-  }
-
-  .utility:hover {
-    color: var(--foreground);
-  }
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .tab:hover .label,
-  .tab:hover .tile,
-  .utility:hover .utilityFace {
-    transform: translateY(-0.5px);
-  }
-
-  .tab:hover .tile > svg:not(.plus),
-  .tab:hover .tile > img {
-    transform: translateY(-2px) rotate(-7deg);
-  }
-
-  .tab:active .label,
-  .tab:active .tile,
-  .utility:active .utilityFace {
-    transform: translateY(1px);
-    box-shadow:
-      inset 0 1px 1.5px var(--surface-lip),
-      0 0 0 1px var(--surface-ring),
-      0 1px 1px var(--surface-shadow-sm);
-  }
-}
-
-/* Manga ink pills, after the reference: paper fill, hand-inked outline, hard offset shadow. */
-.label,
-.tile,
-.utilityFace {
-  height: 30px;
-  color: #0b0b0b;
-  background: #f4efe6;
-  border: 2px solid #0b0b0b;
-  box-shadow: 2px 2px 0 #0b0b0b;
-}
-
-.label {
-  padding-inline: 13px;
-  border-radius: 999px 900px 999px 950px / 900px 999px 950px 999px;
-  font-family: var(--font-bangers), sans-serif;
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: 0.07em;
-}
-
-.tile,
-.utilityFace {
-  width: 30px;
-  border-radius: 7px 10px 8px 11px;
+  width: 35px;
 }
 
 .tab[data-active="true"] .label,
-.tab[data-active="true"] .tile,
-.mobileTrigger .label,
-.mobileTrigger .tile,
-.accent .label {
-  color: #f4efe6;
-  background: #0b0b0b;
-  border-color: #0b0b0b;
+.tab[data-state="open"] .label,
+.utility[aria-pressed="true"] .utilityFace {
+  --edge: var(--foreground);
+  background: color-mix(in oklab, var(--ichigo-orange) 15%, var(--background));
   box-shadow: 2px 2px 0 var(--ichigo-orange);
 }
 
-:global(.dark) .label,
-:global(.dark) .tile,
-:global(.dark) .utilityFace {
-  border-color: #f4efe6;
-  box-shadow: 2px 2px 0 var(--ichigo-orange);
+.sun,
+.moon {
+  display: flex;
 }
 
-.utility {
-  color: #0b0b0b;
+.moon,
+:global(.dark) .sun {
+  position: absolute;
+  transform: rotate(-80deg) scale(0);
 }
 
-.tile > svg path,
-.tile > svg polygon,
-.tile > svg rect,
-.tile > svg circle,
-.utilityFace svg path {
-  stroke-dasharray: 80;
-  stroke-dashoffset: 0;
+:global(.dark) .moon {
+  position: static;
+  transform: none;
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+.mobileTrigger .label {
+  padding-inline: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) {
   .tab:hover .label,
-  .tab:hover .tile,
-  .utility:hover .utilityFace {
-    transform: translate(-1px, -2px) rotate(-1.5deg);
-    box-shadow: 3px 4px 0 var(--ichigo-orange);
-  }
-
-  .tab:hover .tile > svg path,
-  .tab:hover .tile > svg polygon,
-  .tab:hover .tile > svg rect,
-  .tab:hover .tile > svg circle,
-  .utility:hover .utilityFace svg path {
-    animation: ink-draw 560ms cubic-bezier(0.6, 0, 0.3, 1) both;
-  }
-
-  .tab:hover .tile > svg {
-    animation: ink-wiggle 560ms ease-in-out;
+  .utility:enabled:hover .utilityFace {
+    --edge: var(--foreground);
+    box-shadow: 2px 2px 0 var(--ichigo-orange);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tab .tile > svg {
-    animation: ink-idle 4.8s ease-in-out infinite;
-  }
-
-  .tab:nth-child(2) .tile > svg { animation-delay: 1.6s; }
-  .tab:nth-child(3) .tile > svg { animation-delay: 3.2s; }
-}
-
-@keyframes ink-draw {
-  from { stroke-dashoffset: 80; }
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes ink-wiggle {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  30% { transform: rotate(-12deg) scale(1.12); }
-  60% { transform: rotate(8deg) scale(0.96); }
-}
-
-@keyframes ink-idle {
-  0%, 88%, 100% { transform: rotate(0deg); }
-  92% { transform: rotate(-10deg) translateY(-1px); }
-  96% { transform: rotate(6deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
   .label,
-  .tile,
-  .utilityFace,
-  .tile > svg,
-  .tile > img {
-    transition: none;
-    animation: none !important;
-  }
-}
-
-/* Single-chip nav: icon + hand-lettered label inside one inked pill. */
-.tab .label {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px 0 6px;
-  overflow: visible;
-  color: var(--foreground);
-  background: var(--background);
-  border: 2px solid var(--foreground);
-  border-radius: 12px 16px 11px 15px / 15px 11px 16px 12px;
-  box-shadow: 3px 3px 0 var(--foreground);
-  transform: rotate(-1deg);
-  transition: transform 220ms cubic-bezier(0.34, 1.7, 0.5, 1), box-shadow 220ms ease, background 160ms ease, color 160ms ease;
-}
-
-.tab:nth-child(2) .label { transform: rotate(1deg); }
-.tab:nth-child(3) .label { transform: rotate(-0.5deg); }
-
-.chipIcon {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  color: var(--background);
-  background: var(--foreground);
-  border-radius: 6px 8px 5px 9px;
-}
-
-.chipIcon svg {
-  width: 16px;
-  height: 16px;
-}
-
-.chipText {
-  font-family: var(--font-bangers), sans-serif;
-  font-size: 16px;
-  line-height: 1;
-  letter-spacing: 0.07em;
-  padding-top: 1px;
-}
-
-.swoosh {
-  position: absolute;
-  left: 34px;
-  right: 10px;
-  bottom: 3px;
-  height: 3px;
-  background: var(--ichigo-orange);
-  border-radius: 3px;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 260ms cubic-bezier(0.6, 0, 0.2, 1);
-}
-
-.tab .tile {
-  display: none !important;
-}
-
-.tab[data-active="true"] .label {
-  color: var(--background);
-  background: var(--foreground);
-  box-shadow: 3px 3px 0 var(--ichigo-orange);
-}
-
-.tab[data-active="true"] .chipIcon {
-  color: var(--foreground);
-  background: var(--ichigo-orange);
-}
-
-.tab[data-active="true"] .swoosh {
-  transform: scaleX(1);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .tab:hover .label {
-    transform: translateY(-3px) rotate(-3deg);
-    box-shadow: 4px 6px 0 var(--ichigo-orange);
-  }
-
-  .tab:hover .swoosh {
-    transform: scaleX(1);
-  }
-
-  .tab:hover .chipIcon {
-    animation: ink-wiggle 520ms ease-in-out;
-  }
-
-  .tab:active .label {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 var(--foreground);
-  }
-}
-
-/* Unified flat style: nav pills and icon buttons share one look. */
-.tab .label,
-.utility .utilityFace {
-  height: 34px;
-  gap: 7px;
-  padding: 0 14px 0 10px;
-  color: var(--foreground);
-  background: color-mix(in oklab, var(--background) 82%, transparent);
-  border: 1px solid color-mix(in oklab, var(--foreground) 20%, transparent);
-  border-radius: 999px;
-  box-shadow: none;
-  transform: none;
-  backdrop-filter: blur(10px);
-  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
-}
-
-.utility .utilityFace {
-  width: 34px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-}
-
-.utility,
-.tab {
-  box-shadow: none !important;
-  background: transparent !important;
-  border: 0 !important;
-  transform: none !important;
-}
-
-.tab .chipIcon {
-  width: auto;
-  height: auto;
-  color: currentColor;
-  background: none;
-  border-radius: 0;
-}
-
-.tab .chipIcon svg,
-.utility .utilityFace svg {
-  width: 15px;
-  height: 15px;
-}
-
-.tab .chipText {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding-top: 0;
-}
-
-.tab .swoosh {
-  display: none;
-}
-
-.tab[data-active="true"] .label {
-  color: var(--header-accent-ink);
-  background: color-mix(in oklab, var(--ichigo-orange) 12%, var(--background));
-  border-color: var(--ichigo-orange);
-  box-shadow: none;
-}
-
-.tab[data-active="true"] .chipIcon {
-  color: currentColor;
-  background: none;
-}
-
-.utility[aria-pressed="true"] .utilityFace {
-  color: var(--foreground);
-  background: color-mix(in oklab, var(--ichigo-orange) 12%, var(--background));
-  border-color: var(--ichigo-orange);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .tab:hover .label,
-  .utility:hover .utilityFace {
-    color: var(--header-accent-ink);
-    border-color: var(--ichigo-orange);
-    transform: none;
-    box-shadow: none;
-  }
-
-  .tab:hover .chipIcon {
-    animation: none;
+  .utilityFace {
+    transition:
+      transform var(--motion-duration-fast) var(--motion-ease-standard),
+      box-shadow var(--motion-duration-fast) var(--motion-ease-standard),
+      background-color var(--motion-duration-fast) var(--motion-ease-standard);
   }
 
   .tab:active .label,
-  .utility:active .utilityFace {
-    transform: scale(0.96);
+  .utility:enabled:active .utilityFace {
+    transform: translate(1px, 1px);
     box-shadow: none;
+  }
+
+  .sun,
+  .moon {
+    transition: transform var(--motion-duration-base) var(--motion-ease-standard);
   }
 }
